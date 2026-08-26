@@ -6,6 +6,7 @@ public class BreakMaterial : MonoBehaviour
     [Header("References")]
     public GameObject particlePrefab; 
     public GameObject spawnPoint; 
+	public GameObject OreItem; 
 	
 	[Header("Mineral Stats")]
 	public float Health;
@@ -63,9 +64,12 @@ public class BreakMaterial : MonoBehaviour
 	void DamageMineral()
 	{
 		Health = Health - DamageTaken;
+		
 		if (Health <= 0)
 		{
-			
+			SpawnParticlesWithOffsets();
+			SpawnItemWhenDestroyed();
+			Destroy(spawnPoint);
 		}
 	}
 
@@ -91,4 +95,26 @@ public class BreakMaterial : MonoBehaviour
             Instantiate(particlePrefab, finalPosition, finalRotation);
         }
     }
+	void SpawnItemWhenDestroyed()
+	{
+		if (OreItem != null)
+		{
+			// 1. Determine our base position and rotation
+            Vector3 basePosition = (spawnPoint != null) ? spawnPoint.transform.position : transform.position;
+            Quaternion baseRotation = (spawnPoint != null) ? spawnPoint.transform.rotation : transform.rotation;
+
+            // 2. Apply the XYZ position offset to the base position
+            Vector3 finalPosition = basePosition + spawnOffset;
+
+            // 3. Convert the Vector3 Euler degrees into a Quaternion rotation
+            Quaternion eulerOffset = Quaternion.Euler(rotationOffset);
+
+            // 4. Combine the base rotation with our custom rotation offset
+            // (Note: In Quaternion math, multiplying applies the rotation sequentially)
+            Quaternion finalRotation = baseRotation * eulerOffset;
+
+            // 5. Spawn the clone with both position and rotation offsets applied
+            Instantiate(OreItem, finalPosition, finalRotation);
+		}
+	}
 }
