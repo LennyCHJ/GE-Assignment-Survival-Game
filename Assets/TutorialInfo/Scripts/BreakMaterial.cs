@@ -6,115 +6,118 @@ public class BreakMaterial : MonoBehaviour
     [Header("References")]
     public GameObject particlePrefab; 
     public GameObject spawnPoint; 
-	public GameObject OreItem; 
+    
+	[Header("Ore Harvest Level Prefabs")]
+	[Tooltip("Assign prefabs in order: Level 1 at Index 0, Level 2 at Index 1, etc.")]
+	public GameObject[] oreHarvestPrefabs;
 	
-	[Header("Mineral Stats")]
-	public float Health;
-	private float MaxHealth = 100f;
-	public int Level;
-	public float DamageTaken;
+    [Header("Ore Level Prefabs")]
+    [Tooltip("Assign prefabs in order: Level 1 at Index 0, Level 2 at Index 1, etc.")]
+    public GameObject[] orePrefabs; 
+
+    [Header("Mineral Stats")]
+    public float Health;
+    private float MaxHealth = 100f;
+    public int Level;
+    public float DamageTaken;
 
     [Header("Position Offset Settings")]
     public Vector3 spawnOffset = Vector3.zero;
 
     [Header("Rotation Offset Settings")]
-    // Adjust the X, Y, and Z rotation angles directly in the Unity Inspector
     public Vector3 rotationOffset = Vector3.zero;
-	void Awake()
-	{
-		Level = Random.Range(1,4);
-		if (Level == 4)
-		{
-			Health = 360;
-		}
-		else if (Level == 3)
-		{
-			Health = 240;
-		}
-		else if (Level == 2)
-		{
-			Health = 180;
-		}
-		else if (Level == 1)
-		{
-			Health = 90;
-		}
-		else
-		{
-			Health = 1;
-		}
-	}
-	
-	void Start()
-	{
-		MaxHealth = Health;
-		DamageTaken = 30f;
-	}
+
+    void Awake()
+    {
+        // Random.Range(int, int) max is EXCLUSIVE. (1, 5) generates 1, 2, 3, or 4.
+        Level = Random.Range(1, 5);
+
+        switch (Level)
+        {
+            case 4:
+                Health = 360f;
+                break;
+            case 3:
+                Health = 240f;
+                break;
+            case 2:
+                Health = 180f;
+                break;
+            case 1:
+                Health = 90f;
+                break;
+            default:
+                Health = 1f;
+                break;
+        }
+    }
+
+    void Start()
+    {
+        MaxHealth = Health;
+        DamageTaken = 30f;
+    }
 
     void Update()
     {
-        // For Legacy Input use: if (Input.GetKeyDown(KeyCode.E))
         if (Input.GetKeyDown(KeyCode.E))
         {
             SpawnParticlesWithOffsets();
-			DamageMineral();
+            DamageMineral();
         }
     }
-	
-	void DamageMineral()
-	{
-		Health = Health - DamageTaken;
-		
-		if (Health <= 0)
-		{
-			SpawnParticlesWithOffsets();
-			SpawnItemWhenDestroyed();
-			Destroy(spawnPoint);
-		}
-	}
+
+    void DamageMineral()
+    {
+        Health -= DamageTaken;
+
+        if (Health <= 0)
+        {
+            SpawnParticlesWithOffsets();
+            SpawnItemWhenDestroyed();
+            
+            // Note: Destroying spawnPoint only destroys the child marker, 
+            // destroy transform.gameObject to remove the full rock.
+            if (spawnPoint != null)
+            {
+                Destroy(spawnPoint);
+            }
+            Destroy(gameObject);
+        }
+    }
 
     void SpawnParticlesWithOffsets()
     {
         if (particlePrefab != null)
         {
-            // 1. Determine our base position and rotation
-            Vector3 basePosition = (spawnPoint != null) ? spawnPoint.transform.position : transform.position;
-            Quaternion baseRotation = (spawnPoint != null) ? spawnPoint.transform.rotation : transform.rotation;
-
-            // 2. Apply the XYZ position offset to the base position
-            Vector3 finalPosition = basePosition + spawnOffset;
-
-            // 3. Convert the Vector3 Euler degrees into a Quaternion rotation
-            Quaternion eulerOffset = Quaternion.Euler(rotationOffset);
-
-            // 4. Combine the base rotation with our custom rotation offset
-            // (Note: In Quaternion math, multiplying applies the rotation sequentially)
-            Quaternion finalRotation = baseRotation * eulerOffset;
-
-            // 5. Spawn the clone with both position and rotation offsets applied
+            GetSpawnTransforms(out Vector3 finalPosition, out Quaternion finalRotation);
             Instantiate(particlePrefab, finalPosition, finalRotation);
         }
     }
-	void SpawnItemWhenDestroyed()
-	{
-		if (OreItem != null)
-		{
-			// 1. Determine our base position and rotation
-            Vector3 basePosition = (spawnPoint != null) ? spawnPoint.transform.position : transform.position;
-            Quaternion baseRotation = (spawnPoint != null) ? spawnPoint.transform.rotation : transform.rotation;
 
-            // 2. Apply the XYZ position offset to the base position
-            Vector3 finalPosition = basePosition + spawnOffset;
+    void SpawnItemWhenDestroyed()
+    {
+        if (orePrefabs != null && orePrefabs.Length > 0)
+        {
+            // Convert Level (1-4) to 0-based array index (0-3)
+            int prefabIndex = Mathf.Clamp(Level - 1, 0, orePrefabs.Length - 1);
+            GameObject itemToSpawn = orePrefabs[prefabIndex];
 
-            // 3. Convert the Vector3 Euler degrees into a Quaternion rotation
-            Quaternion eulerOffset = Quaternion.Euler(rotationOffset);
+            if (itemToSpawn != null)
+            {
+                GetSpawnTransforms(out Vector3 finalPosition, out Quaternion finalRotation);
+                Instantiate(itemToSpawn, finalPosition, finalRotation);
+            }
+        }
+    }
 
-            // 4. Combine the base rotation with our custom rotation offset
-            // (Note: In Quaternion math, multiplying applies the rotation sequentially)
-            Quaternion finalRotation = baseRotation * eulerOffset;
+    // Helper method to eliminate duplicate offset math
+    private void GetSpawnTransforms(out Vector3 position, out Quaternion rotation)
+    {
+        Vector3 basePosition = (spawnPoint != null) ? spawnPoint.transform.position : transform.position;
+        Quaternion baseRotation = (spawnPoint != null) ? spawnPoint.transform.rotation : transform.rotation;
 
-            // 5. Spawn the clone with both position and rotation offsets applied
-            Instantiate(OreItem, finalPosition, finalRotation);
-		}
-	}
+        position = basePosition + spawnOffset;
+        rotation = baseRotation * Quaternion.Euler(rotationOffset);
+    }
 }
