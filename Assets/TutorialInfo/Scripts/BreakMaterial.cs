@@ -6,10 +6,6 @@ public class BreakMaterial : MonoBehaviour
     [Header("References")]
     public GameObject particlePrefab; 
     public GameObject spawnPoint; 
-    
-	[Header("Ore Harvest Level Prefabs")]
-	[Tooltip("Assign prefabs in order: Level 1 at Index 0, Level 2 at Index 1, etc.")]
-	public GameObject[] oreHarvestPrefabs;
 	
     [Header("Ore Level Prefabs")]
     [Tooltip("Assign prefabs in order: Level 1 at Index 0, Level 2 at Index 1, etc.")]
@@ -27,11 +23,10 @@ public class BreakMaterial : MonoBehaviour
     [Header("Rotation Offset Settings")]
     public Vector3 rotationOffset = Vector3.zero;
 
-    void Awake()
+    public void Initialize(int selectedLevel)
     {
-        // Random.Range(int, int) max is EXCLUSIVE. (1, 5) generates 1, 2, 3, or 4.
-        Level = Random.Range(1, 5);
-
+		Level = selectedLevel;
+		
         switch (Level)
         {
             case 4:
@@ -50,11 +45,11 @@ public class BreakMaterial : MonoBehaviour
                 Health = 1f;
                 break;
         }
+		MaxHealth = Health;
     }
 
     void Start()
     {
-        MaxHealth = Health;
         DamageTaken = 30f;
     }
 
