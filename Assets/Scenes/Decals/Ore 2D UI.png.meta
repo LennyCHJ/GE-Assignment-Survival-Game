@@ -123,7 +123,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Ore or Oar our-Picsart-AiImageEnhancer_0
+      name: ID001 - Stone UI
       rect:
         serializedVersion: 2
         x: 4
@@ -145,7 +145,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ore or Oar our-Picsart-AiImageEnhancer_1
+      name: ID002 - Coal UI
       rect:
         serializedVersion: 2
         x: 862
@@ -167,7 +167,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ore or Oar our-Picsart-AiImageEnhancer_2
+      name: ID003 - Iron UI
       rect:
         serializedVersion: 2
         x: 1741
@@ -189,7 +189,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ore or Oar our-Picsart-AiImageEnhancer_3
+      name: ID004 - Gold UI
       rect:
         serializedVersion: 2
         x: 2634
@@ -226,10 +226,10 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Ore or Oar our-Picsart-AiImageEnhancer_0: 751226565
-      Ore or Oar our-Picsart-AiImageEnhancer_1: -869634324
-      Ore or Oar our-Picsart-AiImageEnhancer_2: -1806380765
-      Ore or Oar our-Picsart-AiImageEnhancer_3: -61751245
+      ID001 - Stone UI: 751226565
+      ID002 - Coal UI: -869634324
+      ID003 - Iron UI: -1806380765
+      ID004 - Gold UI: -61751245
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
