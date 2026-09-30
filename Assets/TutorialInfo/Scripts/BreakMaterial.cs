@@ -55,7 +55,7 @@ public class BreakMaterial : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.R))
         {
             SpawnParticlesWithOffsets();
             DamageMineral();

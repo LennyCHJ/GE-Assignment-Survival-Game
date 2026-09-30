@@ -21,7 +21,7 @@ public class HarvestSpawner : MonoBehaviour
 	
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F))
+        if (Input.GetKeyDown(KeyCode.E))
         {
             spawnNewOreHarvest();
         }
@@ -42,7 +42,6 @@ public class HarvestSpawner : MonoBehaviour
 
             foreach (Collider col in colliders)
             {
-                // ADDED FIX: Make sure the collider itself and its gameObject still exist legally in Unity memory
                 if (col == null || col.gameObject == null) continue;
 
                 BreakMaterial breakScript = col.GetComponent<BreakMaterial>();
@@ -51,7 +50,6 @@ public class HarvestSpawner : MonoBehaviour
                     breakScript = col.GetComponentInParent<BreakMaterial>();
                 }
 
-                // If a component was found, ensure the underlying object isn't flagged as destroyed/null
                 if (breakScript != null && breakScript.gameObject != null)
                 {
                     isObstructed = true;
@@ -76,7 +74,6 @@ public class HarvestSpawner : MonoBehaviour
 			
             GameObject prefabToSpawn = oreHarvestPrefabs[prefabIndex];
 			
-            // ADDED FIX: Final ultimate check ensuring the prefab data structure itself is safely loaded
             if (prefabToSpawn == null)
             {
                 Debug.LogWarning($"The prefab at index {prefabIndex} is missing or null!");
