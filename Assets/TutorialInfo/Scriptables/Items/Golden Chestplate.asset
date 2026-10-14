@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2569d6718a215d34cbc4701c43083340, type: 3}
-  m_Name: Stone
-  m_EditorClassIdentifier: Assembly-CSharp::NewScriptableObjectScript
-  ItemName: Stone
-  icon: {fileID: 751226565, guid: 98959cfcf097c4941a573723c43e7a21, type: 3}
-  itemTag: 0
-  maxStackSize: 99
+  m_Name: Golden Chestplate
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  ItemName: Golden Chestplate
+  icon: {fileID: -483150715, guid: 33535bb127938a343ab3c8f79949c041, type: 3}
+  itemTag: 2
+  maxStackSize: 1
   itemPrefab: {fileID: 0}
   heldItemPrefab: {fileID: 0}
+  itemDesc: A chestplate bewelding incredible defense, beffited for the king. Use
+    as chestplate.
   equipmentPrefab: {fileID: 0}

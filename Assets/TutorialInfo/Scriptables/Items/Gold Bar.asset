@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2569d6718a215d34cbc4701c43083340, type: 3}
-  m_Name: Copper
-  m_EditorClassIdentifier: Assembly-CSharp::NewScriptableObjectScript
-  ItemName: Copper
-  icon: {fileID: -869634324, guid: 98959cfcf097c4941a573723c43e7a21, type: 3}
+  m_Name: Gold Bar
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  ItemName: Gold Bar
+  icon: {fileID: -1151895224, guid: 0dece497bdf3a5b4681433c420b1407d, type: 3}
   itemTag: 0
   maxStackSize: 99
-  itemPrefab: {fileID: 1317317059337867321, guid: 6950f284dd44b884f8701c3939ce6b0c, type: 3}
-  heldItemPrefab: {fileID: 618788123722037144, guid: 1218bef2be84b2b4e979e917f9e5f9f0, type: 3}
+  itemPrefab: {fileID: 0}
+  heldItemPrefab: {fileID: 0}
+  itemDesc: It is not pure gold so it won't be too valuable, although it still hits
+    hard as metal since it is not pure gold. Used as material.
   equipmentPrefab: {fileID: 0}
