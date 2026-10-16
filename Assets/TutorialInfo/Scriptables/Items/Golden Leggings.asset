@@ -20,4 +20,5 @@ MonoBehaviour:
   heldItemPrefab: {fileID: 0}
   itemDesc: A leggings imbued with incredible defense, shiny, and hides boring fabric.
     Used as leggings.
+  defense: 8
   equipmentPrefab: {fileID: 0}

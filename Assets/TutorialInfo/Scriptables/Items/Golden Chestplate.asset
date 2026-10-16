@@ -20,4 +20,5 @@ MonoBehaviour:
   heldItemPrefab: {fileID: 0}
   itemDesc: A chestplate bewelding incredible defense, beffited for the king. Use
     as chestplate.
+  defense: 11
   equipmentPrefab: {fileID: 0}

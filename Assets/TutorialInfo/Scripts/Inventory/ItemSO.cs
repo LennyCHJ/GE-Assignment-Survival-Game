@@ -12,6 +12,7 @@ public class ItemSO : ScriptableObject
 	public GameObject itemPrefab;
 	public GameObject heldItemPrefab;
 	public string itemDesc;
+	public int defense = 0;
 
     [Header("If the item can be equipped")]
     public GameObject equipmentPrefab;

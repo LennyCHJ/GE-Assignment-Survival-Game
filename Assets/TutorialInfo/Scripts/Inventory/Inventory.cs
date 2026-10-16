@@ -19,11 +19,13 @@ public class Inventory : MonoBehaviour
 	public GameObject hotbarObj;
 	public GameObject inventorySlotParent;
 	public GameObject craftSlotParent;
+	public GameObject equipmentSlotParent;
 	public Image dragIcon;
 	
 	//Lists
 	private List<InventoryItemSlots> inventorySlots = new List<InventoryItemSlots>();
 	private List<InventoryItemSlots> hotbarSlots = new List<InventoryItemSlots>();
+	private List<InventoryItemSlots> equipmentSlots = new List <InventoryItemSlots>();
 	private List<InventoryItemSlots> allSlots = new List<InventoryItemSlots>();
 	
 	private InventoryItemSlots draggedSlot = null;
@@ -62,7 +64,8 @@ public class Inventory : MonoBehaviour
 	public bool craftMode;
 	
 	[Header("Equipment UI")]
-	public InventoryItemSlots[] equipmentSlots = new InventoryItemSlots[3];
+	public InventoryItemSlots[] equipmentSlotsIndex = new InventoryItemSlots[3];
+	public TextMeshProUGUI totalDefenseNum;
 	
 	[HideInInspector]
 	public RecipeButton currentSelectedButton;
@@ -75,9 +78,11 @@ public class Inventory : MonoBehaviour
         InventoryCanvas.SetActive(false);
 		inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<InventoryItemSlots>());
+		equipmentSlots.AddRange(equipmentSlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		
 		allSlots.AddRange(inventorySlots);
 		allSlots.AddRange(hotbarSlots);
+		allSlots.AddRange(equipmentSlots);
     }
 
     // Update is called once per frame
@@ -127,6 +132,7 @@ public class Inventory : MonoBehaviour
 		UpdateHotbarOpacity();
 		
 		UpdateItemDescription();
+		UpdatePlayerDefense();
     }
 	
 	public void AddItem(ItemSO itemToAdd, int amount)
@@ -228,25 +234,66 @@ public class Inventory : MonoBehaviour
 	}
 	
 	private void HandleDrop(InventoryItemSlots from, InventoryItemSlots to)
-	{
+	{	
 		if (from == to)
 			return;
 		
-		bool isEquipmentSlot = System.Array.Exists(equipmentSlots, slot => slot == to);
+		bool isEquipmentSlotDrop = false;
 		
-		if (isEquipmentSlot)
+		if (equipmentSlotsIndex != null)
+		{
+			for (int i = 0; i < equipmentSlotsIndex.Length; i++)
+			{
+				if (equipmentSlotsIndex[i] != null && equipmentSlotsIndex[i] == to)
+				{
+					isEquipmentSlotDrop = true;
+					break;
+				}
+			}
+		}
+		
+		Debug.Log($"Is Equipment Slot? {isEquipmentSlotDrop}");
+		
+		if (isEquipmentSlotDrop)
 		{
 			ItemSO itemToEquip = from.GetItem();
 			
-			// Ensure the item actually has a valid equipment tag (not None)
 			if (itemToEquip != null && itemToEquip.itemTag != SlotTag.None)
 			{
-				// Call EquipItem and pass the item and its amount
-				EquipItem(itemToEquip, from.GetAmount());
+				int targetIndex = System.Array.IndexOf(equipmentSlotsIndex, to);
 				
-				Debug.Log("Attempting to equip armor");
-				// Clear the source slot since it has now been equipped
+				bool isCorrectArmorType = 
+				(targetIndex == 0 && itemToEquip.itemTag == SlotTag.Helmet) ||
+				(targetIndex == 1 && itemToEquip.itemTag == SlotTag.Chestplate) ||
+				(targetIndex == 2 && itemToEquip.itemTag == SlotTag.Leggings);
+				
+				Debug.Log("is amor correct type " + isCorrectArmorType);
+				if (!isCorrectArmorType)
+				{
+					Debug.Log("This item doesn't belong in this equipment slot!");
+					return; // Block the drop
+				}
+
+				// Get the amount being dragged
+				int amountToEquip = from.GetAmount();
+
+				// If the slot already has an item, we can grab it to send back to inventory or swap
+				ItemSO existingItem = to.GetItem();
+				int existingAmount = to.GetAmount();
+
+				// Clear source slot first
 				from.ClearSlot();
+
+				// Set the new item into the equipment slot using your EquipItem method or directly to the target slot
+				to.SetItem(itemToEquip, amountToEquip);
+
+				// If there was an old piece of armor, put it back into the main inventory
+				if (existingItem != null)
+				{
+					AddItem(existingItem, existingAmount);
+				}
+
+				Debug.Log("Successfully equipped: " + itemToEquip.ItemName);
 				return;
 			}
 			else
@@ -259,6 +306,7 @@ public class Inventory : MonoBehaviour
 		// Item stacking
 		if(to.HasItem() && to.GetItem() == from.GetItem())
 		{
+			Debug.Log("Attempting to stack");
 			int max = to.GetItem().maxStackSize;
 			int space = max - to.GetAmount();
 			
@@ -278,6 +326,7 @@ public class Inventory : MonoBehaviour
 		// Different Item
 		if (to.HasItem())
 		{
+			Debug.Log("Attempting to swap");
 			ItemSO tempItem = to.GetItem();
 			int tempAmount = to.GetAmount();
 			
@@ -287,6 +336,7 @@ public class Inventory : MonoBehaviour
 		}
 		
 		// Empty Slot
+		Debug.Log("Filling Empty Slot");
 		to.SetItem(from.GetItem(), from.GetAmount());
 		from.ClearSlot();
 	}
@@ -592,18 +642,20 @@ public class Inventory : MonoBehaviour
 	public void EquipItem(ItemSO item, int amount = 1)
 	{
 		if (item == null) return;
-		int targetIndex = -1;
 		
-		// Determine the correct equipment slot index based on the ItemSO's SlotTag
+		int targetIndex = 0;
+		
+		// Match the item's SlotTag to your equipment array index
 		switch (item.itemTag)
 		{
+			
 			case SlotTag.Helmet:
 			targetIndex = 0;
-            break;
+			break;
 			
 			case SlotTag.Chestplate:
-			targetIndex = 1;
-			break;
+            targetIndex = 1;
+            break;
 			
 			case SlotTag.Leggings:
             targetIndex = 2;
@@ -611,27 +663,54 @@ public class Inventory : MonoBehaviour
 			
 			case SlotTag.None:
 			default:
-            Debug.Log("This item cannot be equipped!(error sfx)");
+			Debug.Log("This item cannot be equipped!");
             return;
 		}
 		
-		if (targetIndex < 0 || targetIndex >= equipmentSlots.Length) 
+		if (targetIndex < 0 || targetIndex >= equipmentSlotsIndex.Length) 
 			return;
 		
-		InventoryItemSlots targetSlot = equipmentSlots[targetIndex];
+		InventoryItemSlots targetSlot = equipmentSlotsIndex[targetIndex];
 		
-		// If there is already an item equipped here, unequip it back to the main inventory
+		// If the slot already has an item, return it to the inventory first
 		if (targetSlot.HasItem())
 		{
 			ItemSO oldItem = targetSlot.GetItem();
 			int oldAmount = targetSlot.GetAmount();
-			
-			// Add old equipment back to regular inventory (using your void AddItem method)
 			AddItem(oldItem, oldAmount);
 		}
 		
-		// Set the new item into the equipment slot
-		targetSlot.SetItem(item, amount);
-		Debug.Log("Equipped: " + item.ItemName);
-	}	
+	// Place the new armor piece into its correct designated slot
+	targetSlot.SetItem(item, amount);
+	Debug.Log("Equipped: " + item.ItemName + " to index: " + targetIndex);
+	}
+	
+	public int GetTotalDefense()
+	{
+		int totalDefense = 0;
+		
+		foreach (InventoryItemSlots slot in equipmentSlotsIndex)
+		{
+			if (slot != null && slot.HasItem())
+			{
+				ItemSO equippedItem = slot.GetItem();
+				if (equippedItem != null)
+				{
+					totalDefense += equippedItem.defense;
+				}
+			}
+		}
+    return totalDefense;
+	}
+	
+	public void UpdatePlayerDefense()
+	{
+		int currentDefense = GetTotalDefense();
+		// Check if you have assigned your UI text component in the Inspector
+		if (totalDefenseNum != null)
+		{
+			totalDefenseNum.text = currentDefense.ToString();
+		}
+		Debug.Log("Total Player Defense: " + currentDefense);
+	}
 }
