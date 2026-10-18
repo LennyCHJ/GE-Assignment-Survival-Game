@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -5,6 +6,8 @@ using UnityEngine;
 public class PlayerMovements : MonoBehaviour
 {
     public Camera playerCamera;
+    public Transform cameraPivot;
+
     public float walkSpeed = 6f;
     public float runSpeed = 12f;
     public float jumpPower = 7f;
@@ -23,7 +26,10 @@ public class PlayerMovements : MonoBehaviour
     private Rigidbody rb;
     private CapsuleCollider capsule;
     private Vector3 defaultCenter;
-    private float rotationX = 0;
+
+    private float rotationX = 0f;
+    private float rotationY = 0f;
+
     private bool canMove = true;
     private bool isGrounded;
     private bool jumpRequested;
@@ -39,6 +45,9 @@ public class PlayerMovements : MonoBehaviour
         defaultCenter = capsule.center;
         capsule.height = defaultHeight;
 
+        // Initialize horizontal rotation from the player
+        rotationY = transform.eulerAngles.y;
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -46,31 +55,66 @@ public class PlayerMovements : MonoBehaviour
     void Update()
     {
         // --- Input ---
-        bool isRunning = Input.GetKey(KeyCode.LeftShift) && !inventoryToggle;
-        bool isCrouching = Input.GetKey(KeyCode.C) && canMove && !inventoryToggle;
+        bool isRunning =
+            Input.GetKey(KeyCode.LeftShift) && !inventoryToggle;
+
+        bool isCrouching =
+            Input.GetKey(KeyCode.C) && canMove && !inventoryToggle;
 
         moveInput = (canMove && !inventoryToggle)
-            ? new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"))
+            ? new Vector2(
+                Input.GetAxis("Horizontal"),
+                Input.GetAxis("Vertical"))
             : Vector2.zero;
 
-        if (isCrouching) targetSpeed = crouchSpeed;
-        else targetSpeed = isRunning ? runSpeed : walkSpeed;
+        if (isCrouching)
+            targetSpeed = crouchSpeed;
+        else
+            targetSpeed = isRunning ? runSpeed : walkSpeed;
 
-        if (Input.GetButtonDown("Jump") && canMove && !inventoryToggle)
+        if (Input.GetButtonDown("Jump") &&
+            canMove && !inventoryToggle)
+        {
             jumpRequested = true;
+        }
 
         // --- Crouch (keeps the feet in place) ---
         float height = isCrouching ? crouchHeight : defaultHeight;
+
         capsule.height = height;
-        capsule.center = defaultCenter - Vector3.up * ((defaultHeight - height) * 0.5f);
+
+        capsule.center = defaultCenter -
+            Vector3.up * ((defaultHeight - height) * 0.5f);
 
         // --- Look ---
-        if (canMove)
+        if (canMove && !inventoryToggle)
         {
-            rotationX += -Input.GetAxis("Mouse Y") * lookSpeed;
-            rotationX = Mathf.Clamp(rotationX, -lookXLimit, lookXLimit);
-            playerCamera.transform.localRotation = Quaternion.Euler(rotationX, 0, 0);
-            transform.Rotate(0, Input.GetAxis("Mouse X") * lookSpeed, 0);
+            float mouseX =
+                Input.GetAxis("Mouse X") * lookSpeed;
+
+            float mouseY =
+                Input.GetAxis("Mouse Y") * lookSpeed;
+
+            // Horizontal rotation: rotate the player
+            rotationY += mouseX;
+            transform.rotation = Quaternion.Euler(0f, rotationY, 0f);
+
+            // Vertical rotation: rotate the camera pivot
+            rotationX -= mouseY;
+            rotationX = Mathf.Clamp(
+                rotationX, -lookXLimit, lookXLimit);
+
+            if (cameraPivot != null)
+            {
+                cameraPivot.localRotation =
+                    Quaternion.Euler(rotationX, 0f, 0f);
+            }
+            else if (playerCamera != null)
+            {
+                // Fallback if no pivot has been assigned
+                playerCamera.transform.localRotation =
+                    Quaternion.Euler(rotationX, 0f, 0f);
+            }
         }
     }
 
@@ -78,29 +122,44 @@ public class PlayerMovements : MonoBehaviour
     {
         CheckGrounded();
 
-        Vector3 move = (transform.forward * moveInput.y + transform.right * moveInput.x) * targetSpeed;
+        Vector3 move =
+            (transform.forward * moveInput.y +
+             transform.right * moveInput.x) * targetSpeed;
 
-        // Keep the current vertical velocity so gravity/jumps still work
-        Vector3 vel = rb.linearVelocity; // use rb.velocity on Unity 2022 or older
-        rb.linearVelocity = new Vector3(move.x, vel.y, move.z);
+        // Keep vertical velocity for gravity and jumping
+        Vector3 vel = rb.linearVelocity;
+
+        rb.linearVelocity = new Vector3(
+            move.x, vel.y, move.z);
 
         if (jumpRequested && isGrounded)
         {
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpPower, rb.linearVelocity.z);
+            rb.linearVelocity = new Vector3(
+                rb.linearVelocity.x,
+                jumpPower,
+                rb.linearVelocity.z);
         }
+
         jumpRequested = false;
     }
 
     void CheckGrounded()
     {
-        // Sphere at the bottom of the capsule, cast slightly downward
-        Vector3 worldCenter = transform.TransformPoint(capsule.center);
+        Vector3 worldCenter =
+            transform.TransformPoint(capsule.center);
+
         float radius = capsule.radius * 0.9f;
-        Vector3 bottomSphere = worldCenter + Vector3.down * (capsule.height * 0.5f - capsule.radius);
+
+        Vector3 bottomSphere = worldCenter +
+            Vector3.down * (capsule.height * 0.5f - capsule.radius);
 
         isGrounded = Physics.SphereCast(
-            bottomSphere, radius, Vector3.down, out _,
+            bottomSphere,
+            radius,
+            Vector3.down,
+            out _,
             groundCheckDistance + capsule.radius * 0.1f,
-            groundMask, QueryTriggerInteraction.Ignore);
+            groundMask,
+            QueryTriggerInteraction.Ignore);
     }
 }
