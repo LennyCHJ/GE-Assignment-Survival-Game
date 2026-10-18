@@ -18,6 +18,8 @@ public class PlayerMovements : MonoBehaviour
     public LayerMask groundMask = ~0;
     public float groundCheckDistance = 0.15f;
 
+    public bool inventoryToggle = false;
+
     private Rigidbody rb;
     private CapsuleCollider capsule;
     private Vector3 defaultCenter;
@@ -44,17 +46,17 @@ public class PlayerMovements : MonoBehaviour
     void Update()
     {
         // --- Input ---
-        bool isRunning = Input.GetKey(KeyCode.LeftShift);
-        bool isCrouching = Input.GetKey(KeyCode.C) && canMove;
+        bool isRunning = Input.GetKey(KeyCode.LeftShift) && !inventoryToggle;
+        bool isCrouching = Input.GetKey(KeyCode.C) && canMove && !inventoryToggle;
 
-        moveInput = canMove
+        moveInput = (canMove && !inventoryToggle)
             ? new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"))
             : Vector2.zero;
 
         if (isCrouching) targetSpeed = crouchSpeed;
         else targetSpeed = isRunning ? runSpeed : walkSpeed;
 
-        if (Input.GetButtonDown("Jump") && canMove)
+        if (Input.GetButtonDown("Jump") && canMove && !inventoryToggle)
             jumpRequested = true;
 
         // --- Crouch (keeps the feet in place) ---
