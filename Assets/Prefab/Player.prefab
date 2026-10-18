@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5570629104992407335}
   - component: {fileID: 4866433695621262006}
   - component: {fileID: 2109694843136028592}
+  - component: {fileID: 7276248125560727686}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -30,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 62278735850340383}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.70125, y: 0.14, z: 6.84685}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -151,6 +152,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 584b8689c88fc4b4da462e0174fda6a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Attack
+--- !u!114 &7276248125560727686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62278735850340383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 366a5c5f0a1fc6b45b6d66ece157837f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRaycast
+  headTransform: {fileID: 3480113756582917077}
+  playerCamera: {fileID: 2625300888207813213}
+  rayLength: 10
+  rayColor: {r: 0.4470588, g: 1, b: 0.9046094, a: 1}
+  grabbableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  grabKey: 101
+  holdDistance: 4
+  holdHeight: 0
+  dropClearance: 0.05
+  maxDropAdjustment: 3
 --- !u!1 &131669291785274106
 GameObject:
   m_ObjectHideFlags: 0
@@ -780,7 +805,7 @@ Transform:
   m_GameObject: {fileID: 932107408227888896}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.729, z: 0}
+  m_LocalPosition: {x: 0, y: 1.729, z: 0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
