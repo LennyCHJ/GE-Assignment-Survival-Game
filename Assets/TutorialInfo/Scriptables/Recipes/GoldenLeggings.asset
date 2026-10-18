@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd365f28347165444b9c313e66979a79, type: 3}
+  m_Name: GoldenLeggings
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeSO
+  recipeName: Golden Leggings
+  recipeIcon: {fileID: -483150715, guid: 33535bb127938a343ab3c8f79949c041, type: 3}
+  craftOutputAmount: 1
+  itemOutput: {fileID: 11400000, guid: 282372f50e2d4a24a9b8121da2004580, type: 2}
+  itemsRequired:
+  - itemSO: {fileID: 11400000, guid: 62c210cba533a904f96c7473679d3f89, type: 2}
+    itemAmount: 8

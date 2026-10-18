@@ -14,10 +14,13 @@ public class InventoryItemSlots : MonoBehaviour, IPointerEnterHandler, IPointerE
 	private Image iconImage;
 	private TextMeshProUGUI amountText;
 	
+	private RecipeSO recipeSelected;
+	
 	private void Awake()
 	{
 		iconImage = transform.GetChild(0).GetComponent<Image>();
 		amountText = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
+		UpdateVisuals();
 	}
 	
 	public ItemSO GetItem()
@@ -86,6 +89,7 @@ public class InventoryItemSlots : MonoBehaviour, IPointerEnterHandler, IPointerE
 		heldItem = null;
 		itemAmount = 0;
 		UpdateSlots();
+		UpdateVisuals();
 	}
 	
 	public bool HasItem()
@@ -101,5 +105,27 @@ public class InventoryItemSlots : MonoBehaviour, IPointerEnterHandler, IPointerE
 	public void OnPointerExit(PointerEventData eventData)
 	{
 		hoveringItem = false;
+	}
+	
+	private void UpdateVisuals()
+    {
+        if (heldItem != null)
+        {
+            // Show the image slot and set the sprite
+            if (iconImage != null)
+            {
+                iconImage.enabled = true;
+                iconImage.sprite = heldItem.icon;
+            }
+        }
+        else
+        {
+            // Hide the image slot
+            if (iconImage != null)
+            {
+                iconImage.enabled = false;
+                iconImage.sprite = null;
+            }
+        }
 	}
 }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic; //Allows us to use lists
 using UnityEngine.UI;
+using TMPro;
 
 public class Inventory : MonoBehaviour
 {
@@ -12,17 +13,34 @@ public class Inventory : MonoBehaviour
 	
 	public GameObject InventoryCanvas;
 	
+	public Button exitButton;
+	private bool exitButtonPressed = false;
+	
 	public GameObject hotbarObj;
 	public GameObject inventorySlotParent;
+	public GameObject craftSlotParent;
+	public GameObject equipmentSlotParent;
 	public Image dragIcon;
 	
+	//Lists
 	private List<InventoryItemSlots> inventorySlots = new List<InventoryItemSlots>();
 	private List<InventoryItemSlots> hotbarSlots = new List<InventoryItemSlots>();
+	private List<InventoryItemSlots> equipmentSlots = new List <InventoryItemSlots>();
 	private List<InventoryItemSlots> allSlots = new List<InventoryItemSlots>();
 	
 	private InventoryItemSlots draggedSlot = null;
 	private bool isBeingDragged = false;
 	public PlayerMovements playerMovementVar;
+	
+	[Header("Crafting UI")]
+	
+	public List<RecipeSO> allRecipes = new List<RecipeSO>();
+	public Transform recipeList;
+	public GameObject ingredientList;
+	public GameObject recipeButtonPrefab;
+	public Button craftButton;
+	public GameObject craftReqUI;
+	public GameObject ingredientSlotPrefab;
 	
 	[Header("Item Interactors")]
 	
@@ -32,33 +50,66 @@ public class Inventory : MonoBehaviour
 	private Material originalMaterial;
 	private Renderer lookedAtRenderer;
 	
+	[Header("Hotbar Visual Changes")]
+	private int equippedHotbarIndex = 0;
+	public float equippedOpacity = 0.95f;
+	public float normalOpacity = 0.60f;
+	
+	[Header("Item Desc UI")]
+	public GameObject ItemDescUI;
+	public TextMeshProUGUI showItemName;
+	public TextMeshProUGUI showItemDesc;
+	public Image showItemImage;
+	
+	public bool craftMode;
+	
+	[Header("Equipment UI")]
+	public InventoryItemSlots[] equipmentSlotsIndex = new InventoryItemSlots[3];
+	public TextMeshProUGUI totalDefenseNum;
+	
+	[HideInInspector]
+	public RecipeButton currentSelectedButton;
+	
     void Awake()
     {
+		exitButton.onClick.AddListener(() => exitButtonPressed = true);
 		Cursor.visible = false;
 		Cursor.lockState = CursorLockMode.Locked;
         InventoryCanvas.SetActive(false);
 		inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<InventoryItemSlots>());
+		equipmentSlots.AddRange(equipmentSlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		
 		allSlots.AddRange(inventorySlots);
 		allSlots.AddRange(hotbarSlots);
+		allSlots.AddRange(equipmentSlots);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Tab))
+        if (Input.GetKeyDown(KeyCode.Tab) || exitButtonPressed)
 		{
 			if (InventoryCanvas != null)
-            {
-                InventoryCanvas.SetActive(!InventoryCanvas.activeInHierarchy);
+			{
+				InventoryCanvas.SetActive(!InventoryCanvas.activeInHierarchy);
 				
-				//Locks and unlocks coursor
-				Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
-				Cursor.visible = !Cursor.visible;
-				playerMovementVar.inventoryToggle = Cursor.visible;
-            }
+			if (InventoryCanvas.activeInHierarchy)
+			{
+				PopulateRecipeList();
+			}
+			else
+			{
+				// Reset selection tracker when closing the window
+				currentSelectedButton = null;
+				craftMode = false;
+			}
+			Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
+			Cursor.visible = !Cursor.visible;
+			playerMovementVar.inventoryToggle = Cursor.visible;
+			exitButtonPressed = false;
 		}
+	}
 		
 		if (Input.GetKeyDown(KeyCode.O))
 		{
@@ -75,6 +126,13 @@ public class Inventory : MonoBehaviour
 		StartDrag();
 		UpdateDragItemPosition();
 		EndDrag();
+		
+		HandleHotbarSelection();
+		HandleDropEquippedItem();
+		UpdateHotbarOpacity();
+		
+		UpdateItemDescription();
+		UpdatePlayerDefense();
     }
 	
 	public void AddItem(ItemSO itemToAdd, int amount)
@@ -120,6 +178,7 @@ public class Inventory : MonoBehaviour
 			Debug.Log("Inventory is full, could not add " + remaining + " of " + itemToAdd.ItemName);
 		}
 	}
+	
 	private void StartDrag()
 	{
 		if (Input.GetMouseButtonDown(0))
@@ -164,20 +223,90 @@ public class Inventory : MonoBehaviour
 				return s;
 		}
 		
-		dragIcon.enabled = false;
-		draggedSlot = null;
-		isBeingDragged = false;
+		if (Input.GetMouseButtonUp(0) || !playerMovementVar.inventoryToggle)
+		{
+			dragIcon.enabled = false;	
+			
+			draggedSlot = null;
+			isBeingDragged = false;
+		}
 		return null;
 	}
 	
 	private void HandleDrop(InventoryItemSlots from, InventoryItemSlots to)
-	{
+	{	
 		if (from == to)
 			return;
 		
+		bool isEquipmentSlotDrop = false;
+		
+		if (equipmentSlotsIndex != null)
+		{
+			for (int i = 0; i < equipmentSlotsIndex.Length; i++)
+			{
+				if (equipmentSlotsIndex[i] != null && equipmentSlotsIndex[i] == to)
+				{
+					isEquipmentSlotDrop = true;
+					break;
+				}
+			}
+		}
+		
+		Debug.Log($"Is Equipment Slot? {isEquipmentSlotDrop}");
+		
+		if (isEquipmentSlotDrop)
+		{
+			ItemSO itemToEquip = from.GetItem();
+			
+			if (itemToEquip != null && itemToEquip.itemTag != SlotTag.None)
+			{
+				int targetIndex = System.Array.IndexOf(equipmentSlotsIndex, to);
+				
+				bool isCorrectArmorType = 
+				(targetIndex == 0 && itemToEquip.itemTag == SlotTag.Helmet) ||
+				(targetIndex == 1 && itemToEquip.itemTag == SlotTag.Chestplate) ||
+				(targetIndex == 2 && itemToEquip.itemTag == SlotTag.Leggings);
+				
+				Debug.Log("is amor correct type " + isCorrectArmorType);
+				if (!isCorrectArmorType)
+				{
+					Debug.Log("This item doesn't belong in this equipment slot!");
+					return; // Block the drop
+				}
+
+				// Get the amount being dragged
+				int amountToEquip = from.GetAmount();
+
+				// If the slot already has an item, we can grab it to send back to inventory or swap
+				ItemSO existingItem = to.GetItem();
+				int existingAmount = to.GetAmount();
+
+				// Clear source slot first
+				from.ClearSlot();
+
+				// Set the new item into the equipment slot using your EquipItem method or directly to the target slot
+				to.SetItem(itemToEquip, amountToEquip);
+
+				// If there was an old piece of armor, put it back into the main inventory
+				if (existingItem != null)
+				{
+					AddItem(existingItem, existingAmount);
+				}
+
+				Debug.Log("Successfully equipped: " + itemToEquip.ItemName);
+				return;
+			}
+			else
+			{
+				Debug.Log("This item cannot be equipped here!");
+				return; // Reject the drop if it's not valid armor
+			}
+		}
+	
 		// Item stacking
 		if(to.HasItem() && to.GetItem() == from.GetItem())
 		{
+			Debug.Log("Attempting to stack");
 			int max = to.GetItem().maxStackSize;
 			int space = max - to.GetAmount();
 			
@@ -197,6 +326,7 @@ public class Inventory : MonoBehaviour
 		// Different Item
 		if (to.HasItem())
 		{
+			Debug.Log("Attempting to swap");
 			ItemSO tempItem = to.GetItem();
 			int tempAmount = to.GetAmount();
 			
@@ -206,6 +336,7 @@ public class Inventory : MonoBehaviour
 		}
 		
 		// Empty Slot
+		Debug.Log("Filling Empty Slot");
 		to.SetItem(from.GetItem(), from.GetAmount());
 		from.ClearSlot();
 	}
@@ -284,5 +415,302 @@ public class Inventory : MonoBehaviour
 				}
 			}
 		}
+	}
+	
+	
+	private void UpdateHotbarOpacity()
+	{
+		for(int i=0; i < hotbarSlots.Count; i++)
+		{
+			Image icon = hotbarSlots[i].GetComponent<Image>();
+			if (icon != null)
+			{
+				icon.color = (i == equippedHotbarIndex) ? new Color(0,1,1,1): new Color(1,1,1,1); 
+			}
+		}
+	}
+	
+	private void HandleHotbarSelection()
+	{
+		for(int i=0; i < 6; i++)
+		{
+			if (Input.GetKeyDown((i+1).ToString()))
+			{
+				equippedHotbarIndex = i;
+				UpdateHotbarOpacity();
+			}
+		}
+	}
+	
+	private void HandleDropEquippedItem()
+	{
+		if (!Input.GetKeyDown(KeyCode.Q)) 
+			return;
+		
+		InventoryItemSlots equippedSlot = hotbarSlots[equippedHotbarIndex];
+		
+		if (!equippedSlot.HasItem())
+			return;
+		
+		ItemSO itemSO = equippedSlot.GetItem();
+		GameObject prefab = itemSO.itemPrefab;		
+		
+		if (prefab == null)
+			return;
+		
+		GameObject dropped = Instantiate(prefab, Camera.main.transform.position + Camera.main.transform.forward, Quaternion.identity);
+		
+		Item item = dropped.GetComponent<Item>();
+		item.item = itemSO;
+		item.amount = equippedSlot.GetAmount();
+		
+		equippedSlot.ClearSlot();
+	}
+	
+	private void UpdateItemDescription()
+	{
+		InventoryItemSlots hoveredSlot = GetDraggedSlot();
+		
+		if(craftMode)
+		{
+			ItemDescUI.SetActive(true);
+			craftReqUI.SetActive(true);
+		}
+		else
+		{
+			ItemDescUI.SetActive(false);
+			craftReqUI.SetActive(false);
+		}
+		
+		if(hoveredSlot != null && !craftMode)
+		{
+			ItemSO hoveredItem = hoveredSlot.GetItem(); 
+				
+			if(hoveredItem != null)
+			{
+				ItemDescUI.SetActive(true);
+				showItemName.text = hoveredItem.ItemName;
+				showItemDesc.text = hoveredItem.itemDesc;
+				showItemImage.sprite = hoveredItem.icon;
+				return;
+			}
+		}
+	}
+	
+	public void UpdateCraftingDescription(RecipeSO recipe)
+	{
+		if (craftMode)
+		{
+			if (recipe == null) 
+			{
+				Debug.LogWarning("Recipe is null!");
+				return; 
+			}
+			
+			// Update basic item info
+			ItemSO getItem = recipe.itemOutput;
+			showItemName.text = recipe.recipeName;
+			showItemDesc.text = getItem.itemDesc;
+			showItemImage.sprite = recipe.recipeIcon;
+			
+			// --- CLEAR EXISTING INGREDIENT UI ---
+			foreach (Transform child in ingredientList.transform)
+			{
+				Destroy(child.gameObject);
+			}
+			
+			// --- POPULATE REQUIRED INGREDIENTS ---
+			foreach (Recipe ingredientReq in recipe.itemsRequired)
+			{
+				if (ingredientSlotPrefab != null)
+				{
+					GameObject slotObj = Instantiate(ingredientSlotPrefab, ingredientList.transform);
+					IngredientSlotUI slotUI = slotObj.GetComponent<IngredientSlotUI>();
+					
+					if (slotUI != null)
+					{
+						// Check how many of this item the player currently owns across all slots
+						int playerAmount = GetTotalItemAmount(ingredientReq.itemSO);
+						// Setup the UI display
+						slotUI.Setup(ingredientReq.itemSO, ingredientReq.itemAmount, playerAmount);
+					}
+				}
+			}
+		}
+	}
+	
+	// Helper method to count how many of a specific ItemSO the player has in their inventory/hotbar
+	public int GetTotalItemAmount(ItemSO itemToCount)
+	{
+		int total = 0;
+		foreach (InventoryItemSlots slot in allSlots)
+		{
+			if (slot.HasItem() && slot.GetItem() == itemToCount)
+			{
+				total += slot.GetAmount();
+			}
+		}
+		return total;
+	}
+	
+	public void PopulateRecipeList()
+	{
+		if (recipeList == null || recipeButtonPrefab == null)
+		{
+			Debug.LogWarning("Recipe List Content or Recipe Button Prefab is not assigned!");
+			return;
+		}
+		
+		// Clear any existing buttons first
+		foreach (Transform child in recipeList)
+		{
+			Destroy(child.gameObject);
+		}
+		
+		// Loop through all recipes and instantiate buttons as children of the container
+		foreach (RecipeSO recipe in allRecipes)
+		{
+			GameObject buttonObj = Instantiate(recipeButtonPrefab, recipeList);
+			buttonObj.SetActive(true);
+			
+			RecipeButton recipeButtonScript = buttonObj.GetComponent<RecipeButton>();
+			
+			if (recipeButtonScript != null)
+			{
+				recipeButtonScript.Initialize(recipe, this);
+			}
+		}
+		// Force Unity UI to update layout dimensions so buttons don't collapse to 0 size
+		LayoutRebuilder.ForceRebuildLayoutImmediate(recipeList as RectTransform);
+	}
+	
+	public void CraftItem(RecipeSO recipe)
+	{
+		if (recipe == null) return;
+		
+		// 1. Verify if player has enough of all required ingredients
+		foreach (Recipe ingredientReq in recipe.itemsRequired)
+		{
+			int playerAmount = GetTotalItemAmount(ingredientReq.itemSO);
+			if (playerAmount < ingredientReq.itemAmount)
+			{
+            Debug.Log("(Buzzer sfx) Not enough ingredients to craft " + recipe.recipeName);
+            return;
+			}
+		}
+		
+		// 2. Deduct the ingredients from the inventory
+		foreach (Recipe ingredientReq in recipe.itemsRequired)
+		{
+			int remainingToRemove = ingredientReq.itemAmount;
+			
+			foreach (InventoryItemSlots slot in allSlots)
+			{
+				if (slot.HasItem() && slot.GetItem() == ingredientReq.itemSO)
+				{
+					int currentAmount = slot.GetAmount();
+					if (currentAmount >= remainingToRemove)
+					{
+						slot.RemoveAmount(remainingToRemove);
+						remainingToRemove = 0;
+						break;
+					}
+					else
+					{
+						remainingToRemove -= currentAmount;
+						slot.ClearSlot();
+					}
+
+                if (remainingToRemove <= 0)
+                    break;
+				}
+			}
+		}
+		
+		// 3. Add the crafted item output to inventory
+		if (recipe.itemOutput != null)
+		{
+			AddItem(recipe.itemOutput, recipe.craftOutputAmount);
+			Debug.Log("Successfully crafted: " + recipe.recipeName);
+		}
+		
+		// 4. Refresh the crafting description and ingredient amounts UI
+		UpdateCraftingDescription(recipe);
+	}
+	
+	
+	public void EquipItem(ItemSO item, int amount = 1)
+	{
+		if (item == null) return;
+		
+		int targetIndex = 0;
+		
+		// Match the item's SlotTag to your equipment array index
+		switch (item.itemTag)
+		{
+			
+			case SlotTag.Helmet:
+			targetIndex = 0;
+			break;
+			
+			case SlotTag.Chestplate:
+            targetIndex = 1;
+            break;
+			
+			case SlotTag.Leggings:
+            targetIndex = 2;
+            break;
+			
+			case SlotTag.None:
+			default:
+			Debug.Log("This item cannot be equipped!");
+            return;
+		}
+		
+		if (targetIndex < 0 || targetIndex >= equipmentSlotsIndex.Length) 
+			return;
+		
+		InventoryItemSlots targetSlot = equipmentSlotsIndex[targetIndex];
+		
+		// If the slot already has an item, return it to the inventory first
+		if (targetSlot.HasItem())
+		{
+			ItemSO oldItem = targetSlot.GetItem();
+			int oldAmount = targetSlot.GetAmount();
+			AddItem(oldItem, oldAmount);
+		}
+		
+	// Place the new armor piece into its correct designated slot
+	targetSlot.SetItem(item, amount);
+	Debug.Log("Equipped: " + item.ItemName + " to index: " + targetIndex);
+	}
+	
+	public int GetTotalDefense()
+	{
+		int totalDefense = 0;
+		
+		foreach (InventoryItemSlots slot in equipmentSlotsIndex)
+		{
+			if (slot != null && slot.HasItem())
+			{
+				ItemSO equippedItem = slot.GetItem();
+				if (equippedItem != null)
+				{
+					totalDefense += equippedItem.defense;
+				}
+			}
+		}
+    return totalDefense;
+	}
+	
+	public void UpdatePlayerDefense()
+	{
+		int currentDefense = GetTotalDefense();
+		// Check if you have assigned your UI text component in the Inspector
+		if (totalDefenseNum != null)
+		{
+			totalDefenseNum.text = currentDefense.ToString();
+		}
+		Debug.Log("Total Player Defense: " + currentDefense);
 	}
 }

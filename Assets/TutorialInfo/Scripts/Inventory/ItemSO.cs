@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum SlotTag { None, Head, Chest, Legs, Feet }
+public enum SlotTag { None, Helmet, Chestplate, Leggings}
 
 [CreateAssetMenu(menuName = "Scriptable Objects/Item")]
 public class ItemSO : ScriptableObject
@@ -11,6 +11,8 @@ public class ItemSO : ScriptableObject
 	public int maxStackSize;
 	public GameObject itemPrefab;
 	public GameObject heldItemPrefab;
+	public string itemDesc;
+	public int defense = 0;
 
     [Header("If the item can be equipped")]
     public GameObject equipmentPrefab;

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2569d6718a215d34cbc4701c43083340, type: 3}
+  m_Name: Iron Bar
+  m_EditorClassIdentifier: Assembly-CSharp::NewScriptableObjectScript
+  ItemName: Iron Bar
+  icon: {fileID: -586706514, guid: 0dece497bdf3a5b4681433c420b1407d, type: 3}
+  itemTag: 0
+  maxStackSize: 99
+  itemPrefab: {fileID: 0}
+  heldItemPrefab: {fileID: 0}
+  itemDesc: A strong metalic bar yet to be processed for industrial purposes. Used
+    as material.
+  equipmentPrefab: {fileID: 0}

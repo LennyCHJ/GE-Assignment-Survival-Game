@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2569d6718a215d34cbc4701c43083340, type: 3}
-  m_Name: Gold
+  m_Name: Copper Ore
   m_EditorClassIdentifier: Assembly-CSharp::NewScriptableObjectScript
-  ItemName: Gold
-  icon: {fileID: -61751245, guid: 98959cfcf097c4941a573723c43e7a21, type: 3}
+  ItemName: Copper Ore
+  icon: {fileID: -869634324, guid: 98959cfcf097c4941a573723c43e7a21, type: 3}
   itemTag: 0
   maxStackSize: 99
-  itemPrefab: {fileID: 0}
-  heldItemPrefab: {fileID: 0}
+  itemPrefab: {fileID: 1317317059337867321, guid: 6950f284dd44b884f8701c3939ce6b0c, type: 3}
+  heldItemPrefab: {fileID: 618788123722037144, guid: 1218bef2be84b2b4e979e917f9e5f9f0, type: 3}
+  itemDesc: A increbly old ore, but it is still sturdy and valuable that can be used
+    as a material. Use a furnace to smelt the ore to a bar.
   equipmentPrefab: {fileID: 0}
