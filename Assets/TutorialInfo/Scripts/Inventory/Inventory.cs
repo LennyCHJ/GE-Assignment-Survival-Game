@@ -11,6 +11,11 @@ public class Inventory : MonoBehaviour
 	
 	[Header("Inventory UI")]
 	
+	public GameObject inventoryPanel; 
+	public GameObject craftingPanel; 
+	public Button inventoryTabButton; 
+	public Button craftingTabButton;
+	
 	public GameObject InventoryCanvas;
 	
 	public Button exitButton;
@@ -67,8 +72,14 @@ public class Inventory : MonoBehaviour
 	public InventoryItemSlots[] equipmentSlotsIndex = new InventoryItemSlots[3];
 	public TextMeshProUGUI totalDefenseNum;
 	
+	[Header("Hotbar Slot Spawn")]
+	public RectTransform hotbarParentObj;  
+	public Transform hotbarSpawnIn;          
+	public Transform hotbarSpawnOut;
+	
 	[HideInInspector]
 	public RecipeButton currentSelectedButton;
+	public bool isInInventoryUI = false;
 	
     void Awake()
     {
@@ -76,6 +87,7 @@ public class Inventory : MonoBehaviour
 		Cursor.visible = false;
 		Cursor.lockState = CursorLockMode.Locked;
         InventoryCanvas.SetActive(false);
+		craftingPanel.SetActive(false);
 		inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<InventoryItemSlots>());
 		equipmentSlots.AddRange(equipmentSlotParent.GetComponentsInChildren<InventoryItemSlots>());
@@ -83,6 +95,9 @@ public class Inventory : MonoBehaviour
 		allSlots.AddRange(inventorySlots);
 		allSlots.AddRange(hotbarSlots);
 		allSlots.AddRange(equipmentSlots);
+		
+		OpenInventoryTab();
+		CloseInventorySystem();
     }
 
     // Update is called once per frame
@@ -92,24 +107,35 @@ public class Inventory : MonoBehaviour
 		{
 			if (InventoryCanvas != null)
 			{
-				InventoryCanvas.SetActive(!InventoryCanvas.activeInHierarchy);
+				// Determine the new state before toggling it
+				bool willBeActive = !InventoryCanvas.activeInHierarchy;
+				InventoryCanvas.SetActive(willBeActive);
 				
-			if (InventoryCanvas.activeInHierarchy)
-			{
-				PopulateRecipeList();
+				if (willBeActive)
+				{
+					// OPENING: Default to Inventory Tab, move Hotbar IN, populate recipes
+					OpenInventoryTab();
+					PopulateRecipeList();
+				}
+				else
+				{
+					// CLOSING: Move Hotbar OUT and reset states
+					CloseInventorySystem();
+				}
 			}
 			else
 			{
-				// Reset selection tracker when closing the window
+				// Fallback reset if canvas reference is missing
 				currentSelectedButton = null;
 				craftMode = false;
 			}
+			
+			// Cursor & State updates
 			Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
 			Cursor.visible = !Cursor.visible;
 			playerMovementVar.inventoryToggle = Cursor.visible;
 			exitButtonPressed = false;
 		}
-	}
 		
 		if (Input.GetKeyDown(KeyCode.O))
 		{
@@ -185,14 +211,25 @@ public class Inventory : MonoBehaviour
 		{
 			InventoryItemSlots hovered = GetDraggedSlot();
 			
-			if (hovered != null && hovered.GetItem().icon)
+			// 1. Ensure the slot is valid and actually contains an item
+			if (hovered != null && hovered.HasItem() && hovered.GetItem() != null)
 			{
-				draggedSlot = hovered;
-				isBeingDragged = true;
+				ItemSO item = hovered.GetItem();
 				
-				dragIcon.sprite = hovered.GetItem().icon;
-				dragIcon.color = new Color(1f, 1f, 1f, 0.5f);
-				dragIcon.enabled = true;
+				// 2. Ensure the item has an icon and dragIcon reference is assigned in the Inspector
+				if (item.icon != null && dragIcon != null)
+				{
+					draggedSlot = hovered;
+					isBeingDragged = true;
+					
+					dragIcon.sprite = item.icon;
+					dragIcon.color = new Color(1f, 1f, 1f, 0.5f);
+					dragIcon.enabled = true;
+				}
+				else if (dragIcon == null)
+				{
+					Debug.LogWarning("Drag Icon is not assigned in the Inventory Inspector!");
+				}
 			}
 		}
 	}
@@ -712,5 +749,84 @@ public class Inventory : MonoBehaviour
 			totalDefenseNum.text = currentDefense.ToString();
 		}
 		Debug.Log("Total Player Defense: " + currentDefense);
+	}
+
+	public void OpenInventoryTab()
+	{
+		if (inventoryPanel != null) 
+			inventoryPanel.SetActive(true);
+		if (craftingPanel != null) 
+			craftingPanel.SetActive(false);
+		
+		craftMode = false;
+		isInInventoryUI = true; // Tell hotbar we are inside the inventory UI (no glow)
+		
+		// Move Hotbar to the "In" spawn location inside the inventory UI
+		MoveHotbarTo(hotbarSpawnIn);
+		
+		// Style tab buttons...
+		if (inventoryTabButton != null)
+		{
+			inventoryTabButton.transform.localScale = Vector3.one * 1.15f;
+			if (inventoryTabButton.targetGraphic is Image invImg) 
+				invImg.color = Color.white;
+		}
+		if (craftingTabButton != null)
+		{
+			craftingTabButton.transform.localScale = Vector3.one;
+			if (craftingTabButton.targetGraphic is Image craftImg) 
+				craftImg.color = new Color(0.5f, 0.5f, 0.5f, 1f);
+		}
+	}
+	
+	public void OpenCraftingTab()
+	{
+		if (inventoryPanel != null) 
+			inventoryPanel.SetActive(false);
+		if (craftingPanel != null) 
+			craftingPanel.SetActive(true);
+		
+		craftMode = true;
+		isInInventoryUI = true; // Also inside the menu system, so keep glow disabled here too
+		
+		// Move Hotbar to the "In" spawn location
+		MoveHotbarTo(hotbarSpawnIn);
+		
+		// Style tab buttons...
+		if (craftingTabButton != null)
+		{
+			craftingTabButton.transform.localScale = Vector3.one * 1.15f;
+			if (craftingTabButton.targetGraphic is Image craftImg) 
+				craftImg.color = Color.white;
+		}
+		if (inventoryTabButton != null)
+		{
+			inventoryTabButton.transform.localScale = Vector3.one;
+			if (inventoryTabButton.targetGraphic is Image invImg) 
+				invImg.color = new Color(0.5f, 0.5f, 0.5f, 1f);
+		}
+	}
+	// Call this when closing your entire inventory canvas/menu
+	public void CloseInventorySystem()
+	{
+		if (inventoryPanel != null) 
+			inventoryPanel.SetActive(false);
+		if (craftingPanel != null) 
+			craftingPanel.SetActive(false);
+		
+		isInInventoryUI = false; // Back to normal gameplay (glow enabled)
+		
+		// Move Hotbar back to the "Out" gameplay location
+		MoveHotbarTo(hotbarSpawnOut);
+	}
+	
+	private void MoveHotbarTo(Transform targetSpawn)
+	{
+		if (hotbarParentObj != null && targetSpawn != null)
+		{
+			hotbarParentObj.SetParent(targetSpawn);
+			hotbarParentObj.anchoredPosition = Vector2.zero; // Snaps cleanly into place
+			hotbarParentObj.localScale = Vector3.one;        // Prevents UI scaling bugs
+		}
 	}
 }
