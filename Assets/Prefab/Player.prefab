@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 3981882671236278462}
   - component: {fileID: 1159721738838317652}
   - component: {fileID: 5570629104992407335}
-  - component: {fileID: 4866433695621262006}
   - component: {fileID: 2109694843136028592}
   - component: {fileID: 7276248125560727686}
+  - component: {fileID: 371958560885913040}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -113,33 +113,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &4866433695621262006
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 62278735850340383}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79ded3a650a594d4f99316efa4c9faca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovements
-  playerCamera: {fileID: 2625300888207813213}
-  cameraPivot: {fileID: 3480113756582917077}
-  walkSpeed: 6
-  runSpeed: 12
-  jumpPower: 7
-  lookSpeed: 2
-  lookXLimit: 45
-  defaultHeight: 2
-  crouchHeight: 1
-  crouchSpeed: 3
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  groundCheckDistance: 0.15
-  inventoryToggle: 0
 --- !u!114 &2109694843136028592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166,6 +139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRaycast
   headTransform: {fileID: 3480113756582917077}
   playerCamera: {fileID: 2625300888207813213}
+  rayLine: {fileID: 0}
   rayLength: 10
   rayColor: {r: 0.4470588, g: 1, b: 0.9046094, a: 1}
   grabbableLayers:
@@ -176,6 +150,33 @@ MonoBehaviour:
   holdHeight: 0
   dropClearance: 0.05
   maxDropAdjustment: 3
+--- !u!114 &371958560885913040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62278735850340383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6599dc0426502fc4a9a50e33571e39cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovements
+  playerCamera: {fileID: 2625300888207813213}
+  cameraPivot: {fileID: 3480113756582917077}
+  walkSpeed: 6
+  runSpeed: 12
+  jumpPower: 7
+  lookSpeed: 2
+  lookXLimit: 45
+  defaultHeight: 2
+  crouchHeight: 1
+  crouchSpeed: 3
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  groundCheckDistance: 0.15
+  inventoryToggle: 0
 --- !u!1 &131669291785274106
 GameObject:
   m_ObjectHideFlags: 0
