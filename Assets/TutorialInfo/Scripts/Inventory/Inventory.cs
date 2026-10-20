@@ -270,100 +270,70 @@ public class Inventory : MonoBehaviour
 		return null;
 	}
 	
+	// Handles what the inventory slot displays (icons & amount)
 	private void HandleDrop(InventoryItemSlots from, InventoryItemSlots to)
-	{	
+	{
+		Debug.Log($"HandleDrop called! From: {(from != null ? from.name : "null")} To: {(to != null ? to.name : "null")}");
+		
 		if (from == to)
 			return;
 		
-		bool isEquipmentSlotDrop = false;
+		ItemSO itemToEquip = from.GetItem();
 		
-		if (equipmentSlotsIndex != null)
+		// --- CHECK IF TARGET SLOT IS AN EQUIPMENT SLOT ---
+		if (to.slotType != SlotTag.None)
 		{
-			for (int i = 0; i < equipmentSlotsIndex.Length; i++)
+			if (itemToEquip == null || itemToEquip.itemTag == SlotTag.None)
 			{
-				if (equipmentSlotsIndex[i] != null && equipmentSlotsIndex[i] == to)
-				{
-					isEquipmentSlotDrop = true;
-					break;
-				}
-			}
-		}
-		
-		Debug.Log($"Is Equipment Slot? {isEquipmentSlotDrop}");
-		
-		if (isEquipmentSlotDrop)
-		{
-			ItemSO itemToEquip = from.GetItem();
-			
-			if (itemToEquip != null && itemToEquip.itemTag != SlotTag.None)
-			{
-				int targetIndex = System.Array.IndexOf(equipmentSlotsIndex, to);
-				
-				bool isCorrectArmorType = 
-				(targetIndex == 0 && itemToEquip.itemTag == SlotTag.Helmet) ||
-				(targetIndex == 1 && itemToEquip.itemTag == SlotTag.Chestplate) ||
-				(targetIndex == 2 && itemToEquip.itemTag == SlotTag.Leggings);
-				
-				Debug.Log("is amor correct type " + isCorrectArmorType);
-				if (!isCorrectArmorType)
-				{
-					Debug.Log("This item doesn't belong in this equipment slot!");
-					return; // Block the drop
-				}
-
-				// Get the amount being dragged
-				int amountToEquip = from.GetAmount();
-
-				// If the slot already has an item, we can grab it to send back to inventory or swap
-				ItemSO existingItem = to.GetItem();
-				int existingAmount = to.GetAmount();
-
-				// Clear source slot first
-				from.ClearSlot();
-
-				// Set the new item into the equipment slot using your EquipItem method or directly to the target slot
-				to.SetItem(itemToEquip, amountToEquip);
-
-				// If there was an old piece of armor, put it back into the main inventory
-				if (existingItem != null)
-				{
-					AddItem(existingItem, existingAmount);
-				}
-
-				Debug.Log("Successfully equipped: " + itemToEquip.ItemName);
+				Debug.Log("This item cannot be equipped!");
 				return;
 			}
-			else
+			
+			// Check if the item's tag matches the slot's specific type (e.g. Helmet slot only takes Helmets)	
+			if (itemToEquip.itemTag != to.slotType)
 			{
-				Debug.Log("This item cannot be equipped here!");
-				return; // Reject the drop if it's not valid armor
+				Debug.Log($"This {itemToEquip.itemTag} doesn't belong in a {to.slotType} slot!");
+				return;
 			}
+			
+			// Handle equipping / swapping
+			int amountToEquip = from.GetAmount();
+			ItemSO existingItem = to.GetItem();
+			int existingAmount = to.GetAmount();
+			
+			from.ClearSlot();
+			to.SetItem(itemToEquip, amountToEquip);
+			
+			if (existingItem != null)
+			{
+				AddItem(existingItem, existingAmount);
+			}
+			
+			Debug.Log("Successfully equipped: " + itemToEquip.ItemName);
+			UpdatePlayerDefense();
+			return;
 		}
-	
-		// Item stacking
-		if(to.HasItem() && to.GetItem() == from.GetItem())
+		
+		// --- NORMAL INVENTORY STACKING & SWAPPING ---
+		if (to.HasItem() && to.GetItem() == from.GetItem())
 		{
-			Debug.Log("Attempting to stack");
 			int max = to.GetItem().maxStackSize;
 			int space = max - to.GetAmount();
 			
 			if (space > 0)
 			{
 				int move = Mathf.Min(space, from.GetAmount());
-				
 				to.SetItem(to.GetItem(), to.GetAmount() + move);
 				from.SetItem(from.GetItem(), from.GetAmount() - move);
 				
-				if (from.GetAmount() <= 0);
+				if (from.GetAmount() <= 0)
 					from.ClearSlot();
 				return;
 			}
 		}
 		
-		// Different Item
 		if (to.HasItem())
 		{
-			Debug.Log("Attempting to swap");
 			ItemSO tempItem = to.GetItem();
 			int tempAmount = to.GetAmount();
 			
@@ -371,9 +341,6 @@ public class Inventory : MonoBehaviour
 			from.SetItem(tempItem, tempAmount);
 			return;
 		}
-		
-		// Empty Slot
-		Debug.Log("Filling Empty Slot");
 		to.SetItem(from.GetItem(), from.GetAmount());
 		from.ClearSlot();
 	}
@@ -675,7 +642,7 @@ public class Inventory : MonoBehaviour
 		UpdateCraftingDescription(recipe);
 	}
 	
-	
+	//  Equips armor
 	public void EquipItem(ItemSO item, int amount = 1)
 	{
 		if (item == null) return;
@@ -786,7 +753,6 @@ public class Inventory : MonoBehaviour
 		if (craftingPanel != null) 
 			craftingPanel.SetActive(true);
 		
-		craftMode = true;
 		isInInventoryUI = true; // Also inside the menu system, so keep glow disabled here too
 		
 		// Move Hotbar to the "In" spawn location

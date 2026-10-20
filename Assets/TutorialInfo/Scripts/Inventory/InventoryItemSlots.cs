@@ -16,6 +16,10 @@ public class InventoryItemSlots : MonoBehaviour, IPointerEnterHandler, IPointerE
 	
 	private RecipeSO recipeSelected;
 	
+	[Header("Slot Type")]
+	public SlotTag slotType = SlotTag.None;
+	public Sprite defaultIcon;
+
 	private void Awake()
 	{
 		iconImage = transform.GetChild(0).GetComponent<Image>();
@@ -43,23 +47,12 @@ public class InventoryItemSlots : MonoBehaviour, IPointerEnterHandler, IPointerE
 	
 	public void UpdateSlots()
 	{
-		if (iconImage != null)
+		if (iconImage == null || amountText == null)
 		{
 			iconImage = transform.GetChild(0).GetComponent<Image>();
 			amountText = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
 		}
-		
-		if (heldItem != null)
-		{
-			iconImage.enabled = true;
-			iconImage.sprite = heldItem.icon;
-			amountText.text = itemAmount.ToString();
-		}
-		else
-		{
-			iconImage.enabled = false;
-			amountText.text = "";
-		}
+		UpdateVisuals();
 	}
 	
 	public int AddAmount(int amountToAdd)
@@ -109,23 +102,50 @@ public class InventoryItemSlots : MonoBehaviour, IPointerEnterHandler, IPointerE
 	
 	private void UpdateVisuals()
     {
-        if (heldItem != null)
-        {
-            // Show the image slot and set the sprite
-            if (iconImage != null)
-            {
-                iconImage.enabled = true;
-                iconImage.sprite = heldItem.icon;
-            }
-        }
-        else
-        {
-            // Hide the image slot
-            if (iconImage != null)
-            {
-                iconImage.enabled = false;
-                iconImage.sprite = null;
-            }
-        }
+        if (iconImage == null)
+			return;
+		
+		if (heldItem != null)
+		{
+			// --- SLOT HAS AN ITEM: Show real item icon ---
+			iconImage.enabled = true;
+			iconImage.sprite = heldItem.icon;
+			iconImage.color = Color.white; // Full color for active items
+			
+			if (amountText != null)
+			{
+				if (slotType != SlotTag.None)
+				{
+					amountText.text = "";
+					amountText.gameObject.SetActive(false);
+				}
+				else
+				{
+					amountText.text = itemAmount > 1 ? itemAmount.ToString() : "";
+					amountText.gameObject.SetActive(itemAmount > 1);
+				}
+			}
+		}
+		else
+		{
+			// --- SLOT IS EMPTY: Show the placeholder silhouette ---
+			if (defaultIcon != null)
+			{
+				iconImage.enabled = true;
+				iconImage.sprite = defaultIcon;
+				iconImage.color = new Color(1f, 1f, 1f, 0.4f); // Semi-transparent watermark look
+			}
+			else
+			{
+				iconImage.enabled = false;
+				iconImage.sprite = null;
+			}
+			
+			if (amountText != null)
+			{
+				amountText.text = "";
+				amountText.gameObject.SetActive(false);
+			}
+		}
 	}
 }
