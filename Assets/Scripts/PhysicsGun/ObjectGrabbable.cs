@@ -3,6 +3,11 @@ using UnityEngine;
 
 public class ObjectGrabbable : MonoBehaviour
 {
+    [Header("Item Settings")]
+    public ItemSO itemToStore;
+    public int itemAmount = 1;
+
+    [Header("Highlight Settings")]
     public Renderer objectRenderer;
     public Color highlightColor = Color.green;
 
