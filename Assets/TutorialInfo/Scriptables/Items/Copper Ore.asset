@@ -17,7 +17,8 @@ MonoBehaviour:
   itemTag: 0
   maxStackSize: 99
   itemPrefab: {fileID: 1317317059337867321, guid: 6950f284dd44b884f8701c3939ce6b0c, type: 3}
-  heldItemPrefab: {fileID: 618788123722037144, guid: 1218bef2be84b2b4e979e917f9e5f9f0, type: 3}
+  heldItemPrefab: {fileID: 100000, guid: e9089b1db16b58f4282a94e020b9c0e8, type: 3}
   itemDesc: A increbly old ore, but it is still sturdy and valuable that can be used
     as a material. Use a furnace to smelt the ore to a bar.
+  defense: 0
   equipmentPrefab: {fileID: 0}

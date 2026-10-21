@@ -18,7 +18,10 @@ public class Inventory : MonoBehaviour
 	
 	public GameObject InventoryCanvas;
 	
+	public Image exitButtonImage;
 	public Button exitButton;
+	public Sprite exitButtonInv;
+	public Sprite exitButtonGame;
 	private bool exitButtonPressed = false;
 	
 	public GameObject hotbarObj;
@@ -77,9 +80,14 @@ public class Inventory : MonoBehaviour
 	public Transform hotbarSpawnIn;          
 	public Transform hotbarSpawnOut;
 	
+	[Header("Hold Item")]
+	public Transform handTransform; 
+	private GameObject currentHeldItemObj;
+	private ItemSO lastActiveHotbarItem = null;
+	
 	[HideInInspector]
 	public RecipeButton currentSelectedButton;
-	public bool isInInventoryUI = false;
+	public bool isInInventoryUI = false; 
 	
     void Awake()
     {
@@ -157,6 +165,15 @@ public class Inventory : MonoBehaviour
 		HandleDropEquippedItem();
 		UpdateHotbarOpacity();
 		
+		if (hotbarSlots.Count > equippedHotbarIndex)
+		{
+			ItemSO currentActiveItem = hotbarSlots[equippedHotbarIndex].HasItem() ? hotbarSlots[equippedHotbarIndex].GetItem() : null;
+			if (currentActiveItem != lastActiveHotbarItem)
+			{
+				UpdateHeldItemVisuals(equippedHotbarIndex);
+			}
+		}
+
 		UpdateItemDescription();
 		UpdatePlayerDefense();
     }
@@ -442,6 +459,7 @@ public class Inventory : MonoBehaviour
 			{
 				equippedHotbarIndex = i;
 				UpdateHotbarOpacity();
+				UpdateHeldItemVisuals(equippedHotbarIndex);
 			}
 		}
 	}
@@ -725,6 +743,7 @@ public class Inventory : MonoBehaviour
 		if (craftingPanel != null) 
 			craftingPanel.SetActive(false);
 		
+		exitButtonImage.sprite = exitButtonInv;
 		craftMode = false;
 		isInInventoryUI = true; // Tell hotbar we are inside the inventory UI (no glow)
 		
@@ -780,6 +799,7 @@ public class Inventory : MonoBehaviour
 		if (craftingPanel != null) 
 			craftingPanel.SetActive(false);
 		
+		exitButtonImage.sprite = exitButtonGame;
 		isInInventoryUI = false; // Back to normal gameplay (glow enabled)
 		
 		// Move Hotbar back to the "Out" gameplay location
@@ -793,6 +813,43 @@ public class Inventory : MonoBehaviour
 			hotbarParentObj.SetParent(targetSpawn);
 			hotbarParentObj.anchoredPosition = Vector2.zero; // Snaps cleanly into place
 			hotbarParentObj.localScale = Vector3.one;        // Prevents UI scaling bugs
+		}
+	}
+	
+	public void UpdateHeldItemVisuals(int selectedSlot)
+	{
+		// Make sure we have a valid hand transform and hotbar list
+		if (handTransform == null || hotbarSlots.Count == 0) 
+			return;
+		
+		// Get the slot at the selected hotbar index
+		if (selectedSlot < 0 || selectedSlot >= hotbarSlots.Count) 
+			return;
+		
+		InventoryItemSlots activeSlot = hotbarSlots[selectedSlot];
+		
+		// Check if the selected hotbar slot has changed or if we need to refresh
+		ItemSO selectedItem = activeSlot.HasItem() ? activeSlot.GetItem() : null;
+		
+		//Updates slot tracker
+		lastActiveHotbarItem = selectedItem;
+		
+		// Remove the old held item model from the hand
+		if (currentHeldItemObj != null)
+		{
+			Destroy(currentHeldItemObj);
+			currentHeldItemObj = null;
+		}
+		
+		// If the slot has an item and has a heldItemPrefab, instantiate it
+		if (selectedItem != null && selectedItem.heldItemPrefab != null)
+		{
+			currentHeldItemObj = Instantiate(selectedItem.heldItemPrefab, handTransform);
+			
+			// Reset local position and rotation so it snaps correctly into the hand
+			currentHeldItemObj.transform.localPosition = Vector3.zero;
+			currentHeldItemObj.transform.localRotation = Quaternion.identity;
+			currentHeldItemObj.transform.localScale = Vector3.one;
 		}
 	}
 }
