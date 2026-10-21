@@ -11,10 +11,14 @@ public class Attack : MonoBehaviour
 
     
     void Update()
-    {
-        if (Input.GetMouseButtonDown(0))
+	{
+		AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
+
+		if (Input.GetMouseButtonDown(0) &&
+			!state.IsName("Attack") &&
+			!anim.IsInTransition(0))
 		{
 			anim.SetTrigger("Attack");
 		}
-    }
+	}
 }

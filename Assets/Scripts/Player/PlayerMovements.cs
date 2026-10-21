@@ -7,6 +7,7 @@ public class PlayerMovements : MonoBehaviour
 {
     public Camera playerCamera;
     public Transform cameraPivot;
+	public Animator animator;
 
     public float walkSpeed = 6f;
     public float runSpeed = 12f;
@@ -116,6 +117,12 @@ public class PlayerMovements : MonoBehaviour
                     Quaternion.Euler(rotationX, 0f, 0f);
             }
         }
+		
+		if (animator != null)
+		{
+			animator.SetFloat("MoveX", moveInput.x * targetSpeed / walkSpeed);
+			animator.SetFloat("MoveZ", moveInput.y * targetSpeed / walkSpeed);
+		}
     }
 
     void FixedUpdate()
