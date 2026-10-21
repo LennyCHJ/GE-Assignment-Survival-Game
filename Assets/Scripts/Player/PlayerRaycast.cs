@@ -27,6 +27,7 @@ public class PlayerRaycast : MonoBehaviour
     private ObjectGrabbable currentTarget;
 
     private GameObject heldObject;
+    public GameObject HeldObject => heldObject;
     private Rigidbody heldRigidbody;
     private Collider[] heldColliders;
     private bool[] colliderWasEnabled;
