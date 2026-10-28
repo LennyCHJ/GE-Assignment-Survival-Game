@@ -19,7 +19,6 @@ public class Inventory : MonoBehaviour
 	public GameObject InventoryCanvas;
 	
 	public Image exitButtonImage;
-	public Button exitButton;
 	public Sprite exitButtonInv;
 	public Sprite exitButtonGame;
 	private bool exitButtonPressed = false;
@@ -91,7 +90,6 @@ public class Inventory : MonoBehaviour
 	
     void Awake()
     {
-		exitButton.onClick.AddListener(() => exitButtonPressed = true);
 		Cursor.visible = false;
 		Cursor.lockState = CursorLockMode.Locked;
         InventoryCanvas.SetActive(false);
@@ -113,36 +111,7 @@ public class Inventory : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Tab) || exitButtonPressed)
 		{
-			if (InventoryCanvas != null)
-			{
-				// Determine the new state before toggling it
-				bool willBeActive = !InventoryCanvas.activeInHierarchy;
-				InventoryCanvas.SetActive(willBeActive);
-				
-				if (willBeActive)
-				{
-					// OPENING: Default to Inventory Tab, move Hotbar IN, populate recipes
-					OpenInventoryTab();
-					PopulateRecipeList();
-				}
-				else
-				{
-					// CLOSING: Move Hotbar OUT and reset states
-					CloseInventorySystem();
-				}
-			}
-			else
-			{
-				// Fallback reset if canvas reference is missing
-				currentSelectedButton = null;
-				craftMode = false;
-			}
-			
-			// Cursor & State updates
-			Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
-			Cursor.visible = !Cursor.visible;
-			playerMovementVar.inventoryToggle = Cursor.visible;
-			exitButtonPressed = false;
+			ToggleInventory();
 		}
 		
 		if (Input.GetKeyDown(KeyCode.O))
@@ -179,6 +148,40 @@ public class Inventory : MonoBehaviour
 			}
 		}
     }
+	
+	public void ToggleInventory()
+	{
+		if (InventoryCanvas != null)
+			{
+				// Determine the new state before toggling it
+				bool willBeActive = !InventoryCanvas.activeInHierarchy;
+				InventoryCanvas.SetActive(willBeActive);
+				
+				if (willBeActive)
+				{
+					// OPENING: Default to Inventory Tab, move Hotbar IN, populate recipes
+					OpenInventoryTab();
+					PopulateRecipeList();
+				}
+				else
+				{
+					// CLOSING: Move Hotbar OUT and reset states
+					CloseInventorySystem();
+				}
+			}
+			else
+			{
+				// Fallback reset if canvas reference is missing
+				currentSelectedButton = null;
+				craftMode = false;
+			}
+			
+		// Cursor & State updates
+		Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
+		Cursor.visible = !Cursor.visible;
+		playerMovementVar.inventoryToggle = Cursor.visible;
+		exitButtonPressed = false;
+	}
 	
 	public void AddItem(ItemSO itemToAdd, int amount)
 	{
