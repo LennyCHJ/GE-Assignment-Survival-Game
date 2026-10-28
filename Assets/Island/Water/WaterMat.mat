@@ -115,7 +115,7 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _WaterDepth: 0.03
+    - _WaterDepth: 0.0001
     - _Wave_Amptitude: 2
     - _Wave_Frequency: 0.8
     - _Wave_Speed: 1

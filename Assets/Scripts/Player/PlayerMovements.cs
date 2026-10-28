@@ -23,6 +23,11 @@ public class PlayerMovements : MonoBehaviour
     public float groundCheckDistance = 0.15f;
 
     public bool inventoryToggle = false;
+	
+	[Header("Energy Check")]
+	public PlayerStats playerStats;
+	[SerializeField] private float regenDelay = 2.0f;
+	private float regenCooldownTimer = 0f;    
 
     private Rigidbody rb;
     private CapsuleCollider capsule;
@@ -55,23 +60,60 @@ public class PlayerMovements : MonoBehaviour
 
     void Update()
     {
-        // --- Input ---
-        bool isRunning =
-            Input.GetKey(KeyCode.LeftShift) && !inventoryToggle;
+		moveInput = (canMove && !inventoryToggle)
+            ? new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"))
+            : Vector2.zero;
+
+        bool isMoving = moveInput.sqrMagnitude > 0.01f;
+
+        bool isRunning = false;
+        if (playerStats != null)
+        {
+            float energy = playerStats.currentEnergy;
+            // FIXED: Only runs if the player has energy, holds Shift, is not in inventory, AND is actually moving
+            if (energy > 0 && Input.GetKey(KeyCode.LeftShift) && !inventoryToggle && isMoving)
+            {
+                isRunning = true;
+            }
+        }
 
         bool isCrouching =
             Input.GetKey(KeyCode.C) && canMove && !inventoryToggle;
 
-        moveInput = (canMove && !inventoryToggle)
-            ? new Vector2(
-                Input.GetAxis("Horizontal"),
-                Input.GetAxis("Vertical"))
-            : Vector2.zero;
-
         if (isCrouching)
             targetSpeed = crouchSpeed;
         else
-            targetSpeed = isRunning ? runSpeed : walkSpeed;
+		{
+			if (isRunning)
+			{
+				targetSpeed = runSpeed;
+				playerStats.currentEnergy -= 8f * Time.deltaTime;
+				playerStats.currentHunger -= 0.3f * Time.deltaTime;
+				
+				if (playerStats.currentEnergy < 0) 
+					playerStats.currentEnergy = 0;
+				
+				if (playerStats.currentHunger < 0) 
+					playerStats.currentHunger = 0;
+				
+				regenCooldownTimer = regenDelay; 
+			}
+			else
+			{
+				if (regenCooldownTimer > 0)
+				{
+					regenCooldownTimer -= Time.deltaTime;
+				}
+				
+				targetSpeed = walkSpeed;
+                if (regenCooldownTimer <= 0 && playerStats.currentEnergy < playerStats.maxEnergy)
+                {
+                    playerStats.currentEnergy += 3f * Time.deltaTime;
+                    if (playerStats.currentEnergy > playerStats.maxEnergy) 
+						playerStats.currentEnergy = playerStats.maxEnergy;
+                }
+			}
+		}
 
         if (Input.GetButtonDown("Jump") &&
             canMove && !inventoryToggle)

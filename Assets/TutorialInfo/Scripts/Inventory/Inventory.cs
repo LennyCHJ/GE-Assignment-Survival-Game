@@ -18,7 +18,10 @@ public class Inventory : MonoBehaviour
 	
 	public GameObject InventoryCanvas;
 	
+	public Image exitButtonImage;
 	public Button exitButton;
+	public Sprite exitButtonInv;
+	public Sprite exitButtonGame;
 	private bool exitButtonPressed = false;
 	
 	public GameObject hotbarObj;
@@ -77,9 +80,14 @@ public class Inventory : MonoBehaviour
 	public Transform hotbarSpawnIn;          
 	public Transform hotbarSpawnOut;
 	
+	[Header("Hold Item")]
+	public Transform handTransform; 
+	private GameObject currentHeldItemObj;
+	private ItemSO lastActiveHotbarItem = null;
+	
 	[HideInInspector]
 	public RecipeButton currentSelectedButton;
-	public bool isInInventoryUI = false;
+	public bool isInInventoryUI = false; 
 	
     void Awake()
     {
@@ -157,13 +165,25 @@ public class Inventory : MonoBehaviour
 		HandleDropEquippedItem();
 		UpdateHotbarOpacity();
 		
+		HandleConsumableItem();
+
 		UpdateItemDescription();
 		UpdatePlayerDefense();
+		
+		if (hotbarSlots.Count > equippedHotbarIndex)
+		{
+			ItemSO currentActiveItem = hotbarSlots[equippedHotbarIndex].HasItem() ? hotbarSlots[equippedHotbarIndex].GetItem() : null;
+			if (currentActiveItem != lastActiveHotbarItem)
+			{
+				UpdateHeldItemVisuals(equippedHotbarIndex);
+			}
+		}
     }
 	
 	public void AddItem(ItemSO itemToAdd, int amount)
 	{
 		int remaining = amount;
+		int initialAmount = amount;
 		
 		foreach(InventoryItemSlots slot in allSlots)
 		{
@@ -180,6 +200,14 @@ public class Inventory : MonoBehaviour
 					slot.SetItem(itemToAdd, currentAmount + amountToAdd);
 					remaining -= amountToAdd;
 					
+					int successfullyAdded = initialAmount - remaining;
+					
+					// Trigger notification for whatever was successfully added
+					if (successfullyAdded > 0 && ItemNotifier.Instance != null)
+					{
+						ItemNotifier.Instance.ShowNotification(itemToAdd.ItemName, successfullyAdded, true, itemToAdd.icon);
+					}
+					
 					if (remaining <= 0)
 						return;
 				}
@@ -194,10 +222,18 @@ public class Inventory : MonoBehaviour
 				slot.SetItem(itemToAdd, amountToPlace);
 				remaining -= amountToPlace;
 				
+				int successfullyAdded = initialAmount - remaining;
+				
+				if (successfullyAdded > 0 && ItemNotifier.Instance != null)
+				{
+					ItemNotifier.Instance.ShowNotification(itemToAdd.ItemName, successfullyAdded, true, itemToAdd.icon);
+				}
+					
 				if (remaining <= 0)
 					return;
 			}
 		}
+		
 		
 		if (remaining > 0)
 		{
@@ -429,7 +465,7 @@ public class Inventory : MonoBehaviour
 			Image icon = hotbarSlots[i].GetComponent<Image>();
 			if (icon != null)
 			{
-				icon.color = (i == equippedHotbarIndex) ? new Color(0,1,1,1): new Color(1,1,1,1); 
+				icon.color = (i == equippedHotbarIndex) ? new Color(0f,1f,1f,1f): new Color(0f,0f,0f,0.5f); 
 			}
 		}
 	}
@@ -442,6 +478,7 @@ public class Inventory : MonoBehaviour
 			{
 				equippedHotbarIndex = i;
 				UpdateHotbarOpacity();
+				UpdateHeldItemVisuals(equippedHotbarIndex);
 			}
 		}
 	}
@@ -469,6 +506,11 @@ public class Inventory : MonoBehaviour
 		item.amount = equippedSlot.GetAmount();
 		
 		equippedSlot.ClearSlot();
+		
+		if (item.item != null && ItemNotifier.Instance != null)
+		{
+			ItemNotifier.Instance.ShowNotification(item.item.ItemName, item.amount, false, item.item.icon);
+		}
 	}
 	
 	private void UpdateItemDescription()
@@ -598,8 +640,8 @@ public class Inventory : MonoBehaviour
 			int playerAmount = GetTotalItemAmount(ingredientReq.itemSO);
 			if (playerAmount < ingredientReq.itemAmount)
 			{
-            Debug.Log("(Buzzer sfx) Not enough ingredients to craft " + recipe.recipeName);
-            return;
+				Debug.Log("(Buzzer sfx) Not enough ingredients to craft " + recipe.recipeName);
+				return;
 			}
 		}
 		
@@ -715,7 +757,6 @@ public class Inventory : MonoBehaviour
 		{
 			totalDefenseNum.text = currentDefense.ToString();
 		}
-		Debug.Log("Total Player Defense: " + currentDefense);
 	}
 
 	public void OpenInventoryTab()
@@ -725,6 +766,7 @@ public class Inventory : MonoBehaviour
 		if (craftingPanel != null) 
 			craftingPanel.SetActive(false);
 		
+		exitButtonImage.sprite = exitButtonInv;
 		craftMode = false;
 		isInInventoryUI = true; // Tell hotbar we are inside the inventory UI (no glow)
 		
@@ -780,6 +822,7 @@ public class Inventory : MonoBehaviour
 		if (craftingPanel != null) 
 			craftingPanel.SetActive(false);
 		
+		exitButtonImage.sprite = exitButtonGame;
 		isInInventoryUI = false; // Back to normal gameplay (glow enabled)
 		
 		// Move Hotbar back to the "Out" gameplay location
@@ -793,6 +836,82 @@ public class Inventory : MonoBehaviour
 			hotbarParentObj.SetParent(targetSpawn);
 			hotbarParentObj.anchoredPosition = Vector2.zero; // Snaps cleanly into place
 			hotbarParentObj.localScale = Vector3.one;        // Prevents UI scaling bugs
+		}
+	}
+	
+	public void UpdateHeldItemVisuals(int selectedSlot)
+	{
+		// Make sure we have a valid hand transform and hotbar list
+		if (handTransform == null || hotbarSlots.Count == 0) 
+			return;
+		
+		// Get the slot at the selected hotbar index
+		if (selectedSlot < 0 || selectedSlot >= hotbarSlots.Count) 
+			return;
+		
+		InventoryItemSlots activeSlot = hotbarSlots[selectedSlot];
+		
+		// Check if the selected hotbar slot has changed or if we need to refresh
+		ItemSO selectedItem = activeSlot.HasItem() ? activeSlot.GetItem() : null;
+		
+		//Updates slot tracker
+		lastActiveHotbarItem = selectedItem;
+		
+		// Remove the old held item model from the hand
+		if (currentHeldItemObj != null)
+		{
+			Destroy(currentHeldItemObj);
+			currentHeldItemObj = null;
+		}
+		
+		// If the slot has an item and has a heldItemPrefab, instantiate it
+		if (selectedItem != null && selectedItem.heldItemPrefab != null)
+		{
+			currentHeldItemObj = Instantiate(selectedItem.heldItemPrefab, handTransform);
+			
+			// Reset local position and rotation so it snaps correctly into the hand
+			currentHeldItemObj.transform.localPosition = Vector3.zero;
+			currentHeldItemObj.transform.localRotation = Quaternion.identity;
+			currentHeldItemObj.transform.localScale = Vector3.one;
+		}
+	}
+	
+	private void HandleConsumableItem()
+	{
+		// Press 'E' to use the item, only during active gameplay (when Inventory Canvas is closed)
+		if (Input.GetKeyDown(KeyCode.E) && (InventoryCanvas == null || !InventoryCanvas.activeInHierarchy))
+		{
+			if (hotbarSlots.Count > equippedHotbarIndex)
+			{
+				InventoryItemSlots activeSlot = hotbarSlots[equippedHotbarIndex];
+				
+				if (activeSlot.HasItem())
+				{
+					ItemSO item = activeSlot.GetItem();
+					
+					// Check if the item is marked as consumable
+					if (item.isConsumable)
+					{
+						// 1. Increase Player Hunger via PlayerStats script
+						PlayerStats stats = FindAnyObjectByType<PlayerStats>();
+						if (stats != null)
+						{
+							stats.currentHunger += item.hungerRestoreAmount;
+							
+							if (stats.currentHunger > stats.maxHunger)
+							{
+								stats.currentHunger = stats.maxHunger;
+							}
+						}
+						
+						// 2. Safely remove 1 item using your built-in method 
+						// (This automatically handles updating the UI or clearing the slot if it hits 0!)
+						activeSlot.RemoveAmount(1);
+						
+						Debug.Log("Consumed: " + item.ItemName);
+					}
+				}
+			}
 		}
 	}
 }

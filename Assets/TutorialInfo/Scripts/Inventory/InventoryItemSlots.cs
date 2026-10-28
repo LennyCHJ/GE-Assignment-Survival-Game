@@ -59,11 +59,22 @@ public class InventoryItemSlots : MonoBehaviour, IPointerEnterHandler, IPointerE
 	{
 		itemAmount += amountToAdd;
 		UpdateSlots();
+		
+		if (heldItem != null && ItemNotifier.Instance != null)
+		{
+			ItemNotifier.Instance.ShowNotification(heldItem.ItemName, amountToAdd, true, heldItem.icon);
+		}
+		
 		return itemAmount;
+		
 	}
 	
 	public int RemoveAmount(int amountToRemove)
 	{
+		// Stores item before removing the held Item
+		ItemSO currentItem = heldItem;
+		int amountRemoved = Mathf.Min(amountToRemove, itemAmount);
+		
 		itemAmount -= amountToRemove;
 		if (itemAmount <= 0)
 		{
@@ -72,6 +83,11 @@ public class InventoryItemSlots : MonoBehaviour, IPointerEnterHandler, IPointerE
 		else
 		{
 			UpdateSlots();
+		}
+		
+		if (currentItem != null && ItemNotifier.Instance != null)
+		{
+			ItemNotifier.Instance.ShowNotification(currentItem.ItemName, amountRemoved, false, currentItem.icon);
 		}
 		
 		return itemAmount;

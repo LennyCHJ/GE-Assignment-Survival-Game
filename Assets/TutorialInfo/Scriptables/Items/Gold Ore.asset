@@ -16,8 +16,11 @@ MonoBehaviour:
   icon: {fileID: -61751245, guid: 98959cfcf097c4941a573723c43e7a21, type: 3}
   itemTag: 0
   maxStackSize: 99
-  itemPrefab: {fileID: 0}
-  heldItemPrefab: {fileID: 0}
+  itemPrefab: {fileID: 919132149155446097, guid: 5ba1b8863bc673c48b1b462e8b754c7c, type: 3}
+  heldItemPrefab: {fileID: 6260780208992189741, guid: 5271d92a7119a80418bc574a6326525c, type: 3}
   itemDesc: A strong and valuable material that can be used as bragging rights for
     the rich, once it is smelted. Use a furnace to smelt the ore to a bar.
+  defense: 0
   equipmentPrefab: {fileID: 0}
+  isConsumable: 1
+  hungerRestoreAmount: 25
