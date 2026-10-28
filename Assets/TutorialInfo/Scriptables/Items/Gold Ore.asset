@@ -22,3 +22,5 @@ MonoBehaviour:
     the rich, once it is smelted. Use a furnace to smelt the ore to a bar.
   defense: 0
   equipmentPrefab: {fileID: 0}
+  isConsumable: 1
+  hungerRestoreAmount: 25

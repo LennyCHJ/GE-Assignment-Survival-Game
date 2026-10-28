@@ -12,13 +12,15 @@ public class PlayerStats : MonoBehaviour
 	
 	[Header("Statistic Numbers")]
 	public int currentHealth = 100;
-	private int maxHealth;
+	[HideInInspector] public int maxHealth;
 	public float currentHunger = 100;
-	private float maxHunger;
+	[HideInInspector] public float maxHunger;
 	public float currentEnergy = 100;
-	private float maxEnergy;
+	[HideInInspector] public float maxEnergy;
+	private float regenTimer = 0f;
 	
 	public TextMeshProUGUI healthNumber;
+	[SerializeField] private float regenDelay = 2.0f;
 	
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -31,8 +33,40 @@ public class PlayerStats : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        UpdateBar();
+        Hunger();
+		UpdateBar();
     }
+	
+	private void Hunger()
+	{
+		if (currentHunger < 0)
+		{
+			currentHunger = 0;
+			if (regenTimer >= 0)
+				regenTimer -= Time.deltaTime;
+			if (regenTimer < 0)
+			{
+				currentHealth -= 1;
+				regenTimer = regenDelay;
+			}
+		}
+		else
+		{
+			currentHunger -= 0.2f * Time.deltaTime;
+			if (currentHunger > 50)
+			{
+				if (regenTimer >= 0)
+					regenTimer -= Time.deltaTime;
+				if (regenTimer < 0)
+				{
+					currentHealth += 1;
+					if (currentHealth > maxHealth)
+						currentHealth = maxHealth;
+					regenTimer = regenDelay;
+				}
+			}
+		}
+	}
 	
 	private void UpdateBar()
 	{

@@ -88,9 +88,13 @@ public class PlayerMovements : MonoBehaviour
 			{
 				targetSpeed = runSpeed;
 				playerStats.currentEnergy -= 8f * Time.deltaTime;
+				playerStats.currentHunger -= 0.3f * Time.deltaTime;
 				
 				if (playerStats.currentEnergy < 0) 
 					playerStats.currentEnergy = 0;
+				
+				if (playerStats.currentHunger < 0) 
+					playerStats.currentHunger = 0;
 				
 				regenCooldownTimer = regenDelay; 
 			}
@@ -102,11 +106,11 @@ public class PlayerMovements : MonoBehaviour
 				}
 				
 				targetSpeed = walkSpeed;
-                if (regenCooldownTimer <= 0 && playerStats.currentEnergy < 100f)
+                if (regenCooldownTimer <= 0 && playerStats.currentEnergy < playerStats.maxEnergy)
                 {
                     playerStats.currentEnergy += 3f * Time.deltaTime;
-                    if (playerStats.currentEnergy > 100f) 
-						playerStats.currentEnergy = 100f;
+                    if (playerStats.currentEnergy > playerStats.maxEnergy) 
+						playerStats.currentEnergy = playerStats.maxEnergy;
                 }
 			}
 		}
