@@ -10835,6 +10835,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b171344b708210a449e250e2bf9d16e7, type: 2}
   - {fileID: 11400000, guid: 0aeded3dadc9de5499850a5487a05689, type: 2}
   - {fileID: 11400000, guid: 71d3012cca3a3e847871ea91efd35b36, type: 2}
+  - {fileID: 11400000, guid: 257af908e25ef31448cd321035cf03ff, type: 2}
+  - {fileID: 11400000, guid: ca165793f6a3c6747bc8b41bd745128d, type: 2}
   recipeList: {fileID: 4920746455298595748}
   ingredientList: {fileID: 349285906820984982}
   recipeButtonPrefab: {fileID: 5500808487842929720}
