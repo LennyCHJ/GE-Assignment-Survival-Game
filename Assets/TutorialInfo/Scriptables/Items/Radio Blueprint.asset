@@ -18,7 +18,7 @@ MonoBehaviour:
   maxStackSize: 1
   itemPrefab: {fileID: 0}
   heldItemPrefab: {fileID: 0}
-  itemDesc: 
+  itemDesc: 'Blueprint for assembling a radio. '
   defense: 0
   equipmentPrefab: {fileID: 0}
   isConsumable: 0

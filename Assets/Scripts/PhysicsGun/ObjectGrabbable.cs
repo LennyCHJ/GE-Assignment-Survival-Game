@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class ObjectGrabbable : MonoBehaviour
 {
@@ -11,40 +12,72 @@ public class ObjectGrabbable : MonoBehaviour
     public bool allowStorage = true;
 
     [Header("Highlight Settings")]
-    public Renderer objectRenderer;
+    [Tooltip("Leave empty to automatically grab all renderers in children.")]
+    public Renderer[] objectRenderers;
     public Color highlightColor = Color.green;
 
-    private Color originalColor;
-    private Material objectMaterial;
+    // Internal class to track each individual renderer and its materials/colors
+    private class RendererInfo
+    {
+        public Renderer renderer;
+        public Material[] materials;
+        public Color[] originalColors;
+    }
+    
+    private List<RendererInfo> rendererInfoList = new List<RendererInfo>();
 
     // A clean boolean property to check if it can be stored
     public bool CanBeStored => allowStorage && itemToStore != null;
 
     void Start()
     {
-        if (objectRenderer == null)
-            objectRenderer = GetComponentInChildren<Renderer>();
-
-        if (objectRenderer != null)
+        // If not assigned manually in the inspector, grab all renderers in this object and its children
+        if (objectRenderers == null || objectRenderers.Length == 0)
         {
-            objectMaterial = objectRenderer.material;
+            objectRenderers = GetComponentsInChildren<Renderer>();
+        }
 
-            if (objectMaterial.HasProperty("_BaseColor"))
-                originalColor = objectMaterial.GetColor("_BaseColor");
-            else
-                originalColor = objectMaterial.color;
+        foreach (Renderer rend in objectRenderers)
+        {
+            if (rend == null) continue;
+
+            // Using .materials safely instantiates unique material copies for this object 
+            // so it doesn't accidentally modify the source asset file in your project folder.
+            Material[] mats = rend.materials; 
+            Color[] colors = new Color[mats.Length];
+
+            for (int i = 0; i < mats.Length; i++)
+            {
+                if (mats[i].HasProperty("_BaseColor"))
+                    colors[i] = mats[i].GetColor("_BaseColor");
+                else
+                    colors[i] = mats[i].color;
+            }
+
+            rendererInfoList.Add(new RendererInfo
+            {
+                renderer = rend,
+                materials = mats,
+                originalColors = colors
+            });
         }
     }
 
     public void SetHighlighted(bool highlighted)
     {
-        if (objectMaterial == null) return;
+        foreach (var info in rendererInfoList)
+        {
+            if (info.renderer == null) continue;
 
-        Color color = highlighted ? highlightColor : originalColor;
+            for (int i = 0; i < info.materials.Length; i++)
+            {
+                Color targetColor = highlighted ? highlightColor : info.originalColors[i];
 
-        if (objectMaterial.HasProperty("_BaseColor"))
-            objectMaterial.SetColor("_BaseColor", color);
-        else
-            objectMaterial.color = color;
+                if (info.materials[i].HasProperty("_BaseColor"))
+                    info.materials[i].SetColor("_BaseColor", targetColor);
+                else
+                    info.materials[i].color = targetColor;
+            }
+        }
     }
 }
