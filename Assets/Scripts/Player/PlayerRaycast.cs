@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PlayerRaycast : MonoBehaviour
@@ -15,8 +14,9 @@ public class PlayerRaycast : MonoBehaviour
     public KeyCode toggleRaycastKey = KeyCode.Alpha1;
     private bool raycastEnabled = true;
 
-    [Header("Interaction")]
-    public KeyCode grabKey = KeyCode.E;
+    [Header("Interaction Keys")]
+    public KeyCode grabKey = KeyCode.E;      // Press to pick up or drop
+    public KeyCode storeKey = KeyCode.G;     // Press while holding to store into inventory
 
     [Header("Pickup Settings")]
     public float holdDistance = 2.5f;
@@ -63,13 +63,11 @@ public class PlayerRaycast : MonoBehaviour
 
             if (!raycastEnabled)
             {
-                // Remove the current green highlight
                 if (currentTarget != null)
                     currentTarget.SetHighlighted(false);
 
                 currentTarget = null;
 
-                // Hide the visible ray
                 if (rayLine != null)
                     rayLine.enabled = false;
             }
@@ -80,31 +78,38 @@ public class PlayerRaycast : MonoBehaviour
             }
         }
 
-        // Stop raycasting while disabled
         if (!raycastEnabled)
             return;
 
         if (headTransform == null || playerCamera == null)
             return;
 
+        // --- WHILE HOLDING AN OBJECT ---
         if (heldObject != null)
         {
             FollowCamera();
             UpdateRayLine(rayLength);
 
+            // Press E to drop the object back down
             if (Input.GetKeyDown(grabKey))
+            {
                 DropObject();
+            }
+            // Press G to store the held object into the inventory
+            else if (Input.GetKeyDown(storeKey))
+            {
+                StoreHeldObject();
+            }
 
             return;
         }
 
+        // --- LOOKING FOR OBJECTS TO PICK UP ---
         Vector3 rayOrigin = headTransform.position;
         Vector3 rayDirection = playerCamera.transform.forward;
 
         Ray ray = new Ray(rayOrigin, rayDirection);
-
         float visibleLength = rayLength;
-
         ObjectGrabbable newTarget = null;
 
         if (Physics.Raycast(
@@ -115,20 +120,14 @@ public class PlayerRaycast : MonoBehaviour
             QueryTriggerInteraction.Ignore))
         {
             visibleLength = hit.distance;
-
-            newTarget = hit.collider
-                .GetComponentInParent<ObjectGrabbable>();
+            newTarget = hit.collider.GetComponentInParent<ObjectGrabbable>();
         }
 
         UpdateRayLine(visibleLength);
 
-        // Keep the Scene view debug ray too
-        Debug.DrawRay(
-            rayOrigin,
-            rayDirection * visibleLength,
-            rayColor
-        );
+        Debug.DrawRay(rayOrigin, rayDirection * visibleLength, rayColor);
 
+        // Highlight handling
         if (newTarget != currentTarget)
         {
             if (currentTarget != null)
@@ -140,8 +139,11 @@ public class PlayerRaycast : MonoBehaviour
                 currentTarget.SetHighlighted(true);
         }
 
+        // Press E to pick up the targeted object
         if (Input.GetKeyDown(grabKey) && currentTarget != null)
+        {
             GrabObject(currentTarget.gameObject);
+        }
     }
 
     void UpdateRayLine(float length)
@@ -159,7 +161,6 @@ public class PlayerRaycast : MonoBehaviour
     void GrabObject(GameObject target)
     {
         heldObject = target;
-
         heldRigidbody = heldObject.GetComponent<Rigidbody>();
 
         if (heldRigidbody == null)
@@ -169,24 +170,20 @@ public class PlayerRaycast : MonoBehaviour
         originalIsKinematic = heldRigidbody.isKinematic;
         originalParent = heldObject.transform.parent;
 
-        rotationOffset =
-            Quaternion.Inverse(playerCamera.transform.rotation)
-            * heldObject.transform.rotation;
+        rotationOffset = Quaternion.Inverse(playerCamera.transform.rotation) * heldObject.transform.rotation;
 
         if (currentTarget != null)
             currentTarget.SetHighlighted(false);
 
         currentTarget = null;
 
-        heldColliders =
-            heldObject.GetComponentsInChildren<Collider>();
-
+        heldColliders = heldObject.GetComponentsInChildren<Collider>();
         colliderWasEnabled = new bool[heldColliders.Length];
 
         for (int i = 0; i < heldColliders.Length; i++)
         {
             colliderWasEnabled[i] = heldColliders[i].enabled;
-            heldColliders[i].enabled = false;
+            heldColliders[i].enabled = false; // Disable colliders while holding so it doesn't push the player
         }
 
         heldRigidbody.linearVelocity = Vector3.zero;
@@ -195,10 +192,47 @@ public class PlayerRaycast : MonoBehaviour
         heldRigidbody.isKinematic = true;
 
         heldObject.transform.SetParent(null, true);
-
         FollowCamera();
 
         Debug.Log("Picked up: " + heldObject.name);
+    }
+
+    void StoreHeldObject()
+    {
+        if (heldObject == null) return;
+
+        ObjectGrabbable grabbable = heldObject.GetComponent<ObjectGrabbable>();
+        
+        if (grabbable != null && grabbable.CanBeStored)
+        {
+            Inventory inventory = FindAnyObjectByType<Inventory>();
+            if (inventory != null)
+            {
+                // Add item to inventory (triggers your ItemNotifier automatically)
+                inventory.AddItem(grabbable.itemToStore, grabbable.itemAmount);
+                Debug.Log("Stored " + grabbable.itemToStore.ItemName + " into inventory.");
+
+                GameObject objToDestroy = heldObject;
+
+                // Clear held references
+                heldObject = null;
+                heldRigidbody = null;
+                heldColliders = null;
+                colliderWasEnabled = null;
+
+                // Remove the world mesh from the scene
+                Destroy(objToDestroy);
+                return;
+            }
+            else
+            {
+                Debug.LogError("PlayerRaycast: Inventory script not found in scene!");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("This object cannot be stored in the inventory.");
+        }
     }
 
     void FollowCamera()
@@ -209,11 +243,8 @@ public class PlayerRaycast : MonoBehaviour
         Vector3 rayOrigin = headTransform.position;
         Vector3 rayDirection = playerCamera.transform.forward;
 
-        heldObject.transform.position =
-            rayOrigin + rayDirection * holdDistance;
-
-        heldObject.transform.rotation =
-            playerCamera.transform.rotation * rotationOffset;
+        heldObject.transform.position = rayOrigin + rayDirection * holdDistance;
+        heldObject.transform.rotation = playerCamera.transform.rotation * rotationOffset;
     }
 
     void DropObject()
@@ -231,8 +262,7 @@ public class PlayerRaycast : MonoBehaviour
         float raised = 0f;
         float step = 0.05f;
 
-        while (IsOverlappingEnvironment() &&
-               raised < maxDropAdjustment)
+        while (IsOverlappingEnvironment() && raised < maxDropAdjustment)
         {
             heldObject.transform.position += Vector3.up * step;
             raised += step;
@@ -246,7 +276,6 @@ public class PlayerRaycast : MonoBehaviour
 
         heldObject.transform.SetParent(originalParent, true);
 
-        // Restore the original physics settings.
         heldRigidbody.useGravity = originalUseGravity;
         heldRigidbody.isKinematic = originalIsKinematic;
 
@@ -259,10 +288,7 @@ public class PlayerRaycast : MonoBehaviour
 
         if (stillOverlapping)
         {
-            Debug.LogWarning(
-                "Object may still overlap geometry. " +
-                "Increase Max Drop Adjustment or check its collider."
-            );
+            Debug.LogWarning("Object may still overlap geometry.");
         }
 
         Debug.Log("Dropped: " + heldObject.name);
@@ -295,16 +321,9 @@ public class PlayerRaycast : MonoBehaviour
 
             foreach (Collider other in overlaps)
             {
-                if (other == ownCollider)
-                    continue;
-
-                if (other.transform == heldObject.transform ||
-                    other.transform.IsChildOf(heldObject.transform))
-                    continue;
-
-                if (other.transform == transform ||
-                    other.transform.IsChildOf(transform))
-                    continue;
+                if (other == ownCollider) continue;
+                if (other.transform == heldObject.transform || other.transform.IsChildOf(heldObject.transform)) continue;
+                if (other.transform == transform || other.transform.IsChildOf(transform)) continue;
 
                 return true;
             }

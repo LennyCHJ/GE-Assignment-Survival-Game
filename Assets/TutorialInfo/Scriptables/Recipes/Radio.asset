@@ -15,7 +15,7 @@ MonoBehaviour:
   recipeName: Radio
   recipeIcon: {fileID: 21300000, guid: 57c5ba6e9eb97d94f8001a89b93c07bc, type: 3}
   craftOutputAmount: 1
-  itemOutput: {fileID: 0}
+  itemOutput: {fileID: 11400000, guid: faa3b7b0542d2784aa1e1582e57d1f6c, type: 2}
   itemsRequired:
   - itemSO: {fileID: 11400000, guid: 5f767a83c23141f4299bf45e14af8cdb, type: 2}
     itemAmount: 1
