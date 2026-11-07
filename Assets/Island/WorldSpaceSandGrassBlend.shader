@@ -12,8 +12,15 @@ Shader "Custom/WorldSpaceSandGrassBlend"
 
     SubShader
     {
-        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
+        Tags 
+        { 
+            "RenderType"="Opaque" 
+            "RenderPipeline"="UniversalPipeline" 
+            "Queue"="Geometry+0" 
+        }
         LOD 100
+        
+        // ... rest of your pass code ...
 
         Pass
         {
