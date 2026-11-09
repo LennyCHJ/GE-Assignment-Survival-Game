@@ -24,6 +24,10 @@ public class PlayerRaycast : MonoBehaviour
     public float dropClearance = 0.05f;
     public float maxDropAdjustment = 3f;
 
+    [Header("Slotting Settings")]
+    [Tooltip("Radius around the drop position to search for a valid SlottingPosition.")]
+    public float slotSearchRadius = 1.5f;
+
     private ObjectGrabbable currentTarget;
 
     private GameObject heldObject;
@@ -142,6 +146,13 @@ public class PlayerRaycast : MonoBehaviour
         // Press E to pick up the targeted object
         if (Input.GetKeyDown(grabKey) && currentTarget != null)
         {
+            // If the object was sitting in a slot, release it from the slot first
+            SlottingPosition currentSlot = currentTarget.GetComponentInParent<SlottingPosition>();
+            if (currentSlot != null && currentSlot.slottedObject == currentTarget.gameObject)
+            {
+                currentSlot.ReleaseFromSlot();
+            }
+
             GrabObject(currentTarget.gameObject);
         }
     }
@@ -208,19 +219,16 @@ public class PlayerRaycast : MonoBehaviour
             Inventory inventory = FindAnyObjectByType<Inventory>();
             if (inventory != null)
             {
-                // Add item to inventory (triggers your ItemNotifier automatically)
                 inventory.AddItem(grabbable.itemToStore, grabbable.itemAmount);
                 Debug.Log("Stored " + grabbable.itemToStore.ItemName + " into inventory.");
 
                 GameObject objToDestroy = heldObject;
 
-                // Clear held references
                 heldObject = null;
                 heldRigidbody = null;
                 heldColliders = null;
                 colliderWasEnabled = null;
 
-                // Remove the world mesh from the scene
                 Destroy(objToDestroy);
                 return;
             }
@@ -252,6 +260,29 @@ public class PlayerRaycast : MonoBehaviour
         if (heldObject == null)
             return;
 
+        // --- CHECK FOR NEARBY SLOTS FIRST ---
+        Collider[] nearbyColliders = Physics.OverlapSphere(heldObject.transform.position, slotSearchRadius);
+        foreach (var col in nearbyColliders)
+        {
+            SlottingPosition slot = col.GetComponent<SlottingPosition>() ?? col.GetComponentInParent<SlottingPosition>();
+            if (slot != null && slot.TrySlotObject(heldObject))
+            {
+                // Successfully slotted into position! Clear held references and exit early.
+                Debug.Log("Slotted object into: " + slot.gameObject.name);
+                
+                // Re-enable colliders so the slotted item is solid
+                for (int i = 0; i < heldColliders.Length; i++)
+                    heldColliders[i].enabled = colliderWasEnabled[i];
+
+                heldObject = null;
+                heldRigidbody = null;
+                heldColliders = null;
+                colliderWasEnabled = null;
+                return;
+            }
+        }
+
+        // --- STANDARD DROP LOGIC (If no slot was nearby) ---
         heldRigidbody.isKinematic = true;
 
         for (int i = 0; i < heldColliders.Length; i++)
