@@ -84,6 +84,12 @@ public class Inventory : MonoBehaviour
 	private GameObject currentHeldItemObj;
 	private ItemSO lastActiveHotbarItem = null;
 	
+	[Header("Key Control")]
+	public GameObject FKeyControl;
+	public GameObject RKeyControl;
+	public GameObject EKeyControl;
+	public GameObject QKeyControl;
+	
 	[HideInInspector]
 	public RecipeButton currentSelectedButton;
 	public bool isInInventoryUI = false; 
@@ -94,6 +100,10 @@ public class Inventory : MonoBehaviour
 		Cursor.lockState = CursorLockMode.Locked;
         InventoryCanvas.SetActive(false);
 		craftingPanel.SetActive(false);
+		FKeyControl.SetActive(false);
+		RKeyControl.SetActive(false);
+		EKeyControl.SetActive(false);
+		QKeyControl.SetActive(false);
 		inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<InventoryItemSlots>());
 		equipmentSlots.AddRange(equipmentSlotParent.GetComponentsInChildren<InventoryItemSlots>());
@@ -135,6 +145,7 @@ public class Inventory : MonoBehaviour
 		UpdateHotbarOpacity();
 		
 		HandleConsumableItem();
+		CheckConsumablePrompt();
 
 		UpdateItemDescription();
 		UpdatePlayerDefense();
@@ -447,16 +458,21 @@ public class Inventory : MonoBehaviour
 		if (Physics.Raycast(ray, out RaycastHit hit, pickUpRange))
 		{
 			Item item = hit.collider.GetComponent<Item>();
-			if(item != null)
+			if (item != null)
 			{
 				Renderer rend = item.GetComponent<Renderer>();
 				if (rend != null)
 				{
+					FKeyControl.SetActive(true);
 					originalMaterial = rend.material;
 					rend.material = highlightMaterial;
 					lookedAtRenderer = rend;
 				}
 			}
+		}
+		else
+		{
+			FKeyControl.SetActive(false);
 		}
 	}
 	
@@ -502,7 +518,7 @@ public class Inventory : MonoBehaviour
 		if (prefab == null)
 			return;
 		
-		GameObject dropped = Instantiate(prefab, Camera.main.transform.position + Camera.main.transform.forward, Quaternion.identity);
+		GameObject dropped = Instantiate(prefab, handTransform.position, handTransform.rotation);
 		
 		Item item = dropped.GetComponent<Item>();
 		item.item = itemSO;
@@ -870,6 +886,7 @@ public class Inventory : MonoBehaviour
 		// If the slot has an item and has a heldItemPrefab, instantiate it
 		if (selectedItem != null && selectedItem.heldItemPrefab != null)
 		{
+			QKeyControl.SetActive(true);
 			currentHeldItemObj = Instantiate(selectedItem.heldItemPrefab, handTransform);
 			
 			// Reset local position and rotation so it snaps correctly into the hand
@@ -877,12 +894,16 @@ public class Inventory : MonoBehaviour
 			currentHeldItemObj.transform.localRotation = Quaternion.identity;
 			currentHeldItemObj.transform.localScale = Vector3.one;
 		}
+		else
+		{
+			QKeyControl.SetActive(false);
+		}
 	}
 	
 	private void HandleConsumableItem()
 	{
-		// Press 'E' to use the item, only during active gameplay (when Inventory Canvas is closed)
-		if (Input.GetKeyDown(KeyCode.E) && (InventoryCanvas == null || !InventoryCanvas.activeInHierarchy))
+		// Press 'R' to use the item, only during active gameplay (when Inventory Canvas is closed)
+		if (Input.GetKeyDown(KeyCode.R) && (InventoryCanvas == null || !InventoryCanvas.activeInHierarchy))
 		{
 			if (hotbarSlots.Count > equippedHotbarIndex)
 			{
@@ -916,5 +937,31 @@ public class Inventory : MonoBehaviour
 				}
 			}
 		}
+	}
+	
+	private void CheckConsumablePrompt()
+	{
+		if (RKeyControl == null) return;
+		
+		// Check if the hotbar slot exists and has an item
+		bool isConsumableHeld = false;
+		
+		if (hotbarSlots.Count > equippedHotbarIndex)
+		{
+			InventoryItemSlots activeSlot = hotbarSlots[equippedHotbarIndex];
+			
+			if (activeSlot.HasItem())
+			{
+				ItemSO item = activeSlot.GetItem();
+				// Check if the item is marked as consumable
+				if (item != null && item.isConsumable)
+				{
+					isConsumableHeld = true;
+				}
+			}
+		}
+		
+		// Toggle the UI prompt on or off based on whether a consumable is equipped
+		RKeyControl.SetActive(isConsumableHeld);
 	}
 }
