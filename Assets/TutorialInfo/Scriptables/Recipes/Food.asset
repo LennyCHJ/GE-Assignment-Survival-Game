@@ -17,5 +17,5 @@ MonoBehaviour:
   craftOutputAmount: 1
   itemOutput: {fileID: 11400000, guid: 3d044154d6258d04283ee6df9700d45c, type: 2}
   itemsRequired:
-  - itemSO: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  - itemSO: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
     itemAmount: 1

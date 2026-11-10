@@ -23,6 +23,7 @@ public class PlayerMovements : MonoBehaviour
     public float groundCheckDistance = 0.15f;
 
     public bool inventoryToggle = false;
+	public Settings settings;
 	
 	[Header("Energy Check")]
 	public PlayerStats playerStats;
@@ -130,13 +131,13 @@ public class PlayerMovements : MonoBehaviour
             Vector3.up * ((defaultHeight - height) * 0.5f);
 
         // --- Look ---
-        if (canMove && !inventoryToggle)
+        if (canMove && !inventoryToggle && !settings.isPaused)
         {
             float mouseX =
-                Input.GetAxis("Mouse X") * lookSpeed;
+                Input.GetAxis("Mouse X") * lookSpeed * settings.sensitivitySlider.value;
 
             float mouseY =
-                Input.GetAxis("Mouse Y") * lookSpeed;
+                Input.GetAxis("Mouse Y") * lookSpeed * settings.sensitivitySlider.value;
 
             // Horizontal rotation: rotate the player
             rotationY += mouseX;
