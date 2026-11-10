@@ -969,4 +969,21 @@ public class Inventory : MonoBehaviour
 		// Toggle the UI prompt on or off based on whether a consumable is equipped
 		RKeyControl.SetActive(isConsumableHeld);
 	}
+	
+	public bool IsPlayerHoldingRadio()
+	{
+		if (hotbarSlots.Count > equippedHotbarIndex)
+		{
+			InventoryItemSlots activeSlot = hotbarSlots[equippedHotbarIndex];
+			if (activeSlot.HasItem() && activeSlot.GetItem() != null)
+			{
+				string itemName = activeSlot.GetItem().ItemName.ToLower();
+				if (itemName.Contains("radio"))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
 }
