@@ -13,30 +13,38 @@ public class WinCondition : MonoBehaviour
     [Tooltip("The key the player must press to trigger the victory.")]
     public KeyCode winKey = KeyCode.E;
 
-    private Transform playerCameraTransform;
+    private Transform playerTransform;
 
     void Start()
     {
-        if (Camera.main != null)
+        FindPlayer();
+    }
+
+    void FindPlayer()
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
         {
-            playerCameraTransform = Camera.main.transform;
+            playerTransform = player.transform;
         }
         else
         {
-            Debug.LogWarning("WinCondition: Main Camera not found!");
+            Debug.LogWarning("WinCondition: Could not find any GameObject with the 'Player' tag in the scene!");
         }
     }
 
     void Update()
     {
-        if (playerCameraTransform == null)
+        // If player reference is lost, try finding them again
+        if (playerTransform == null)
         {
-            if (Camera.main != null) playerCameraTransform = Camera.main.transform;
-            else return;
+            FindPlayer();
+            if (playerTransform == null) return;
         }
 
-        // Check distance between player and this win-condition object
-        float distance = Vector3.Distance(transform.position, playerCameraTransform.position);
+        // Calculate distance using the player's actual world position from the tag search
+        float distance = Vector3.Distance(transform.position, playerTransform.position);
+
         if (distance <= interactionRange)
         {
             if (Input.GetKeyDown(winKey))
@@ -87,7 +95,6 @@ public class WinCondition : MonoBehaviour
         // Check if the slot is occupied and contains an antenna
         if (antennaSlot.isOccupied && antennaSlot.slottedObject != null)
         {
-            // Check through its ObjectGrabbable item settings or object name
             ObjectGrabbable grabbable = antennaSlot.slottedObject.GetComponent<ObjectGrabbable>();
             if (grabbable != null && grabbable.itemToStore != null)
             {
@@ -122,11 +129,10 @@ public class WinCondition : MonoBehaviour
         // Add your win screen UI trigger or level loader here later!
     }
 
-    // Visualizes the interaction range in the Scene view
+    // Draws a yellow sphere in the Scene view to visualize your interaction range
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, interactionRange);
-        
     }
 }
