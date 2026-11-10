@@ -222,14 +222,32 @@ public class PlayerRaycast : MonoBehaviour
                 inventory.AddItem(grabbable.itemToStore, grabbable.itemAmount);
                 Debug.Log("Stored " + grabbable.itemToStore.ItemName + " into inventory.");
 
-                GameObject objToDestroy = heldObject;
+                GameObject objToStore = heldObject;
 
+                // Clear held references
                 heldObject = null;
                 heldRigidbody = null;
                 heldColliders = null;
                 colliderWasEnabled = null;
 
-                Destroy(objToDestroy);
+                if (grabbable.respawnOnStore)
+                {
+                    // Deactivate instead of destroying, and queue respawn timer
+                    objToStore.SetActive(false);
+                    if (RespawnManager.Instance != null)
+                    {
+                        RespawnManager.Instance.RespawnObjectAfterDelay(grabbable, grabbable.respawnDelay);
+                    }
+                    else
+                    {
+                        Debug.LogError("RespawnManager is missing from the scene!");
+                    }
+                }
+                else
+                {
+                    // Standard permanent destruction for non-respawning items
+                    Destroy(objToStore);
+                }
                 return;
             }
             else
