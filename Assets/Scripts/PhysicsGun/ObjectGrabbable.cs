@@ -11,6 +11,15 @@ public class ObjectGrabbable : MonoBehaviour
     [Tooltip("Manual override to allow or disallow storing this object.")]
     public bool allowStorage = true;
 
+    [Header("Respawn Settings")]
+    [Tooltip("If true, this object will respawn back in the world after being stored.")]
+    public bool respawnOnStore = false;
+    [Tooltip("Time in seconds before the object respawns.")]
+    public float respawnDelay = 30f;
+
+    [HideInInspector] public Vector3 spawnPosition;
+    [HideInInspector] public Quaternion spawnRotation;
+
     [Header("Highlight Settings")]
     [Tooltip("Leave empty to automatically grab all renderers in children.")]
     public Renderer[] objectRenderers;
@@ -31,6 +40,10 @@ public class ObjectGrabbable : MonoBehaviour
 
     void Start()
     {
+        // Cache original spawn position and rotation for respawning
+        spawnPosition = transform.position;
+        spawnRotation = transform.rotation;
+
         // If not assigned manually in the inspector, grab all renderers in this object and its children
         if (objectRenderers == null || objectRenderers.Length == 0)
         {

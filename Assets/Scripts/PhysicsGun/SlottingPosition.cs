@@ -14,8 +14,8 @@ public class SlottingPosition : MonoBehaviour
     public Vector3 slotRotationOffset = Vector3.zero;
 
     [Header("Restrictions")]
-    [Tooltip("Leave blank to accept any object. If filled, the object's name must contain this text (case-insensitive) to be slotted.")]
-    public string requiredNameFilter = "";
+    [Tooltip("Leave blank or set to Untagged to accept any object. Otherwise, the object must match this Unity Tag to be slotted.")]
+    public string requiredTag = "";
 
     [Header("Slot Status")]
     [Tooltip("Indicates whether an object is currently slotted here.")]
@@ -23,6 +23,10 @@ public class SlottingPosition : MonoBehaviour
     
     [Tooltip("Reference to the object currently resting in this slot.")]
     public GameObject slottedObject;
+
+    // Store original physics states to restore them later
+    private bool originalUseGravity;
+    private bool originalIsKinematic;
 
     void Awake()
     {
@@ -40,11 +44,10 @@ public class SlottingPosition : MonoBehaviour
     {
         if (isOccupied || obj == null) return false;
 
-        // Check name restriction if specified
-        if (!string.IsNullOrEmpty(requiredNameFilter))
+        // Check tag restriction if specified
+        if (!string.IsNullOrEmpty(requiredTag))
         {
-            // Case-insensitive check if the object's name contains the filter text
-            if (!obj.name.ToLower().Contains(requiredNameFilter.ToLower()))
+            if (!obj.CompareTag(requiredTag))
             {
                 return false;
             }
@@ -67,6 +70,19 @@ public class SlottingPosition : MonoBehaviour
         isOccupied = true;
         slottedObject = obj;
 
+        Rigidbody rb = obj.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            // Cache original states before overriding
+            originalUseGravity = rb.useGravity;
+            originalIsKinematic = rb.isKinematic;
+
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity =Vector3.zero;
+            rb.useGravity = false;
+            rb.isKinematic = true;
+        }
+
         // Align position with the snap point
         obj.transform.position = snapPoint.position;
 
@@ -74,14 +90,8 @@ public class SlottingPosition : MonoBehaviour
         Quaternion offsetRotation = Quaternion.Euler(slotRotationOffset);
         obj.transform.rotation = snapPoint.rotation * offsetRotation;
 
-        // Disable physics so the object stays locked in place
-        Rigidbody rb = obj.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = true;
-        }
+        // Parent the object to the snap point so GetComponentInParent can find this slot later
+        obj.transform.SetParent(snapPoint, true);
     }
 
     /// <summary>
@@ -91,11 +101,15 @@ public class SlottingPosition : MonoBehaviour
     {
         if (!isOccupied || slottedObject == null) return;
 
-        // Re-enable physics when the object is picked back up
+        // Unparent the object from the slot
+        slottedObject.transform.SetParent(null, true);
+
+        // Restore original physics and gravity states
         Rigidbody rb = slottedObject.GetComponent<Rigidbody>();
         if (rb != null)
         {
-            rb.isKinematic = false;
+            rb.useGravity = originalUseGravity;
+            rb.isKinematic = originalIsKinematic;
         }
 
         slottedObject = null;
