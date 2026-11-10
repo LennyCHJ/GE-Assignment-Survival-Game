@@ -1,10 +1,18 @@
 using UnityEngine;
+using TMPro;
 
 public class WinCondition : MonoBehaviour
 {
     [Header("References")]
     [Tooltip("Drag the SlottingPosition object here where the antenna is placed.")]
     public SlottingPosition antennaSlot;
+
+    [Header("UI Settings")]
+    [Tooltip("Drag the exact TextMeshProUGUI component from inside your EKeyControl prefab here.")]
+    public TextMeshProUGUI promptText;
+
+    [Tooltip("The text to display on the screen prompt when close.")]
+    public string promptMessage = "Press E to Win";
 
     [Header("Win Settings")]
     [Tooltip("Maximum distance from this object required for the player to press E.")]
@@ -14,10 +22,25 @@ public class WinCondition : MonoBehaviour
     public KeyCode winKey = KeyCode.E;
 
     private Transform playerTransform;
+    private Inventory inventoryScript;
+    private string originalPromptText = "";
+    private bool hasStoredOriginalText = false;
 
     void Start()
     {
         FindPlayer();
+        inventoryScript = FindAnyObjectByType<Inventory>();
+
+        if (promptText == null && inventoryScript != null && inventoryScript.EKeyControl != null)
+        {
+            promptText = inventoryScript.EKeyControl.GetComponentInChildren<TextMeshProUGUI>();
+        }
+
+        if (promptText != null && !hasStoredOriginalText)
+        {
+            originalPromptText = promptText.text;
+            hasStoredOriginalText = true;
+        }
     }
 
     void FindPlayer()
@@ -35,31 +58,56 @@ public class WinCondition : MonoBehaviour
 
     void Update()
     {
-        // If player reference is lost, try finding them again
         if (playerTransform == null)
         {
             FindPlayer();
             if (playerTransform == null) return;
         }
 
-        // Calculate distance using the player's actual world position from the tag search
+        if (inventoryScript == null)
+        {
+            inventoryScript = FindAnyObjectByType<Inventory>();
+            return;
+        }
+
+        if (promptText == null && inventoryScript.EKeyControl != null)
+        {
+            promptText = inventoryScript.EKeyControl.GetComponentInChildren<TextMeshProUGUI>();
+            if (promptText != null && !hasStoredOriginalText)
+            {
+                originalPromptText = promptText.text;
+                hasStoredOriginalText = true;
+            }
+        }
+
         float distance = Vector3.Distance(transform.position, playerTransform.position);
 
         if (distance <= interactionRange)
         {
+            if (inventoryScript.EKeyControl != null)
+            {
+                inventoryScript.EKeyControl.SetActive(true);
+
+                if (promptText != null)
+                {
+                    promptText.text = promptMessage;
+                }
+            }
+
             if (Input.GetKeyDown(winKey))
             {
                 AttemptWin();
             }
         }
+        else
+        {
+            HidePrompt();
+        }
     }
 
     void AttemptWin()
     {
-        // 1. Check if the Antenna boolean condition is true (placed in the slot)
         bool isAntennaReady = CheckAntennaCondition();
-
-        // 2. Check if the player is currently holding/equipping the Radio
         bool isHoldingRadio = CheckRadioCondition();
 
         if (isAntennaReady && isHoldingRadio)
@@ -68,7 +116,24 @@ public class WinCondition : MonoBehaviour
         }
         else
         {
-            // Helpful feedback in the console explaining why victory didn't trigger
+            // Trigger tips via TipManager based on what is missing
+            if (TipManager.Instance != null)
+            {
+                if (!isAntennaReady && !isHoldingRadio)
+                {
+                    TipManager.Instance.ShowTip("I'm not holding the radio!");
+                }
+                else if (!isAntennaReady)
+                {
+                    TipManager.Instance.ShowTip("The Antenna isn't receiving any signal, maybe it needs a higher position?");
+                }
+                else if (!isHoldingRadio)
+                {
+                    TipManager.Instance.ShowTip("I'm not holding the radio!");
+                }
+            }
+            
+            // Keep console logs as a backup
             if (!isAntennaReady && !isHoldingRadio)
             {
                 Debug.Log("Cannot win yet: The antenna is not in its slot, and you are not holding the Radio!");
@@ -86,13 +151,8 @@ public class WinCondition : MonoBehaviour
 
     bool CheckAntennaCondition()
     {
-        if (antennaSlot == null)
-        {
-            Debug.LogWarning("WinCondition: Antenna Slot reference is not assigned in the Inspector!");
-            return false;
-        }
+        if (antennaSlot == null) return false;
 
-        // Check if the slot is occupied and contains an antenna
         if (antennaSlot.isOccupied && antennaSlot.slottedObject != null)
         {
             ObjectGrabbable grabbable = antennaSlot.slottedObject.GetComponent<ObjectGrabbable>();
@@ -113,23 +173,44 @@ public class WinCondition : MonoBehaviour
 
     bool CheckRadioCondition()
     {
-        Inventory inventory = FindAnyObjectByType<Inventory>();
-        if (inventory != null)
+        if (inventoryScript != null)
         {
-            return inventory.IsPlayerHoldingRadio();
+            return inventoryScript.IsPlayerHoldingRadio();
         }
-        
-        Debug.LogWarning("WinCondition: Inventory script not found in scene!");
         return false;
     }
 
     void TriggerVictory()
     {
-        Debug.Log("VICTORY! Antenna is slotted and Radio is equipped. You win the game!");
-        // Add your win screen UI trigger or level loader here later!
+        Debug.Log("You have successfully contacted the outside world!");
+        
+        // Display a victory tip for 5 seconds when all conditions are met
+        if (TipManager.Instance != null)
+        {
+            TipManager.Instance.ShowTip("Success! You have contacted the outside world!");
+        }
+
+        HidePrompt();
     }
 
-    // Draws a yellow sphere in the Scene view to visualize your interaction range
+    void HidePrompt()
+    {
+        if (inventoryScript != null && inventoryScript.EKeyControl != null)
+        {
+            inventoryScript.EKeyControl.SetActive(false);
+
+            if (promptText != null && hasStoredOriginalText)
+            {
+                promptText.text = originalPromptText;
+            }
+        }
+    }
+
+    void OnDisable()
+    {
+        HidePrompt();
+    }
+
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
