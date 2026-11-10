@@ -24,6 +24,34 @@ public class AIController : MonoBehaviour
     public float lookInterval = 1f;        
     public float lookTurnSpeed = 5f;       
 
+    [Header("Patrol Regeneration (after losing the player)")]
+    public bool regeneratePatrolOnGiveUp = true;   // false = go back to the old waypoints like before
+    public int newPatrolPointCount = 0;            // 0 = same number of points the enemy has now
+    public float newPatrolRadius = 10f;            // how far from where it stands the new points can be
+    public float navMeshSampleDistance = 4f;       // how far to look for NavMesh around a random point
+    public int pointPlacementAttempts = 10;        // tries per point to find a valid NavMesh spot
+    readonly List<GameObject> m_GeneratedPoints = new List<GameObject>();
+    static Transform s_PointsRoot;                 // shared parent that keeps the Hierarchy tidy
+
+    [Header("Alert (when hit)")]
+    public float alertDuration = 3f;         // after being hit, the enemy senses the player in any direction for this long
+    float m_AlertTimer;
+
+    [Header("Stun (when hit)")]
+    public float stunDuration = 0.4f;        // how long the enemy freezes after taking a hit
+    public float stunCooldown = 1.5f;        // after a stun ends, hits can't stun again for this long (prevents stun-lock)
+    float m_StunTimer;
+    float m_NextStunTime;
+
+    [Header("Combat")]
+    public Animator animator;
+    public int attackDamage = 15;
+    public float attackCooldown = 1.5f;      // keep this at least as long as the attack clip
+    public float attackHitDelay = 0.5f;      // seconds into the swing when the hit lands
+    public float attackReach = 3.5f;         // player must still be this close when the hit lands
+    float m_NextAttackTime;
+    PlayerStats m_PlayerStats;
+
     public Transform[] waypoints;
     int m_CurrentWaypointIndex;
 
@@ -55,15 +83,93 @@ public class AIController : MonoBehaviour
         m_CurrentWaypointIndex = 0;
         navMeshAgent = GetComponent<NavMeshAgent>();
 
+        // Find the animator automatically if it wasn't assigned
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
         navMeshAgent.isStopped = false;
         navMeshAgent.speed = speedWalk;
         navMeshAgent.SetDestination(waypoints[m_CurrentWaypointIndex].position);
     }
 
-    // Update is called once per frame
+    // When EnemyHealth disables this script on death, cancel any attack that is still waiting to land
+    void OnDisable()
+    {
+        CancelInvoke();
+    }
+
+    // Removes the patrol points this enemy created when the enemy itself is destroyed
+    void OnDestroy()
+    {
+        DestroyGeneratedPoints();
+    }
+
+    // Called by EnemyHealth when this enemy survives a hit.
+    // Makes the enemy immediately aware of the attacker, and briefly stuns it.
+    public void OnHit(Transform attacker)
+    {
+        if (attacker == null) return;
+
+        // A dead player is not a target
+        PlayerStats stats = attacker.GetComponentInParent<PlayerStats>();
+        if (stats != null && stats.isDead) return;
+
+        if (stats != null)
+            m_PlayerStats = stats;
+
+        m_PlayerPosition = attacker.position;
+
+        // Leave patrol and start chasing
+        m_IsPatrol = false;
+        m_PlayerNear = false;
+        m_SearchTimer = lookAroundTime;
+        m_LookTimer = 0;
+
+        // Open the alert window so the enemy can sense the player even from behind
+        m_AlertTimer = alertDuration;
+
+        // Stun, unless the enemy was stunned very recently
+        if (Time.time >= m_NextStunTime)
+        {
+            m_StunTimer = stunDuration;
+            m_NextStunTime = Time.time + stunDuration + stunCooldown;
+
+            // Interrupt a swing that hasn't landed yet
+            CancelInvoke(nameof(DealDamage));
+
+            // Can't attack again until the stun is over
+            m_NextAttackTime = Mathf.Max(m_NextAttackTime, Time.time + stunDuration);
+
+            // Freeze in place immediately
+            Stop();
+            navMeshAgent.velocity = Vector3.zero;
+        }
+        else
+        {
+            // Stun-immune right now, so just keep running at the player
+            Move(speedRun);
+            navMeshAgent.SetDestination(m_PlayerPosition);
+        }
+    }
+
     void Update()
     {
+        if (m_AlertTimer > 0)
+            m_AlertTimer -= Time.deltaTime;
+
+        // Keep sensing the player even while stunned
         EnvironmentView();
+
+        // Stunned: stay frozen, skip patrol/chase/attack logic
+        if (m_StunTimer > 0)
+        {
+            m_StunTimer -= Time.deltaTime;
+            Stop();
+
+            if (animator != null)
+                animator.SetFloat("Speed", 0f);
+            return;
+        }
 
         if (!m_IsPatrol)
         {
@@ -73,6 +179,10 @@ public class AIController : MonoBehaviour
         {
             Patroling();
         }
+
+        // Drive the walk/idle animation from how fast the enemy is actually moving
+        if (animator != null)
+            animator.SetFloat("Speed", navMeshAgent.velocity.magnitude);
     }
 
     private void Chasing()
@@ -104,7 +214,6 @@ public class AIController : MonoBehaviour
             {
                 Stop();
 
-                
                 Vector3 lookDir = m_PlayerPosition - transform.position;
                 lookDir.y = 0;
                 if (lookDir != Vector3.zero)
@@ -114,8 +223,33 @@ public class AIController : MonoBehaviour
                         Quaternion.LookRotation(lookDir),
                         Time.deltaTime * 5f);
                 }
+
+                // Start an attack when close enough and off cooldown
+                if (Time.time >= m_NextAttackTime && m_PlayerStats != null)
+                {
+                    m_NextAttackTime = Time.time + attackCooldown;
+
+                    if (animator != null)
+                        animator.SetTrigger("Attack");
+
+                    // The damage lands part-way through the swing, giving the player time to block.
+                    // Remove this line if you use an Animation Event to call DealDamage instead.
+                    Invoke(nameof(DealDamage), attackHitDelay);
+                }
             }
         }
+    }
+
+    // Applies the hit. Can be called by Invoke or by an Animation Event on the swing frame.
+    public void DealDamage()
+    {
+        if (m_PlayerStats == null) return;
+
+        // If the player has moved away during the swing, the attack misses
+        float dist = Vector3.Distance(transform.position, m_PlayerStats.transform.position);
+        if (dist > attackReach) return;
+
+        m_PlayerStats.TakeDamage(attackDamage, transform.position);
     }
 
     void SearchForPlayer()
@@ -151,6 +285,12 @@ public class AIController : MonoBehaviour
                 m_LookTimer = 0;
                 m_WaitTime = startWaitTime;
                 m_TimeToRotate = timeToRotate;
+
+                // Build a new patrol route right where the enemy stands,
+                // instead of walking back to the old waypoints
+                if (regeneratePatrolOnGiveUp)
+                    CreateNewPatrolPoints();
+
                 Move(speedWalk);
                 navMeshAgent.SetDestination(waypoints[m_CurrentWaypointIndex].position);
             }
@@ -159,6 +299,66 @@ public class AIController : MonoBehaviour
         {
             Move(speedRun);
         }
+    }
+
+    // Replaces the waypoints with new random ones around the enemy's current position
+    void CreateNewPatrolPoints()
+    {
+        // Same number of points as now, unless a count is set in the Inspector
+        int count = newPatrolPointCount > 0
+            ? newPatrolPointCount
+            : (waypoints != null ? waypoints.Length : 1);
+        count = Mathf.Max(1, count);
+
+        // Remove the points from the last time this ran (never the hand-placed or spawner ones)
+        DestroyGeneratedPoints();
+
+        Vector3 center = transform.position;
+        Transform[] newPoints = new Transform[count];
+
+        for (int i = 0; i < count; i++)
+        {
+            GameObject point = new GameObject("GeneratedPatrolPoint");
+            point.transform.position = RandomNavMeshPoint(center);
+            point.transform.SetParent(GetPointsRoot());
+
+            m_GeneratedPoints.Add(point);
+            newPoints[i] = point.transform;
+        }
+
+        waypoints = newPoints;
+        m_CurrentWaypointIndex = 0;
+    }
+
+    // Random point in a ring around the center that lies on the NavMesh
+    Vector3 RandomNavMeshPoint(Vector3 center)
+    {
+        for (int i = 0; i < pointPlacementAttempts; i++)
+        {
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            float dist = Random.Range(newPatrolRadius * 0.3f, newPatrolRadius);
+            Vector3 candidate = center + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * dist;
+
+            if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, navMeshSampleDistance, NavMesh.AllAreas))
+                return hit.position;
+        }
+
+        // Nowhere valid found, so use the spot the enemy is standing on
+        return center;
+    }
+
+    void DestroyGeneratedPoints()
+    {
+        foreach (GameObject p in m_GeneratedPoints)
+            if (p != null) Destroy(p);
+        m_GeneratedPoints.Clear();
+    }
+
+    static Transform GetPointsRoot()
+    {
+        if (s_PointsRoot == null)
+            s_PointsRoot = new GameObject("GeneratedPatrolPoints").transform;
+        return s_PointsRoot;
     }
 
     private void Patroling()
@@ -251,8 +451,18 @@ public class AIController : MonoBehaviour
         for (int i = 0; i < playerInRange.Length; i++)
         {
             Transform player = playerInRange[i].transform;
+
+            // A dead player is no longer a target
+            PlayerStats stats = player.GetComponentInParent<PlayerStats>();
+            if (stats != null && stats.isDead)
+                continue;
+
             Vector3 dirToPlayer = (player.position - transform.position).normalized;
-            if (Vector3.Angle(transform.forward, dirToPlayer) < viewAngle / 2)
+
+            // Normally the player must be inside the view cone.
+            // While the alert timer is running (just got hit), any direction counts.
+            bool inViewCone = Vector3.Angle(transform.forward, dirToPlayer) < viewAngle / 2;
+            if (inViewCone || m_AlertTimer > 0)
             {
                 float dstToPlayer = Vector3.Distance(transform.position, player.position);
                 if (!Physics.Raycast(transform.position, dirToPlayer, dstToPlayer, obstacleMask))
@@ -274,6 +484,7 @@ public class AIController : MonoBehaviour
             if (m_PlayerInRange)
             {
                 m_PlayerPosition = player.transform.position;
+                m_PlayerStats = stats;
             }
         }
     }

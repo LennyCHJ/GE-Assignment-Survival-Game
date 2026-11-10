@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -20,13 +19,23 @@ public class PlayerMovements : MonoBehaviour
 
     [Header("Ground Check")]
     public LayerMask groundMask = ~0;
-    public float groundCheckDistance = 0.15f;
+    public float groundCheckDistance = 0.3f;  // raised from 0.15 so small bumps don't break the check
+    public bool debugGround = false;          // logs to the Console whenever the grounded state changes
+
+    [Header("Jump Animation")]
+    public float jumpGraceTime = 0.2f;        // after jumping, the animator treats the player as airborne for at least this long
+    public float groundedBufferTime = 0.15f;  // the animator only counts you as airborne after being off the ground this long
+    private float jumpGraceTimer = 0f;
+    private float timeSinceGrounded = 0f;
+    private bool lastAnimGrounded = true;
 
     public bool inventoryToggle = false;
 	
 	[Header("Energy Check")]
 	public PlayerStats playerStats;
 	[SerializeField] private float regenDelay = 2.0f;
+	public float energyRegenPerSecond = 3f;   // how fast energy refills
+	public float runEnergyPerSecond = 8f;     // how fast sprinting drains energy
 	private float regenCooldownTimer = 0f;    
 
     private Rigidbody rb;
@@ -58,6 +67,12 @@ public class PlayerMovements : MonoBehaviour
         Cursor.visible = false;
     }
 
+    // Called by Attack and Block so energy doesn't regenerate while they are using it
+    public void DelayEnergyRegen()
+    {
+        regenCooldownTimer = regenDelay;
+    }
+
     void Update()
     {
 		moveInput = (canMove && !inventoryToggle)
@@ -65,13 +80,14 @@ public class PlayerMovements : MonoBehaviour
             : Vector2.zero;
 
         bool isMoving = moveInput.sqrMagnitude > 0.01f;
+        bool isBlocking = playerStats != null && playerStats.isBlocking;
 
         bool isRunning = false;
         if (playerStats != null)
         {
             float energy = playerStats.currentEnergy;
-            // FIXED: Only runs if the player has energy, holds Shift, is not in inventory, AND is actually moving
-            if (energy > 0 && Input.GetKey(KeyCode.LeftShift) && !inventoryToggle && isMoving)
+            // Only runs if the player has energy, holds Shift, is not in inventory, is moving, and is not blocking
+            if (energy > 0 && Input.GetKey(KeyCode.LeftShift) && !inventoryToggle && isMoving && !isBlocking)
             {
                 isRunning = true;
             }
@@ -87,7 +103,7 @@ public class PlayerMovements : MonoBehaviour
 			if (isRunning)
 			{
 				targetSpeed = runSpeed;
-				playerStats.currentEnergy -= 8f * Time.deltaTime;
+				playerStats.currentEnergy -= runEnergyPerSecond * Time.deltaTime;
 				playerStats.currentHunger -= 0.3f * Time.deltaTime;
 				
 				if (playerStats.currentEnergy < 0) 
@@ -106,14 +122,18 @@ public class PlayerMovements : MonoBehaviour
 				}
 				
 				targetSpeed = walkSpeed;
-                if (regenCooldownTimer <= 0 && playerStats.currentEnergy < playerStats.maxEnergy)
+                if (playerStats != null && regenCooldownTimer <= 0 && playerStats.currentEnergy < playerStats.maxEnergy)
                 {
-                    playerStats.currentEnergy += 3f * Time.deltaTime;
+                    playerStats.currentEnergy += energyRegenPerSecond * Time.deltaTime;
                     if (playerStats.currentEnergy > playerStats.maxEnergy) 
 						playerStats.currentEnergy = playerStats.maxEnergy;
                 }
 			}
 		}
+
+        // Move slower while blocking
+        if (isBlocking)
+            targetSpeed = Mathf.Min(targetSpeed, crouchSpeed);
 
         if (Input.GetButtonDown("Jump") &&
             canMove && !inventoryToggle)
@@ -159,17 +179,36 @@ public class PlayerMovements : MonoBehaviour
                     Quaternion.Euler(rotationX, 0f, 0f);
             }
         }
+
+        // Count down the short window after a jump where we always count as airborne
+        if (jumpGraceTimer > 0f)
+            jumpGraceTimer -= Time.deltaTime;
 		
 		if (animator != null)
 		{
 			animator.SetFloat("MoveX", moveInput.x * targetSpeed / walkSpeed);
 			animator.SetFloat("MoveZ", moveInput.y * targetSpeed / walkSpeed);
+
+			// Grounded for the animator = recently on the ground (buffer) AND not just jumped.
+			// The buffer stops tiny gaps in the ground check from triggering the fall animation.
+			bool animGrounded = timeSinceGrounded <= groundedBufferTime && jumpGraceTimer <= 0f;
+			animator.SetBool("IsGrounded", animGrounded);
+
+			if (debugGround && animGrounded != lastAnimGrounded)
+				Debug.Log("Animator grounded: " + animGrounded + " (raw ground check: " + isGrounded + ")");
+			lastAnimGrounded = animGrounded;
 		}
     }
 
     void FixedUpdate()
     {
         CheckGrounded();
+
+        // Track how long it has been since the ground check last succeeded
+        if (isGrounded)
+            timeSinceGrounded = 0f;
+        else
+            timeSinceGrounded += Time.fixedDeltaTime;
 
         Vector3 move =
             (transform.forward * moveInput.y +
@@ -181,12 +220,22 @@ public class PlayerMovements : MonoBehaviour
         rb.linearVelocity = new Vector3(
             move.x, vel.y, move.z);
 
+        // Jumping uses the real ground check, not the buffer, so there is no double jump
         if (jumpRequested && isGrounded)
         {
             rb.linearVelocity = new Vector3(
                 rb.linearVelocity.x,
                 jumpPower,
                 rb.linearVelocity.z);
+
+            // Start the jump animation and treat the player as airborne right away
+            jumpGraceTimer = jumpGraceTime;
+            timeSinceGrounded = groundedBufferTime + 1f;   // skip the buffer so the jump starts instantly
+            if (animator != null)
+            {
+                animator.SetBool("IsGrounded", false);
+                animator.SetTrigger("Jump");
+            }
         }
 
         jumpRequested = false;
