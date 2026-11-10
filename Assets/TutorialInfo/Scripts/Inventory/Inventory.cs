@@ -90,6 +90,9 @@ public class Inventory : MonoBehaviour
 	public GameObject EKeyControl;
 	public GameObject QKeyControl;
 	
+	[Header("Outside Inventory")]
+	public GameObject crosshair;
+	
 	[HideInInspector]
 	public RecipeButton currentSelectedButton;
 	public bool isInInventoryUI = false; 
@@ -104,6 +107,7 @@ public class Inventory : MonoBehaviour
 		RKeyControl.SetActive(false);
 		EKeyControl.SetActive(false);
 		QKeyControl.SetActive(false);
+		crosshair.SetActive(false);
 		inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<InventoryItemSlots>());
 		equipmentSlots.AddRange(equipmentSlotParent.GetComponentsInChildren<InventoryItemSlots>());
@@ -167,6 +171,7 @@ public class Inventory : MonoBehaviour
 				// Determine the new state before toggling it
 				bool willBeActive = !InventoryCanvas.activeInHierarchy;
 				InventoryCanvas.SetActive(willBeActive);
+				crosshair.SetActive(!willBeActive);
 				
 				if (willBeActive)
 				{
