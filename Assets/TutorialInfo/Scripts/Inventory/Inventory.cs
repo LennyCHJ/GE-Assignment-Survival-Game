@@ -107,7 +107,7 @@ public class Inventory : MonoBehaviour
 		RKeyControl.SetActive(false);
 		EKeyControl.SetActive(false);
 		QKeyControl.SetActive(false);
-		crosshair.SetActive(false);
+		crosshair.SetActive(true);
 		inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<InventoryItemSlots>());
 		equipmentSlots.AddRange(equipmentSlotParent.GetComponentsInChildren<InventoryItemSlots>());
