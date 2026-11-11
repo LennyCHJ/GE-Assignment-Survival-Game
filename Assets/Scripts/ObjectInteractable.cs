@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class ObjectInteractable : MonoBehaviour
 {
@@ -11,11 +12,36 @@ public class ObjectInteractable : MonoBehaviour
     public KeyCode interactionKey = KeyCode.E;
     public bool destroyOnInteract = true;
 
+    [Header("UI Settings")]
+    [Tooltip("Drag the exact TextMeshProUGUI component from inside your EKeyControl prefab here, or leave blank to auto-detect.")]
+    public TextMeshProUGUI promptText;
+    
+    [Tooltip("The text to display on the screen prompt when close.")]
+    public string promptMessage = "Interact";
+
     private Transform playerTransform;
+    private Inventory inventoryScript;
+    private static string originalPromptText = "";
+    private static bool hasStoredOriginalText = false;
+
+    // Tracks which interactable currently owns the prompt UI to prevent objects from fighting each other
+    private static ObjectInteractable currentActiveInteractable;
 
     void Start()
     {
         FindPlayer();
+        inventoryScript = FindAnyObjectByType<Inventory>();
+
+        if (promptText == null && inventoryScript != null && inventoryScript.EKeyControl != null)
+        {
+            promptText = inventoryScript.EKeyControl.GetComponentInChildren<TextMeshProUGUI>();
+        }
+
+        if (promptText != null && !hasStoredOriginalText)
+        {
+            originalPromptText = promptText.text;
+            hasStoredOriginalText = true;
+        }
     }
 
     void FindPlayer()
@@ -25,65 +51,109 @@ public class ObjectInteractable : MonoBehaviour
         {
             playerTransform = player.transform;
         }
-        else
-        {
-            Debug.LogWarning("ObjectInteractable: Could not find any GameObject with the 'Player' tag in the scene!");
-        }
     }
 
     void Update()
     {
-        // If player reference is lost, try finding them again
         if (playerTransform == null)
         {
             FindPlayer();
             if (playerTransform == null) return;
         }
 
-        // Calculate distance using the player's actual world position
+        if (inventoryScript == null)
+        {
+            inventoryScript = FindAnyObjectByType<Inventory>();
+            return;
+        }
+
+        if (promptText == null && inventoryScript.EKeyControl != null)
+        {
+            promptText = inventoryScript.EKeyControl.GetComponentInChildren<TextMeshProUGUI>();
+            if (promptText != null && !hasStoredOriginalText)
+            {
+                originalPromptText = promptText.text;
+                hasStoredOriginalText = true;
+            }
+        }
+
         float distance = Vector3.Distance(transform.position, playerTransform.position);
-        
-        // Uncomment the line below temporarily if you want to test distances in your Console:
-        // Debug.Log("Distance to player: " + distance);
 
         if (distance <= interactionRange)
         {
-            // Press E to interact when in range
+            // Claim ownership of the prompt UI
+            currentActiveInteractable = this;
+
+            if (inventoryScript.EKeyControl != null)
+            {
+                inventoryScript.EKeyControl.SetActive(true);
+
+                if (promptText != null)
+                {
+                    promptText.text = promptMessage;
+                }
+            }
+
             if (Input.GetKeyDown(interactionKey))
             {
                 Interact();
+            }
+        }
+        else
+        {
+            // Only hide the prompt if *this* object was the one displaying it
+            if (currentActiveInteractable == this)
+            {
+                HidePrompt();
+                currentActiveInteractable = null;
             }
         }
     }
 
     void Interact()
     {
-        if (itemToGive == null)
-        {
-            Debug.LogWarning("No ItemSO assigned to ObjectInteractable on " + gameObject.name);
-            return;
-        }
+        if (itemToGive == null) return;
 
-        // Find the active Inventory script in the scene
-        Inventory inventory = FindAnyObjectByType<Inventory>();
-        if (inventory != null)
+        if (inventoryScript != null)
         {
-            // Add item to inventory (triggers your ItemNotifier automatically)
-            inventory.AddItem(itemToGive, itemAmount);
+            inventoryScript.AddItem(itemToGive, itemAmount);
             Debug.Log("Successfully interacted with " + gameObject.name + " and received " + itemAmount + "x " + itemToGive.ItemName);
+
+            if (currentActiveInteractable == this)
+            {
+                HidePrompt();
+                currentActiveInteractable = null;
+            }
 
             if (destroyOnInteract)
             {
                 Destroy(gameObject);
             }
         }
-        else
+    }
+
+    void HidePrompt()
+    {
+        if (inventoryScript != null && inventoryScript.EKeyControl != null)
         {
-            Debug.LogError("Inventory script not found in the scene!");
+            inventoryScript.EKeyControl.SetActive(false);
+
+            if (promptText != null && hasStoredOriginalText)
+            {
+                promptText.text = originalPromptText;
+            }
         }
     }
 
-    // Draws a yellow sphere in the Scene view to visualize your interaction range
+    void OnDisable()
+    {
+        if (currentActiveInteractable == this)
+        {
+            HidePrompt();
+            currentActiveInteractable = null;
+        }
+    }
+
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

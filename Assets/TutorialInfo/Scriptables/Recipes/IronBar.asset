@@ -19,5 +19,5 @@ MonoBehaviour:
   itemsRequired:
   - itemSO: {fileID: 11400000, guid: 50c2dfc62fdb7324e92115a3e25e9223, type: 2}
     itemAmount: 2
-  - itemSO: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  - itemSO: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
     itemAmount: 1

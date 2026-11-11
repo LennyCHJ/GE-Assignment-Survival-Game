@@ -21,9 +21,7 @@ MonoBehaviour:
     itemAmount: 1
   - itemSO: {fileID: 11400000, guid: e3409b4aa63c8d749980296f31d3042f, type: 2}
     itemAmount: 1
-  - itemSO: {fileID: 11400000, guid: f3fc60fac7fbfbc448c3abe49158f896, type: 2}
+  - itemSO: {fileID: 11400000, guid: 62c210cba533a904f96c7473679d3f89, type: 2}
     itemAmount: 5
   - itemSO: {fileID: 11400000, guid: de2090b67bea3b442a6525a838005fe6, type: 2}
     itemAmount: 5
-  - itemSO: {fileID: 11400000, guid: 62c210cba533a904f96c7473679d3f89, type: 2}
-    itemAmount: 2
