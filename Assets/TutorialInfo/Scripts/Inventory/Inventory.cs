@@ -193,9 +193,6 @@ public class Inventory : MonoBehaviour
 			}
 			
 		// Cursor & State updates
-		Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
-		Cursor.visible = !Cursor.visible;
-		playerMovementVar.inventoryToggle = Cursor.visible;
 		exitButtonPressed = false;
 	}
 	
@@ -810,6 +807,10 @@ public class Inventory : MonoBehaviour
 
 	public void OpenInventoryTab()
 	{
+		Cursor.lockState = CursorLockMode.None;
+		Cursor.visible = true;
+		playerMovementVar.inventoryToggle = true;
+		
 		if (inventoryPanel != null) 
 			inventoryPanel.SetActive(true);
 		if (craftingPanel != null) 
@@ -863,9 +864,14 @@ public class Inventory : MonoBehaviour
 				invImg.color = new Color(0.5f, 0.5f, 0.5f, 1f);
 		}
 	}
+	
 	// Call this when closing your entire inventory canvas/menu
 	public void CloseInventorySystem()
 	{
+		Cursor.lockState = CursorLockMode.Locked;
+		Cursor.visible = false;
+		playerMovementVar.inventoryToggle = false;
+		
 		if (inventoryPanel != null) 
 			inventoryPanel.SetActive(false);
 		if (craftingPanel != null) 
