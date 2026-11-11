@@ -204,59 +204,84 @@ public class Inventory : MonoBehaviour
 		int remaining = amount;
 		int initialAmount = amount;
 		
-		foreach(InventoryItemSlots slot in allSlots)
+		// 1. First loop: Try stacking into existing matching items in Hotbar & Inventory only
+		foreach (InventoryItemSlots slot in hotbarSlots)
 		{
-			if (slot.HasItem() && slot.GetItem() == itemToAdd)
+			TryStackItem(slot, itemToAdd, ref remaining);
+			if (remaining <= 0) 
+				break;
+		}
+			
+		if (remaining > 0)
+		{
+			foreach (InventoryItemSlots slot in inventorySlots)
 			{
-				int currentAmount = slot.GetAmount();
-				int maxStack = itemToAdd.maxStackSize;
-				
-				if (currentAmount < maxStack)
-				{
-					int spaceLeft = maxStack - currentAmount;
-					int amountToAdd = Mathf.Min(spaceLeft, remaining);
-					
-					slot.SetItem(itemToAdd, currentAmount + amountToAdd);
-					remaining -= amountToAdd;
-					
-					int successfullyAdded = initialAmount - remaining;
-					
-					// Trigger notification for whatever was successfully added
-					if (successfullyAdded > 0 && ItemNotifier.Instance != null)
-					{
-						ItemNotifier.Instance.ShowNotification(itemToAdd.ItemName, successfullyAdded, true, itemToAdd.icon);
-					}
-					
-					if (remaining <= 0)
-						return;
-				}
+				TryStackItem(slot, itemToAdd, ref remaining);
+				if (remaining <= 0) 
+					break;
 			}
 		}
 		
-		foreach(InventoryItemSlots slot in allSlots)
+		// 2. Second loop: Place remaining items into empty Hotbar & Inventory slots only
+		if (remaining > 0)
 		{
-			if (!slot.HasItem())
+			foreach (InventoryItemSlots slot in hotbarSlots)
 			{
-				int amountToPlace = Mathf.Min(itemToAdd.maxStackSize , remaining);
-				slot.SetItem(itemToAdd, amountToPlace);
-				remaining -= amountToPlace;
-				
-				int successfullyAdded = initialAmount - remaining;
-				
-				if (successfullyAdded > 0 && ItemNotifier.Instance != null)
-				{
-					ItemNotifier.Instance.ShowNotification(itemToAdd.ItemName, successfullyAdded, true, itemToAdd.icon);
-				}
-					
-				if (remaining <= 0)
-					return;
+				TryPlaceItem(slot, itemToAdd, ref remaining);
+				if (remaining <= 0) 
+					break;
 			}
 		}
-		
 		
 		if (remaining > 0)
 		{
+			foreach (InventoryItemSlots slot in inventorySlots)
+			{
+				TryPlaceItem(slot, itemToAdd, ref remaining);
+				if (remaining <= 0) break;
+			}
+		}
+		
+		// --- NOTIFICATION HANDLED ONCE AT THE END ---
+		int successfullyAdded = initialAmount - remaining;
+		if (successfullyAdded > 0 && ItemNotifier.Instance != null)
+		{
+			ItemNotifier.Instance.ShowNotification(itemToAdd.ItemName, successfullyAdded, true, itemToAdd.icon);
+		}
+		
+		// If hotbar and inventory are full (even if equipment slots are open), it won't pick up!
+		if (remaining > 0)
+		{
 			Debug.Log("Inventory is full, could not add " + remaining + " of " + itemToAdd.ItemName);
+		}
+	}
+	
+	// Helper methods to keep your code clean and dr
+	private void TryStackItem(InventoryItemSlots slot, ItemSO itemToAdd, ref int remaining)
+	{
+		if (slot.HasItem() && slot.GetItem() == itemToAdd)
+		{
+			int currentAmount = slot.GetAmount();
+			int maxStack = itemToAdd.maxStackSize;
+			
+			if (currentAmount < maxStack)
+			{
+				int spaceLeft = maxStack - currentAmount;
+				int amountToAdd = Mathf.Min(spaceLeft, remaining);
+				
+				slot.SetItem(itemToAdd, currentAmount + amountToAdd);
+				remaining -= amountToAdd;
+			}
+		}
+	}
+	
+	private void TryPlaceItem(InventoryItemSlots slot, ItemSO itemToAdd, ref int remaining)
+	{
+		if (!slot.HasItem())
+		{
+			int amountToPlace = Mathf.Min(itemToAdd.maxStackSize, remaining);
+			slot.SetItem(itemToAdd, amountToPlace);
+			remaining -= amountToPlace;
 		}
 	}
 	
