@@ -30,6 +30,7 @@ public class PlayerMovements : MonoBehaviour
     private bool lastAnimGrounded = true;
 
     public bool inventoryToggle = false;
+	public PauseMenu pauseCheck;
 	public Settings settings;
 	
 	[Header("Energy Check")]
@@ -151,7 +152,7 @@ public class PlayerMovements : MonoBehaviour
             Vector3.up * ((defaultHeight - height) * 0.5f);
 
         // --- Look ---
-        if (canMove && !inventoryToggle && !settings.isPaused)
+        if (canMove && !inventoryToggle && !pauseCheck.isPaused)
         {
             float mouseX =
                 Input.GetAxis("Mouse X") * lookSpeed * settings.sensitivitySlider.value;
