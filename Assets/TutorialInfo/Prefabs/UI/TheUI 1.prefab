@@ -19764,7 +19764,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2880779851713399464}
-  - component: {fileID: 5306560325320887108}
   m_Layer: 0
   m_Name: PlayerStatsManager
   m_TagString: Untagged
@@ -19787,26 +19786,3 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2011381304541537826}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5306560325320887108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9202533478080659504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24d1391f80178d2439932d8bf2e4ac73, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  healthBarFill: {fileID: 1531551799171972118}
-  hungerBarFill: {fileID: 3933268765873961782}
-  energyBarFill: {fileID: 754654231677873096}
-  currentHealth: 100
-  maxHealth: 0
-  currentHunger: 100
-  maxHunger: 0
-  currentEnergy: 100
-  maxEnergy: 0
-  healthNumber: {fileID: 4188379878467131362}
-  regenDelay: 2
