@@ -30650,6 +30650,10 @@ PrefabInstance:
       propertyPath: settings
       value: 
       objectReference: {fileID: 1937731868}
+    - target: {fileID: 1770304647418299344, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
+      propertyPath: pauseCheck
+      value: 
+      objectReference: {fileID: 1402868377}
     - target: {fileID: 3356319169604900161, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
       propertyPath: attackDamage
       value: 25
@@ -30665,6 +30669,14 @@ PrefabInstance:
     - target: {fileID: 4051947213840565646, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
       propertyPath: rayLine
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4051947213840565646, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
+      propertyPath: playerStats
+      value: 
+      objectReference: {fileID: 1465246443}
+    - target: {fileID: 4051947213840565646, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
+      propertyPath: showRayLine
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8480412405264609316, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -33098,6 +33110,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 829339570329924834, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1402868377}
+    - target: {fileID: 829339570329924834, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ExitGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 829339570329924834, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PauseMenu, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 916041440172920236, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -33154,6 +33178,14 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1926955492154742195, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: gameUI
+      value: 
+      objectReference: {fileID: 1906230731}
+    - target: {fileID: 1926955492154742195, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: pauseUI
+      value: 
+      objectReference: {fileID: 1402868375}
     - target: {fileID: 1926955492154742195, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: inventoryCheck
       value: 
@@ -33226,6 +33258,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TheUI 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3250704425221386372, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: inventoryCheck
+      value: 
+      objectReference: {fileID: 179175669}
     - target: {fileID: 3599999536627208351, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -33421,6 +33457,18 @@ PrefabInstance:
     - target: {fileID: 4816531184513679263, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191061822086181217, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1402868377}
+    - target: {fileID: 5191061822086181217, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ReturnToMainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191061822086181217, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PauseMenu, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 5240939271985745062, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.y
@@ -33457,6 +33505,18 @@ PrefabInstance:
     - target: {fileID: 5510806252936601553, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_Camera
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5627020883614718428, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1402868377}
+    - target: {fileID: 5627020883614718428, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PauseAndResume
+      objectReference: {fileID: 0}
+    - target: {fileID: 5627020883614718428, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PauseMenu, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6417126111930624326, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.y
@@ -36307,6 +36367,22 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 961fbb169cba4ae4cb5076ef507a4e77, type: 3}
   m_PrefabInstance: {fileID: 1402006636}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1402868375 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 419669406971721193, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+  m_PrefabInstance: {fileID: 1286955666}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1402868377 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3250704425221386372, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+  m_PrefabInstance: {fileID: 1286955666}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402868375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 426db3fae88e7ae43b1826a4986187a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
 --- !u!1001 &1405595689
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37945,6 +38021,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1463980073}
   m_Mesh: {fileID: -8332744698380246648, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1465246443 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9199148954913307504, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
+  m_PrefabInstance: {fileID: 1161417957}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24d1391f80178d2439932d8bf2e4ac73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
 --- !u!1001 &1469115701
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49651,6 +49738,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1905027735}
   m_Mesh: {fileID: -4518552929604965439, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!1 &1906230731 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6974766831416871829, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+  m_PrefabInstance: {fileID: 1286955666}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1907332439
 GameObject:
   m_ObjectHideFlags: 0
