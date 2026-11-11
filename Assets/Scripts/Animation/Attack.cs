@@ -4,7 +4,7 @@ public class Attack : MonoBehaviour
 {
     [Header("Attack Settings")]
     public Transform attackPoint;      // empty object in front of the player
-    public LayerMask enemyMask;
+    public LayerMask attackableMask;   // LayerMask for enemies and physics objects
     public float attackRange = 1.2f;
     public int attackDamage = 20;
     public float damageDelay = 0.3f;   // seconds into the swing when the hit lands
@@ -15,7 +15,7 @@ public class Attack : MonoBehaviour
     private Animator anim;
     private PlayerStats stats;
     private PlayerMovements movement;
-	
+    
     void Start()
     {
         anim = GetComponent<Animator>();
@@ -30,20 +30,20 @@ public class Attack : MonoBehaviour
     }
 
     void Update()
-	{
+    {
         if (movement != null && movement.inventoryToggle) return;
 
         bool blocking = stats != null && stats.isBlocking;
         bool hasEnergy = stats == null || stats.currentEnergy >= attackEnergyCost;
-		AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
+        AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
 
-		if (Input.GetMouseButtonDown(0) &&
+        if (Input.GetMouseButtonDown(0) &&
             !blocking &&
             hasEnergy &&
-			!state.IsName("Attack") &&
-			!anim.IsInTransition(0))
-		{
-			anim.SetTrigger("Attack");
+            !state.IsName("Attack") &&
+            !anim.IsInTransition(0))
+        {
+            anim.SetTrigger("Attack");
             Invoke(nameof(DealDamage), damageDelay);
 
             if (stats != null)
@@ -52,8 +52,8 @@ public class Attack : MonoBehaviour
                 if (movement != null)
                     movement.DelayEnergyRegen();
             }
-		}
-	}
+        }
+    }
 
     // Can also be called from an Animation Event on the swing frame instead of Invoke
     public void DealDamage()
@@ -62,15 +62,26 @@ public class Attack : MonoBehaviour
             ? attackPoint.position
             : transform.position + transform.forward;
 
-        // Tell the enemy who hit it, so it can turn and fight back
+        // Tell whoever/whatever hit it who the attacker is
         Transform attacker = stats != null ? stats.transform : transform;
 
-        Collider[] hits = Physics.OverlapSphere(origin, attackRange, enemyMask);
+        Collider[] hits = Physics.OverlapSphere(origin, attackRange, attackableMask);
         foreach (Collider hit in hits)
         {
+            // 1. Check if it's an Enemy
             EnemyHealth enemy = hit.GetComponentInParent<EnemyHealth>();
             if (enemy != null)
+            {
                 enemy.TakeDamage(attackDamage, attacker);
+                continue;
+            }
+
+            // 2. Check if it's a PhysicsDamage object (Trees, breakables, rocks, etc.)
+            PhysicsDamage physicsObj = hit.GetComponentInParent<PhysicsDamage>();
+            if (physicsObj != null && !physicsObj.IsDead)
+            {
+                physicsObj.TakeDamage(attackDamage, attacker);
+            }
         }
     }
 

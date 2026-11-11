@@ -6,17 +6,22 @@ public class PlayerRaycast : MonoBehaviour
     public Transform headTransform;
     public Camera playerCamera;
     public LineRenderer rayLine;
+    public PlayerStats playerStats;
 
     [Header("Ray Settings")]
     public float rayLength = 10f;
     public Color rayColor = Color.red;
     public LayerMask grabbableLayers = ~0;
-    [Tooltip("Toggle the Line Renderer visibility and usage from the editor.")]
+    [Tooltip("Toggle the raycast line renderer visible or invisible in the editor.")]
     public bool showRayLine = true;
 
     [Header("Interaction Keys")]
-    public KeyCode grabKey = KeyCode.E;      // Press to pick up or drop
+    public KeyCode grabKey = KeyCode.E;      // Press to pick up or drop normally
     public KeyCode storeKey = KeyCode.G;     // Press while holding to store into inventory
+
+    [Header("Throwing Settings")]
+    [Tooltip("The force with which held objects are launched when left-clicked.")]
+    public float throwForce = 15f;
 
     [Header("Pickup Settings")]
     public float holdDistance = 2.5f;
@@ -28,7 +33,6 @@ public class PlayerRaycast : MonoBehaviour
     [Tooltip("Radius around the drop position to search for a valid SlottingPosition.")]
     public float slotSearchRadius = 1.5f;
 
-    private PlayerStats playerStats;
     private ObjectGrabbable currentTarget;
 
     private GameObject heldObject;
@@ -47,7 +51,10 @@ public class PlayerRaycast : MonoBehaviour
         if (playerCamera == null)
             playerCamera = Camera.main;
 
-        playerStats = GetComponent<PlayerStats>() ?? GetComponentInParent<PlayerStats>() ?? FindAnyObjectByType<PlayerStats>();
+        if (playerStats == null)
+            playerStats = GetComponentInParent<PlayerStats>();
+        if (playerStats == null)
+            playerStats = FindAnyObjectByType<PlayerStats>();
 
         if (rayLine != null)
         {
@@ -63,28 +70,28 @@ public class PlayerRaycast : MonoBehaviour
 
     void Update()
     {
-        if (playerStats == null)
-        {
-            playerStats = GetComponent<PlayerStats>() ?? GetComponentInParent<PlayerStats>() ?? FindAnyObjectByType<PlayerStats>();
-        }
-
-        // Check if player has at least 80 hunger
-        bool hasEnoughHunger = playerStats != null && playerStats.currentHunger >= 70f;
-
-        // Manage line renderer state based on editor toggle and hunger requirement
-        if (rayLine != null)
-        {
-            rayLine.enabled = hasEnoughHunger && showRayLine;
-        }
-
-        if (!hasEnoughHunger)
+        // Check if player stats exist and hunger is at least 80
+        if (playerStats == null || playerStats.currentHunger < 80f)
         {
             if (currentTarget != null)
-            {
                 currentTarget.SetHighlighted(false);
-                currentTarget = null;
+
+            currentTarget = null;
+
+            if (rayLine != null)
+                rayLine.enabled = false;
+
+            if (heldObject != null)
+            {
+                DropObject();
             }
             return;
+        }
+
+        // Apply line renderer visibility setting from editor inspector
+        if (rayLine != null)
+        {
+            rayLine.enabled = showRayLine;
         }
 
         if (headTransform == null || playerCamera == null)
@@ -96,10 +103,15 @@ public class PlayerRaycast : MonoBehaviour
             FollowCamera();
             UpdateRayLine(rayLength);
 
-            // Press E to drop the object back down
+            // Press E to drop the object back down normally
             if (Input.GetKeyDown(grabKey))
             {
                 DropObject();
+            }
+            // Left Click to throw the object forward (only when cursor is locked/gameplay mode)
+            else if (Input.GetMouseButtonDown(0) && Cursor.lockState == CursorLockMode.Locked)
+            {
+                ThrowObject();
             }
             // Press G to store the held object into the inventory
             else if (Input.GetKeyDown(storeKey))
@@ -210,6 +222,38 @@ public class PlayerRaycast : MonoBehaviour
         Debug.Log("Picked up: " + heldObject.name);
     }
 
+    void ThrowObject()
+    {
+        if (heldObject == null)
+            return;
+
+        // Re-enable colliders
+        for (int i = 0; i < heldColliders.Length; i++)
+            heldColliders[i].enabled = colliderWasEnabled[i];
+
+        Physics.SyncTransforms();
+
+        heldObject.transform.SetParent(originalParent, true);
+
+        heldRigidbody.useGravity = originalUseGravity;
+        heldRigidbody.isKinematic = false;
+
+        heldRigidbody.linearVelocity = Vector3.zero;
+        heldRigidbody.angularVelocity = Vector3.zero;
+        heldRigidbody.WakeUp();
+
+        // Launch object in the camera's forward look direction
+        Vector3 throwDirection = playerCamera.transform.forward;
+        heldRigidbody.AddForce(throwDirection * throwForce, ForceMode.Impulse);
+
+        Debug.Log("Threw: " + heldObject.name);
+
+        heldObject = null;
+        heldRigidbody = null;
+        heldColliders = null;
+        colliderWasEnabled = null;
+    }
+
     void StoreHeldObject()
     {
         if (heldObject == null) return;
@@ -234,7 +278,6 @@ public class PlayerRaycast : MonoBehaviour
 
                 if (grabbable.respawnOnStore)
                 {
-                    // Deactivate instead of destroying, and queue respawn timer
                     objToStore.SetActive(false);
                     if (RespawnManager.Instance != null)
                     {
@@ -247,7 +290,6 @@ public class PlayerRaycast : MonoBehaviour
                 }
                 else
                 {
-                    // Standard permanent destruction for non-respawning items
                     Destroy(objToStore);
                 }
                 return;
@@ -287,10 +329,8 @@ public class PlayerRaycast : MonoBehaviour
             SlottingPosition slot = col.GetComponent<SlottingPosition>() ?? col.GetComponentInParent<SlottingPosition>();
             if (slot != null && slot.TrySlotObject(heldObject))
             {
-                // Successfully slotted into position! Clear held references and exit early.
                 Debug.Log("Slotted object into: " + slot.gameObject.name);
                 
-                // Re-enable colliders so the slotted item is solid
                 for (int i = 0; i < heldColliders.Length; i++)
                     heldColliders[i].enabled = colliderWasEnabled[i];
 
@@ -302,7 +342,7 @@ public class PlayerRaycast : MonoBehaviour
             }
         }
 
-        // --- STANDARD DROP LOGIC (If no slot was nearby) ---
+        // --- STANDARD DROP LOGIC ---
         heldRigidbody.isKinematic = true;
 
         for (int i = 0; i < heldColliders.Length; i++)
@@ -362,7 +402,7 @@ public class PlayerRaycast : MonoBehaviour
 
             Bounds bounds = ownCollider.bounds;
 
-            Collider[] overlaps = Physics.OverlapBox(
+            Collider[] overlapBoxes = Physics.OverlapBox(
                 bounds.center,
                 bounds.extents * 0.95f,
                 Quaternion.identity,
@@ -370,7 +410,7 @@ public class PlayerRaycast : MonoBehaviour
                 QueryTriggerInteraction.Ignore
             );
 
-            foreach (Collider other in overlaps)
+            foreach (Collider other in overlapBoxes)
             {
                 if (other == ownCollider) continue;
                 if (other.transform == heldObject.transform || other.transform.IsChildOf(heldObject.transform)) continue;
