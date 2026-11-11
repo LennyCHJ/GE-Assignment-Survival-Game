@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GoldenLeggings
   m_EditorClassIdentifier: Assembly-CSharp::RecipeSO
   recipeName: Golden Leggings
-  recipeIcon: {fileID: -483150715, guid: 33535bb127938a343ab3c8f79949c041, type: 3}
+  recipeIcon: {fileID: 1604675878, guid: 330b978cdc0a4d245ab30b38b026ba14, type: 3}
   craftOutputAmount: 1
   itemOutput: {fileID: 11400000, guid: 282372f50e2d4a24a9b8121da2004580, type: 2}
   itemsRequired:

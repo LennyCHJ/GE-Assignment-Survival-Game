@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GoldenHelmet
   m_EditorClassIdentifier: Assembly-CSharp::RecipeSO
   recipeName: Golden Helmet
-  recipeIcon: {fileID: -483150715, guid: 33535bb127938a343ab3c8f79949c041, type: 3}
+  recipeIcon: {fileID: -1611164525, guid: 330b978cdc0a4d245ab30b38b026ba14, type: 3}
   craftOutputAmount: 1
   itemOutput: {fileID: 11400000, guid: f492647450f820c45b90bc30191fb6f6, type: 2}
   itemsRequired:

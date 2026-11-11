@@ -15,7 +15,7 @@ MonoBehaviour:
   ItemName: Copper Ore
   icon: {fileID: -588716166, guid: 730ae94126fda084bac0b7292cf853f8, type: 3}
   itemTag: 0
-  maxStackSize: 99
+  maxStackSize: 1
   itemPrefab: {fileID: 1317317059337867321, guid: 6950f284dd44b884f8701c3939ce6b0c, type: 3}
   heldItemPrefab: {fileID: 100000, guid: e9089b1db16b58f4282a94e020b9c0e8, type: 3}
   itemDesc: A increbly old ore, but it is still sturdy and valuable that can be used
