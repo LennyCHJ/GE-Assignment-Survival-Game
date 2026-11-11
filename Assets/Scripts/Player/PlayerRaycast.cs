@@ -11,8 +11,8 @@ public class PlayerRaycast : MonoBehaviour
     public float rayLength = 10f;
     public Color rayColor = Color.red;
     public LayerMask grabbableLayers = ~0;
-    public KeyCode toggleRaycastKey = KeyCode.Alpha1;
-    private bool raycastEnabled = true;
+    [Tooltip("Toggle the Line Renderer visibility and usage from the editor.")]
+    public bool showRayLine = true;
 
     [Header("Interaction Keys")]
     public KeyCode grabKey = KeyCode.E;      // Press to pick up or drop
@@ -28,6 +28,7 @@ public class PlayerRaycast : MonoBehaviour
     [Tooltip("Radius around the drop position to search for a valid SlottingPosition.")]
     public float slotSearchRadius = 1.5f;
 
+    private PlayerStats playerStats;
     private ObjectGrabbable currentTarget;
 
     private GameObject heldObject;
@@ -46,6 +47,8 @@ public class PlayerRaycast : MonoBehaviour
         if (playerCamera == null)
             playerCamera = Camera.main;
 
+        playerStats = GetComponent<PlayerStats>() ?? GetComponentInParent<PlayerStats>() ?? FindAnyObjectByType<PlayerStats>();
+
         if (rayLine != null)
         {
             rayLine.positionCount = 2;
@@ -54,36 +57,35 @@ public class PlayerRaycast : MonoBehaviour
             rayLine.endColor = rayColor;
             rayLine.startWidth = 0.02f;
             rayLine.endWidth = 0.02f;
-            rayLine.enabled = true;
+            rayLine.enabled = showRayLine;
         }
     }
 
     void Update()
     {
-        // Press 1 to toggle raycasting
-        if (Input.GetKeyDown(toggleRaycastKey))
+        if (playerStats == null)
         {
-            raycastEnabled = !raycastEnabled;
-
-            if (!raycastEnabled)
-            {
-                if (currentTarget != null)
-                    currentTarget.SetHighlighted(false);
-
-                currentTarget = null;
-
-                if (rayLine != null)
-                    rayLine.enabled = false;
-            }
-            else
-            {
-                if (rayLine != null)
-                    rayLine.enabled = true;
-            }
+            playerStats = GetComponent<PlayerStats>() ?? GetComponentInParent<PlayerStats>() ?? FindAnyObjectByType<PlayerStats>();
         }
 
-        if (!raycastEnabled)
+        // Check if player has at least 80 hunger
+        bool hasEnoughHunger = playerStats != null && playerStats.currentHunger >= 70f;
+
+        // Manage line renderer state based on editor toggle and hunger requirement
+        if (rayLine != null)
+        {
+            rayLine.enabled = hasEnoughHunger && showRayLine;
+        }
+
+        if (!hasEnoughHunger)
+        {
+            if (currentTarget != null)
+            {
+                currentTarget.SetHighlighted(false);
+                currentTarget = null;
+            }
             return;
+        }
 
         if (headTransform == null || playerCamera == null)
             return;
@@ -159,7 +161,7 @@ public class PlayerRaycast : MonoBehaviour
 
     void UpdateRayLine(float length)
     {
-        if (rayLine == null)
+        if (rayLine == null || !showRayLine)
             return;
 
         Vector3 origin = headTransform.position;
