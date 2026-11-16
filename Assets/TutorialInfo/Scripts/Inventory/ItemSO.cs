@@ -16,8 +16,13 @@ public class ItemSO : ScriptableObject
 
     [Header("If the item can be equipped")]
     public GameObject equipmentPrefab;
+	public enum armorType {None, Copper, Iron, Gold}
 	
 	[Header("Consumable Stats")]
 	public bool isConsumable = false;
 	public float hungerRestoreAmount = 25f;
+	
+	[Header("Placeables")]
+	public bool isPlaceable = false;
+	public GameObject placeableObject;
 }
