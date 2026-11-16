@@ -6,6 +6,7 @@ using UnityEngine.AI;
 public class AIController : MonoBehaviour
 {
     public NavMeshAgent navMeshAgent;
+	public Inventory defStat;
     public float startWaitTime = 4;
     public float timeToRotate = 2;
     public float speedWalk = 6;
@@ -70,6 +71,7 @@ public class AIController : MonoBehaviour
 
     void Start()
     {
+		defStat = FindFirstObjectByType<Inventory>();
         m_PlayerPosition = Vector3.zero;
         m_IsPatrol = true;
         m_CaughtPlayer = false;
@@ -249,7 +251,7 @@ public class AIController : MonoBehaviour
         float dist = Vector3.Distance(transform.position, m_PlayerStats.transform.position);
         if (dist > attackReach) return;
 
-        m_PlayerStats.TakeDamage(attackDamage, transform.position);
+        m_PlayerStats.TakeDamage(attackDamage - defStat.totalDefense, transform.position);
     }
 
     void SearchForPlayer()

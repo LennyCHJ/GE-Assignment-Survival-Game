@@ -1,6 +1,7 @@
 using UnityEngine;
 
 public enum SlotTag { None, Helmet, Chestplate, Leggings}
+public enum armorType {None, Copper, Iron, Gold}
 
 [CreateAssetMenu(menuName = "Scriptable Objects/Item")]
 public class ItemSO : ScriptableObject
@@ -16,7 +17,7 @@ public class ItemSO : ScriptableObject
 
     [Header("If the item can be equipped")]
     public GameObject equipmentPrefab;
-	public enum armorType {None, Copper, Iron, Gold}
+	public armorType materialTag;
 	
 	[Header("Consumable Stats")]
 	public bool isConsumable = false;

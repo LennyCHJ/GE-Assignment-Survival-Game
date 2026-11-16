@@ -85,7 +85,10 @@ public class PlayerStats : MonoBehaviour
 			if (Vector3.Dot(transform.forward, toAttacker) > blockFrontThreshold)
 				return; // blocked, no damage and no flinch
 		}
-
+		
+		if (amount < 1)
+			amount = 1;
+		
 		currentHealth = Mathf.Max(0, currentHealth - amount);
 
 		if (currentHealth <= 0)

@@ -75,6 +75,7 @@ public class Inventory : MonoBehaviour
 	public TextMeshProUGUI totalDefenseNum;
 	[SerializeField] private GameObject[] armorGameObjects;
 	[SerializeField] private Material[] armorMaterial;
+	public int totalDefense = 0;
 	
 	[Header("Hotbar Slot Spawn")]
 	public RectTransform hotbarParentObj;  
@@ -786,16 +787,25 @@ public class Inventory : MonoBehaviour
 		{
 			if (i < armorGameObjects.Length && armorGameObjects[i] != null)
 			{
-				armorGameObjects[i].SetActive(equipmentSlotsIndex[i].HasItem());
-				armorGameObjects[i].GetComponent<Renderer>().material = armorMaterial[i];
+				bool hasItem = equipmentSlotsIndex[i].HasItem();
+				armorGameObjects[i].SetActive(hasItem);
+				if (hasItem)
+				{
+					ItemSO equippedItem = equipmentSlotsIndex[i].GetItem();
+					int matIndex = (int)equippedItem.materialTag;
+					
+					if (matIndex > 0 && matIndex < armorMaterial.Length)
+					{
+						armorGameObjects[i].GetComponent<Renderer>().material = armorMaterial[matIndex];
+					}
+				}
 			}
 		}
 	}
 	
 	public int GetTotalDefense()
 	{
-		int totalDefense = 0;
-		
+		int defenses = 0;
 		foreach (InventoryItemSlots slot in equipmentSlotsIndex)
 		{
 			if (slot != null && slot.HasItem())
@@ -803,10 +813,11 @@ public class Inventory : MonoBehaviour
 				ItemSO equippedItem = slot.GetItem();
 				if (equippedItem != null)
 				{
-					totalDefense += equippedItem.defense;
+					defenses += equippedItem.defense;
 				}
 			}
 		}
+		totalDefense = defenses;
 		return totalDefense;
 	}
 	
