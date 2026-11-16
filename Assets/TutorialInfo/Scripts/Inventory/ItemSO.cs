@@ -16,7 +16,6 @@ public class ItemSO : ScriptableObject
 	public int defense = 0;
 
     [Header("If the item can be equipped")]
-    public GameObject equipmentPrefab;
 	public armorType materialTag;
 	
 	[Header("Consumable Stats")]

@@ -794,9 +794,14 @@ public class Inventory : MonoBehaviour
 					ItemSO equippedItem = equipmentSlotsIndex[i].GetItem();
 					int matIndex = (int)equippedItem.materialTag;
 					
-					if (matIndex > 0 && matIndex < armorMaterial.Length)
+					if (matIndex > 0 && (matIndex - 1) < armorMaterial.Length)
 					{
-						armorGameObjects[i].GetComponent<Renderer>().material = armorMaterial[matIndex];
+						// Finds renderers on the parent OR any nested child mesh
+						Renderer[] renderers = armorGameObjects[i].GetComponentsInChildren<Renderer>(true);
+						foreach (Renderer rend in renderers)
+						{
+							rend.material = armorMaterial[matIndex - 1];
+						}
 					}
 				}
 			}

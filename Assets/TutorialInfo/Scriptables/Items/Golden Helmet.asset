@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: Golden Helmet
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   ItemName: Golden Helmet
-  icon: {fileID: -483150715, guid: 33535bb127938a343ab3c8f79949c041, type: 3}
+  icon: {fileID: -1611164525, guid: 330b978cdc0a4d245ab30b38b026ba14, type: 3}
   itemTag: 1
   maxStackSize: 1
   itemPrefab: {fileID: 0}
   heldItemPrefab: {fileID: 0}
   itemDesc: A helmet worthy of incredible defense, but a crown would'nt be so bad.
     Use as helmet.
-  defense: 6
-  equipmentPrefab: {fileID: 0}
+  defense: 5
+  materialTag: 3
+  isConsumable: 0
+  hungerRestoreAmount: 25
+  isPlaceable: 0
+  placeableObject: {fileID: 0}

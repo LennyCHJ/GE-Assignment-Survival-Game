@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2569d6718a215d34cbc4701c43083340, type: 3}
+  m_Name: Iron Helmet
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  ItemName: Iron Helmet
+  icon: {fileID: 1068461098, guid: 330b978cdc0a4d245ab30b38b026ba14, type: 3}
+  itemTag: 1
+  maxStackSize: 1
+  itemPrefab: {fileID: 0}
+  heldItemPrefab: {fileID: 0}
+  itemDesc: A sturdy hardhat that protects you from attacks, with its good defense.
+    Lacks proper protection from accidents, unlike the safety helmet. Use as helmet.
+  defense: 3
+  materialTag: 2
+  isConsumable: 0
+  hungerRestoreAmount: 25
+  isPlaceable: 0
+  placeableObject: {fileID: 0}

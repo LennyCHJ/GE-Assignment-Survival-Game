@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: Golden Chestplate
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   ItemName: Golden Chestplate
-  icon: {fileID: -483150715, guid: 33535bb127938a343ab3c8f79949c041, type: 3}
+  icon: {fileID: 649852560, guid: 330b978cdc0a4d245ab30b38b026ba14, type: 3}
   itemTag: 2
   maxStackSize: 1
   itemPrefab: {fileID: 0}
   heldItemPrefab: {fileID: 0}
   itemDesc: A chestplate bewelding incredible defense, beffited for the king. Use
     as chestplate.
-  defense: 11
-  equipmentPrefab: {fileID: 0}
+  defense: 7
+  materialTag: 3
+  isConsumable: 0
+  hungerRestoreAmount: 25
+  isPlaceable: 0
+  placeableObject: {fileID: 0}
