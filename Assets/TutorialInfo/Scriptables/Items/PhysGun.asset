@@ -15,11 +15,15 @@ MonoBehaviour:
   ItemName: PhysGun
   icon: {fileID: 0}
   itemTag: 0
-  maxStackSize: 0
+  maxStackSize: 1
   itemPrefab: {fileID: 0}
   heldItemPrefab: {fileID: 0}
   itemDesc: 
   defense: 0
-  equipmentPrefab: {fileID: 0}
+  materialTag: 0
   isConsumable: 0
   hungerRestoreAmount: 25
+  isPlaceable: 0
+  placeableObject: {fileID: 0}
+  placementOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: 0, y: 0, z: 0}

@@ -20,9 +20,10 @@ MonoBehaviour:
   heldItemPrefab: {fileID: 0}
   itemDesc: A simple stone furnace. It can be used to forge metal bars or cook food.
   defense: 0
-  equipmentPrefab: {fileID: 0}
   materialTag: 0
   isConsumable: 0
   hungerRestoreAmount: 25
   isPlaceable: 1
   placeableObject: {fileID: 8014551994825959751, guid: ec61e6d8355352c4882aa02204d9e047, type: 3}
+  placementOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: -90, y: 0, z: 180}

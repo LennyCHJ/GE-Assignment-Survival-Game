@@ -15,9 +15,16 @@ MonoBehaviour:
   ItemName: Wooden Stick
   icon: {fileID: 0}
   itemTag: 0
-  maxStackSize: 0
+  maxStackSize: 1
   itemPrefab: {fileID: 0}
   heldItemPrefab: {fileID: 0}
   itemDesc: A long stick, both ends are blunt. A basic material, usually used for
     tools.
-  equipmentPrefab: {fileID: 0}
+  defense: 0
+  materialTag: 0
+  isConsumable: 0
+  hungerRestoreAmount: 25
+  isPlaceable: 0
+  placeableObject: {fileID: 0}
+  placementOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: 0, y: 0, z: 0}

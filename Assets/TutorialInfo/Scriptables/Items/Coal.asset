@@ -15,9 +15,15 @@ MonoBehaviour:
   ItemName: Coal
   icon: {fileID: -869634324, guid: 98959cfcf097c4941a573723c43e7a21, type: 3}
   itemTag: 0
-  maxStackSize: 0
+  maxStackSize: 99
   itemPrefab: {fileID: 0}
   heldItemPrefab: {fileID: 0}
   itemDesc: 'A great fuel source and gift for naugthy foes. Used as material. '
   defense: 0
-  equipmentPrefab: {fileID: 0}
+  materialTag: 0
+  isConsumable: 0
+  hungerRestoreAmount: 25
+  isPlaceable: 0
+  placeableObject: {fileID: 0}
+  placementOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: 0, y: 0, z: 0}

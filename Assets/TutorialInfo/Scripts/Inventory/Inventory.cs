@@ -41,13 +41,15 @@ public class Inventory : MonoBehaviour
 	
 	[Header("Crafting UI")]
 	
-	public List<RecipeSO> allRecipes = new List<RecipeSO>();
+	public List<RecipeSO> basicRecipes = new List<RecipeSO>();
+	public List<RecipeSO> furnaceRecipes = new List<RecipeSO>();
 	public Transform recipeList;
 	public GameObject ingredientList;
 	public GameObject recipeButtonPrefab;
 	public Button craftButton;
 	public GameObject craftReqUI;
 	public GameObject ingredientSlotPrefab;
+	public GameObject furnaceUI;
 	
 	[Header("Item Interactors")]
 	
@@ -92,9 +94,19 @@ public class Inventory : MonoBehaviour
 	public GameObject RKeyControl;
 	public GameObject EKeyControl;
 	public GameObject QKeyControl;
+	public GameObject LMBControl;
 	
 	[Header("Outside Inventory")]
 	public GameObject crosshair;
+	
+	[Header("Placement Settings")]
+	public Material highlightPlacement;
+	public LayerMask placementLayerMask; // Set this in Inspector to Ground/Terrain/Walls (exclude IgnoreRaycast!)
+	public float placeRange = 5f;
+	
+	private GameObject currentPreviewObj;
+	private ItemSO currentPreviewItem;
+	private bool isNearFurnace = false;
 	
 	[HideInInspector]
 	public RecipeButton currentSelectedButton;
@@ -102,6 +114,7 @@ public class Inventory : MonoBehaviour
 	
     void Awake()
     {
+		furnaceUI.SetActive(false);
 		Cursor.visible = false;
 		Cursor.lockState = CursorLockMode.Locked;
         InventoryCanvas.SetActive(false);
@@ -110,6 +123,7 @@ public class Inventory : MonoBehaviour
 		RKeyControl.SetActive(false);
 		EKeyControl.SetActive(false);
 		QKeyControl.SetActive(false);
+		LMBControl.SetActive(false);
 		crosshair.SetActive(true);
 		inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<InventoryItemSlots>());
@@ -157,6 +171,15 @@ public class Inventory : MonoBehaviour
 		UpdateItemDescription();
 		UpdatePlayerDefense();
 		ArmorCheck();
+		
+		if (InventoryCanvas == null || !InventoryCanvas.activeInHierarchy)
+		{
+			HandlePlacement();
+		}
+		else
+		{
+			ClearPreview(); // Hide ghost preview if the player opens their inventory
+		}
 		
 		if (hotbarSlots.Count > equippedHotbarIndex)
 		{
@@ -649,6 +672,16 @@ public class Inventory : MonoBehaviour
 		return total;
 	}
 	
+	public void SetNearFurnace(bool state)
+	{
+		// Only refresh the UI if the state actually changed
+		if (isNearFurnace != state)
+		{
+			isNearFurnace = state;
+			PopulateRecipeList();
+		}
+	}
+	
 	public void PopulateRecipeList()
 	{
 		if (recipeList == null || recipeButtonPrefab == null)
@@ -663,21 +696,41 @@ public class Inventory : MonoBehaviour
 			Destroy(child.gameObject);
 		}
 		
-		// Loop through all recipes and instantiate buttons as children of the container
-		foreach (RecipeSO recipe in allRecipes)
+		// Always load basic recipes
+		CreateRecipeButtons(basicRecipes);
+		
+		// Only load furnace recipes if the player is inside the furnace trigger
+		if (isNearFurnace)
 		{
+			CreateRecipeButtons(furnaceRecipes);
+		}
+		// Force Unity UI to update layout dimensions so buttons don't collapse to 0 size
+		LayoutRebuilder.ForceRebuildLayoutImmediate(recipeList as RectTransform);
+	}
+	
+	private void CreateRecipeButtons(List<RecipeSO> recipesToSpawn)
+	{
+		if (recipesToSpawn == null) 
+			return;
+		if (recipesToSpawn == furnaceRecipes)
+			furnaceUI.SetActive(true);
+		
+		foreach (RecipeSO recipe in recipesToSpawn)
+		{
+			if (recipesToSpawn == furnaceRecipes)
+				furnaceUI.SetActive(true);
+			else
+				furnaceUI.SetActive(false);
+		
 			GameObject buttonObj = Instantiate(recipeButtonPrefab, recipeList);
 			buttonObj.SetActive(true);
 			
 			RecipeButton recipeButtonScript = buttonObj.GetComponent<RecipeButton>();
-			
 			if (recipeButtonScript != null)
 			{
 				recipeButtonScript.Initialize(recipe, this);
 			}
 		}
-		// Force Unity UI to update layout dimensions so buttons don't collapse to 0 size
-		LayoutRebuilder.ForceRebuildLayoutImmediate(recipeList as RectTransform);
 	}
 	
 	public void CraftItem(RecipeSO recipe)
@@ -1047,5 +1100,99 @@ public class Inventory : MonoBehaviour
 			}
 		}
 		return false;
+	}
+	
+	private void HandlePlacement()
+	{
+		if (hotbarSlots.Count <= equippedHotbarIndex)
+		{
+			ClearPreview();
+			return;
+		}
+		
+		InventoryItemSlots activeSlot = hotbarSlots[equippedHotbarIndex];
+		
+		// 1. Check if the equipped slot holds a valid placeable item
+		if (!activeSlot.HasItem() || !activeSlot.GetItem().isPlaceable || activeSlot.GetItem().placeableObject == null)
+		{
+			ClearPreview();
+			return;
+		}
+		
+		ItemSO item = activeSlot.GetItem();
+		
+		// 2. Raycast from the center of the camera to find a surface
+		Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+		if (Physics.Raycast(ray, out RaycastHit hit, placeRange, placementLayerMask))
+		{
+			// Create or swap the ghost preview object if needed
+			if (currentPreviewObj == null || currentPreviewItem != item)
+			{
+				CreatePreview(item);
+			}
+			
+			currentPreviewObj.SetActive(true);
+			LMBControl.SetActive(true);
+			
+			Vector3 lookDir = Camera.main.transform.forward;
+			lookDir.y = 0;
+			
+			Quaternion baseRotation = lookDir != Vector3.zero ? Quaternion.LookRotation(lookDir) : Quaternion.identity;
+			currentPreviewObj.transform.rotation = baseRotation * Quaternion.Euler(item.rotationOffset);
+			
+			// 2. Apply the position offset using the final adjusted rotation
+			currentPreviewObj.transform.position = hit.point + (currentPreviewObj.transform.rotation * item.placementOffset);
+			
+			// 3. Place the real object on Left Click (or whichever key you prefer)
+			if (Input.GetMouseButtonDown(0))
+			{
+				Instantiate(item.placeableObject, currentPreviewObj.transform.position, currentPreviewObj.transform.rotation);
+				
+				// Deduct 1 item from the hotbar (this also triggers your ItemNotifier automatically!)
+				activeSlot.RemoveAmount(1);
+			}
+		}
+		else
+		{
+			// Hide the preview if looking at the sky or out of range
+			if (currentPreviewObj != null)
+			{
+				currentPreviewObj.SetActive(false);
+			}
+		}
+	}
+		
+	private void CreatePreview(ItemSO item)
+	{
+		ClearPreview();
+		
+		currentPreviewItem = item;
+		currentPreviewObj = Instantiate(item.placeableObject);
+		
+		// Disable all colliders on the ghost preview so the raycast doesn't hit the preview itself
+		foreach (Collider col in currentPreviewObj.GetComponentsInChildren<Collider>())
+		{
+			col.enabled = false;
+		}
+		
+		// Apply the highlight material to every mesh on the preview object
+		if (highlightPlacement != null)
+		{
+			foreach (Renderer rend in currentPreviewObj.GetComponentsInChildren<Renderer>())
+			{
+				rend.material = highlightPlacement;
+			}
+		}
+	}
+	
+	private void ClearPreview()
+	{
+		if (currentPreviewObj != null)
+		{
+			Destroy(currentPreviewObj);
+			currentPreviewObj = null;
+			currentPreviewItem = null;
+			LMBControl.SetActive(false);
+		}
 	}
 }

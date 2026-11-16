@@ -25,4 +25,6 @@ public class ItemSO : ScriptableObject
 	[Header("Placeables")]
 	public bool isPlaceable = false;
 	public GameObject placeableObject;
+	public Vector3 placementOffset;
+	public Vector3 rotationOffset;
 }

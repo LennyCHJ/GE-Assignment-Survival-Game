@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2569d6718a215d34cbc4701c43083340, type: 3}
+  m_Name: Copper Chestplate
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  ItemName: Copper Chestplate
+  icon: {fileID: 1756773836, guid: 330b978cdc0a4d245ab30b38b026ba14, type: 3}
+  itemTag: 2
+  maxStackSize: 1
+  itemPrefab: {fileID: 0}
+  heldItemPrefab: {fileID: 0}
+  itemDesc: A copper chestplate that protects by reducing damage taken. Use as Chestplate.
+  defense: 3
+  materialTag: 1
+  isConsumable: 0
+  hungerRestoreAmount: 25
+  isPlaceable: 0
+  placeableObject: {fileID: 0}
+  placementOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: 0, y: 0, z: 0}

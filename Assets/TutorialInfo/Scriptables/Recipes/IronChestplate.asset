@@ -18,4 +18,4 @@ MonoBehaviour:
   itemOutput: {fileID: 11400000, guid: 8d3eb7d050bf77e4e8b0e9b214a6870d, type: 2}
   itemsRequired:
   - itemSO: {fileID: 11400000, guid: de2090b67bea3b442a6525a838005fe6, type: 2}
-    itemAmount: 8
+    itemAmount: 9
