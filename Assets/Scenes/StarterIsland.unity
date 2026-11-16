@@ -40951,7 +40951,7 @@ PrefabInstance:
     - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: testItem1
       value: 
-      objectReference: {fileID: 11400000, guid: 322629dee4ca28648a3ac684690f83d8, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: LMBControl
       value: 
@@ -40964,6 +40964,42 @@ PrefabInstance:
       propertyPath: playerMovementVar
       value: 
       objectReference: {fileID: 179175669}
+    - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: 'basicRecipes.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 40357ddd7ccdc2840be1e0053cd9a789, type: 2}
+    - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: 'basicRecipes.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: cb34636cc5a12554aa280adccc95516b, type: 2}
+    - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: 'basicRecipes.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: b171344b708210a449e250e2bf9d16e7, type: 2}
+    - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: 'basicRecipes.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: c21a2540aa2635945b61230fc9de21f9, type: 2}
+    - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: 'basicRecipes.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 3ec5da8959ef08441900eb859bf9c1b8, type: 2}
+    - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: 'basicRecipes.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0aeded3dadc9de5499850a5487a05689, type: 2}
+    - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: 'basicRecipes.Array.data[7]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f27b19767beeed24b8669b0b822252d3, type: 2}
+    - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: 'basicRecipes.Array.data[8]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 611163da8a19c7747ab08c5fd3e40882, type: 2}
+    - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: 'basicRecipes.Array.data[9]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 71d3012cca3a3e847871ea91efd35b36, type: 2}
     - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: 'armorGameObjects.Array.data[0]'
       value: 
