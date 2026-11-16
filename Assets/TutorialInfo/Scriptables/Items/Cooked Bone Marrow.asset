@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2569d6718a215d34cbc4701c43083340, type: 3}
+  m_Name: Cooked Bone Marrow
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  ItemName: Cooked Bone Marrow
+  icon: {fileID: 21300000, guid: 6316e0e5855dc2c4c91c0a0bf216b5ba, type: 3}
+  itemTag: 0
+  maxStackSize: 1
+  itemPrefab: {fileID: 0}
+  heldItemPrefab: {fileID: 0}
+  itemDesc: 
+  defense: 0
+  equipmentPrefab: {fileID: 0}
+  materialTag: 0
+  isConsumable: 1
+  hungerRestoreAmount: 25
+  isPlaceable: 0
+  placeableObject: {fileID: 0}

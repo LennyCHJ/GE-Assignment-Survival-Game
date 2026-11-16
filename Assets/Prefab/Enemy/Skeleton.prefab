@@ -565,6 +565,7 @@ GameObject:
   - component: {fileID: 7430525226714971102}
   - component: {fileID: 8618277272128177320}
   - component: {fileID: 7364213616060236823}
+  - component: {fileID: 4536868692972381587}
   m_Layer: 8
   m_Name: Skeleton
   m_TagString: Untagged
@@ -698,6 +699,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIController
   navMeshAgent: {fileID: 7430525226714971102}
+  defStat: {fileID: 0}
   startWaitTime: 4
   timeToRotate: 2
   speedWalk: 2
@@ -748,6 +750,20 @@ MonoBehaviour:
   maxHealth: 100
   animator: {fileID: 0}
   destroyDelay: 5
+--- !u!114 &4536868692972381587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2432862229618347696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d574f10e8ebc3f42b8b4bbac7759091, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLoot
+  itemToDrop: {fileID: 11400000, guid: abe98d3a7c046864bb486b7792807f7f, type: 2}
+  dropAmount: 2
 --- !u!1 &2495271796824464567
 GameObject:
   m_ObjectHideFlags: 0
