@@ -32737,7 +32737,7 @@ MonoBehaviour:
   itemAmount: 1
   interactionRange: 3
   interactionKey: 101
-  destroyOnInteract: 0
+  destroyOnInteract: 1
   promptText: {fileID: 1237185234}
   promptMessage: Pick Up Blueprint
 --- !u!65 &1068599895
