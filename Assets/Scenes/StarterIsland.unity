@@ -56713,8 +56713,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoopingAudio
   clip: {fileID: 8300000, guid: 9e83d47213e329c44a519390c9565c8d, type: 3}
   volume: 0.05
-  followSfxSlider: 0
+  followMusicSlider: 0
   fadeInTime: 1.5
+  settings: {fileID: 1937731868}
 --- !u!4 &1758330013
 Transform:
   m_ObjectHideFlags: 0
