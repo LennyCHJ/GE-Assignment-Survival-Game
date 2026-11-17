@@ -35,10 +35,11 @@ public class Settings : MonoBehaviour
 
         // 2. Turn on 'Whole Numbers' via code so it only counts clean steps (0, 1, 2... 100)
 		sfxSlider.wholeNumbers = true;
+		musicSlider.wholeNumbers = true;
 		
 		sensitivityTMP.text = sensitivitySlider.value.ToString("F1");
 		sfxTMP.text = sfxSlider.value.ToString();
-		musicTMP.text = sfxSlider.value.ToString();
+		musicTMP.text = musicSlider.value.ToString();
 
         // 3. Listen for changes when the user moves the slider handle
         sensitivitySlider.onValueChanged.AddListener(OnSliderMoved1);
@@ -72,7 +73,7 @@ public class Settings : MonoBehaviour
         // 4. FIX: Convert the float value to an int and update your variable!
 		music = (int)newValue;
 		 
-		sfxTMP.text = newValue.ToString();
+		musicTMP.text = newValue.ToString();
 		
 		PlayerPrefs.SetInt("SavedMusicVolume", music);
         PlayerPrefs.Save();
