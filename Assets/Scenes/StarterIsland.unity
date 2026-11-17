@@ -1313,6 +1313,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 99
@@ -1373,9 +1377,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -1568,6 +1580,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -1635,6 +1655,10 @@ PrefabInstance:
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
@@ -4968,6 +4992,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 8
@@ -5024,9 +5052,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -5066,9 +5102,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 1142291693386994115, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_TagString
@@ -5117,6 +5161,10 @@ PrefabInstance:
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 4.576
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155140798900432468, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5229,6 +5277,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 24
@@ -5281,9 +5333,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -6168,9 +6228,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -6667,6 +6739,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 24
@@ -6719,9 +6795,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -7545,6 +7629,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 24
@@ -7597,9 +7685,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -7639,6 +7735,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &244189865
 PrefabInstance:
@@ -8143,9 +8245,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -8249,6 +8363,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &258279777 stripped
 GameObject:
@@ -8774,6 +8894,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 24
@@ -8826,9 +8950,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -9189,9 +9321,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -9295,6 +9439,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &280818123
 GameObject:
@@ -9682,6 +9832,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 15
@@ -9746,9 +9900,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -9788,6 +9950,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &292372950 stripped
 GameObject:
@@ -10045,9 +10213,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -10429,6 +10609,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -10484,6 +10672,10 @@ PrefabInstance:
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
@@ -10873,6 +11065,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 83
@@ -10934,12 +11130,20 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 5942433330446073732, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11070,6 +11274,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &335430711
 GameObject:
@@ -12157,6 +12367,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 90
@@ -12206,8 +12420,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12243,6 +12465,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 82
@@ -12292,8 +12518,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12981,6 +13215,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -13048,6 +13290,10 @@ PrefabInstance:
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
@@ -13618,9 +13864,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 1142291693386994115, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_TagString
@@ -13669,6 +13923,10 @@ PrefabInstance:
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155140798900432468, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13830,9 +14088,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -14157,6 +14427,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 94
@@ -14221,9 +14495,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -14263,6 +14545,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &421942745
 PrefabInstance:
@@ -16477,6 +16765,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 85
@@ -16526,8 +16818,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16563,6 +16863,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &511632688 stripped
 GameObject:
@@ -17625,6 +17931,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 102
@@ -17686,8 +17996,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17723,6 +18041,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &552524361
 PrefabInstance:
@@ -17797,6 +18121,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -17852,6 +18184,10 @@ PrefabInstance:
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
@@ -18452,6 +18788,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -18509,6 +18853,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -18546,6 +18894,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &565399538
 PrefabInstance:
@@ -18957,6 +19311,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 8
@@ -19013,9 +19371,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -19055,6 +19421,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &578718705
 GameObject:
@@ -19154,6 +19526,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 99
@@ -19214,9 +19590,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -19256,6 +19640,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &580586004
 GameObject:
@@ -19468,6 +19858,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &595222557
 GameObject:
@@ -19998,6 +20394,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -20067,6 +20471,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -20104,6 +20512,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 102
@@ -20165,8 +20577,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21586,9 +22006,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 1142291693386994115, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_TagString
@@ -21637,6 +22065,10 @@ PrefabInstance:
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155140798900432468, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21767,6 +22199,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &670558350
 GameObject:
@@ -22459,6 +22897,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 103
@@ -22520,8 +22962,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22844,7 +23294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -22853,6 +23303,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &690756229
 PrefabInstance:
@@ -22862,6 +23318,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -22917,6 +23381,10 @@ PrefabInstance:
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
@@ -23223,6 +23691,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 102
@@ -23284,8 +23756,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23321,6 +23801,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 90
@@ -23370,8 +23854,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23443,6 +23935,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &727966264
 PrefabInstance:
@@ -23570,7 +24068,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -23579,6 +24077,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &731389617
 GameObject:
@@ -23678,6 +24182,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -23733,6 +24245,10 @@ PrefabInstance:
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
@@ -23850,6 +24366,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &739114971
 GameObject:
@@ -24157,7 +24679,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -24166,6 +24688,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &756401589
 GameObject:
@@ -24467,9 +24995,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -24565,6 +25105,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &763530051
 PrefabInstance:
@@ -24652,6 +25198,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 82
@@ -24701,8 +25251,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24738,6 +25296,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &768079439
 PrefabInstance:
@@ -24902,9 +25466,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -24995,9 +25571,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -25101,6 +25689,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &772846280
 GameObject:
@@ -25551,6 +26145,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 102
@@ -25612,8 +26210,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25649,6 +26255,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &802421412
 PrefabInstance:
@@ -25665,6 +26277,14 @@ PrefabInstance:
     - target: {fileID: 503707795537676108, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_Center.y
       value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
@@ -25735,6 +26355,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -25775,6 +26399,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!114 &802421417
 MonoBehaviour:
@@ -25797,6 +26427,12 @@ MonoBehaviour:
   maxDamageCap: 100
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 0}
+  hitParticlePrefab: {fileID: 0}
+  damageSound: {fileID: 0}
+  damageVolume: 1
+  destroySound: {fileID: 0}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &803068615
 GameObject:
@@ -25955,6 +26591,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -26010,6 +26654,10 @@ PrefabInstance:
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
@@ -26124,6 +26772,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &813896092
 PrefabInstance:
@@ -26328,7 +26982,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -26337,6 +26991,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &823188402
 GameObject:
@@ -26616,6 +27276,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 8
@@ -26672,9 +27336,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -26714,6 +27386,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &827969520
 PrefabInstance:
@@ -26878,9 +27556,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -26976,6 +27666,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &839862248 stripped
 GameObject:
@@ -27417,6 +28113,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 82
@@ -27466,8 +28166,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -27550,6 +28258,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &869091190
 GameObject:
@@ -29288,6 +30002,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &911296513
 GameObject:
@@ -30409,7 +31129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -30418,6 +31138,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &957783918 stripped
 GameObject:
@@ -30453,6 +31179,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -30522,6 +31256,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -30564,6 +31302,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &962457400 stripped
 GameObject:
@@ -31355,7 +32099,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -31364,6 +32108,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &990487190
 GameObject:
@@ -32879,9 +33629,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -32982,6 +33744,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1039069507
 GameObject:
@@ -33179,9 +33947,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 1142291693386994115, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_TagString
@@ -33230,6 +34006,10 @@ PrefabInstance:
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155140798900432468, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -33350,6 +34130,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 82
@@ -33399,8 +34183,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -33932,6 +34724,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1076043002
 PrefabInstance:
@@ -34200,6 +34998,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1082856175
 GameObject:
@@ -35068,6 +35872,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1103243126
 GameObject:
@@ -35232,9 +36042,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -35779,9 +36601,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -35950,6 +36784,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 94
@@ -36014,9 +36852,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -36043,6 +36889,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 9
@@ -36103,9 +36953,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -36384,6 +37242,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 84
@@ -36433,8 +37295,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -37067,6 +37937,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1154048891
 PrefabInstance:
@@ -37084,9 +37960,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 1142291693386994115, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_TagString
@@ -37136,6 +38020,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7155140798900432468, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37170,6 +38058,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1156594166 stripped
 GameObject:
@@ -37209,7 +38103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -37218,6 +38112,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1161417957
 PrefabInstance:
@@ -37841,6 +38741,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 83
@@ -37902,8 +38806,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38450,7 +39362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -38459,6 +39371,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1196890128 stripped
 GameObject:
@@ -38486,6 +39404,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1200902709
 GameObject:
@@ -38607,6 +39531,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 15
@@ -38671,9 +39599,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -38713,6 +39649,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1206343401
 GameObject:
@@ -39316,6 +40258,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1230577299 stripped
 GameObject:
@@ -39343,6 +40291,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1231838139
 GameObject:
@@ -39561,6 +40515,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1242960425
 GameObject:
@@ -39678,6 +40638,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1261762298 stripped
 GameObject:
@@ -40285,6 +41251,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 94
@@ -40349,9 +41319,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -40391,6 +41369,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1286955666
 PrefabInstance:
@@ -40400,6 +41384,70 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 71967275232986413, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 71967275232986413, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 71967275232986413, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 71967275232986413, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 71967275232986413, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 77940253060917006, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 77940253060917006, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 77940253060917006, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 77940253060917006, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 77940253060917006, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 77940253060917006, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 690208950156439127, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 690208950156439127, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 690208950156439127, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 690208950156439127, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 690208950156439127, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 916041440172920236, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -40450,6 +41498,54 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1920594447589092978, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213551206994712956, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213551206994712956, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213551206994712956, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213551206994712956, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213551206994712956, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213551206994712956, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224006304620782225, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224006304620782225, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224006304620782225, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224006304620782225, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224006304620782225, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224006304620782225, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2514461305965489989, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
@@ -40484,6 +41580,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3599999536627208351, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599999536627208351, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599999536627208351, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599999536627208351, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599999536627208351, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599999536627208351, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3768672945285475122, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -40496,10 +41616,122 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4015479487816404559, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015479487816404559, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015479487816404559, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015479487816404559, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015479487816404559, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015479487816404559, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019100058071432211, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019100058071432211, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019100058071432211, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019100058071432211, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019100058071432211, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069666454019577320, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069666454019577320, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069666454019577320, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069666454019577320, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069666454019577320, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069666454019577320, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4258050578884382949, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4258050578884382949, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4258050578884382949, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4258050578884382949, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4258050578884382949, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4258050578884382949, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4412289153240549542, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4415310389840642889, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4415310389840642889, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4415310389840642889, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4415310389840642889, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4415310389840642889, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4423058590237285701, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -40512,6 +41744,30 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4429593547338531954, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4429593547338531954, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4429593547338531954, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4429593547338531954, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4429593547338531954, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4429593547338531954, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4816531184513679263, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -40524,6 +41780,30 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5240939271985745062, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5240939271985745062, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5240939271985745062, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5240939271985745062, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5240939271985745062, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5240939271985745062, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5390522809744391050, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -40532,12 +41812,80 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6417126111930624326, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6417126111930624326, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6417126111930624326, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6417126111930624326, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6417126111930624326, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6417126111930624326, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7123590104470757738, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7123590104470757738, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7189397179325875895, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7189397179325875895, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7189397179325875895, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7189397179325875895, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7189397179325875895, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7189397179325875895, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7220988852413118546, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7220988852413118546, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7220988852413118546, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7220988852413118546, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7220988852413118546, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
@@ -40560,6 +41908,50 @@ PrefabInstance:
       propertyPath: 'armorGameObjects.Array.data[2]'
       value: 
       objectReference: {fileID: 204687580}
+    - target: {fileID: 7287772638098126130, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7287772638098126130, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7287772638098126130, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7287772638098126130, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7287772638098126130, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7287772638098126130, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7624961437820027421, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7624961437820027421, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7624961437820027421, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7624961437820027421, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7624961437820027421, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7841622678046056087, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.46629
@@ -40598,6 +41990,78 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7841622678046056087, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214607608018946509, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214607608018946509, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214607608018946509, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214607608018946509, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214607608018946509, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214607608018946509, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331951108222295329, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331951108222295329, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331951108222295329, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331951108222295329, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331951108222295329, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331951108222295329, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8525031716858525404, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8525031716858525404, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8525031716858525404, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8525031716858525404, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8525031716858525404, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8525031716858525404, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8732296304254546451, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
@@ -41134,6 +42598,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1309307662
 GameObject:
@@ -41341,6 +42811,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1313482518 stripped
 GameObject:
@@ -41373,6 +42849,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1316289563 stripped
 GameObject:
@@ -41395,6 +42877,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 80
@@ -41456,8 +42942,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -41830,6 +43324,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1340438931 stripped
 GameObject:
@@ -41957,7 +43457,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -41966,6 +43466,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1345170835 stripped
 GameObject:
@@ -42223,6 +43729,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -42292,6 +43806,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -42346,7 +43864,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -42355,6 +43873,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1362881182 stripped
 GameObject:
@@ -42382,6 +43906,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1373638439
 GameObject:
@@ -42938,6 +44468,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 94
@@ -43002,9 +44536,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -43044,6 +44586,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1397580884
 GameObject:
@@ -43331,6 +44879,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 101
@@ -43392,8 +44944,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -43787,7 +45347,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -43796,6 +45356,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1411357463
 GameObject:
@@ -44176,6 +45742,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1416033082
 PrefabInstance:
@@ -46655,6 +48227,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1502665319 stripped
 GameObject:
@@ -46789,7 +48367,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -46798,6 +48376,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1518157033
 GameObject:
@@ -47009,9 +48593,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -48219,6 +49815,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1563851839
 GameObject:
@@ -48418,6 +50020,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1573979618 stripped
 GameObject:
@@ -48628,6 +50236,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1577351855
 GameObject:
@@ -49771,6 +51385,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1613786915 stripped
 GameObject:
@@ -50606,9 +52226,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -50712,6 +52344,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1654462576
 GameObject:
@@ -50811,6 +52449,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -50868,6 +52514,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -50905,6 +52555,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1658124395 stripped
 GameObject:
@@ -50944,7 +52600,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -50953,6 +52609,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1659770598
 GameObject:
@@ -51052,9 +52714,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -51158,6 +52832,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1664194690
 PrefabInstance:
@@ -51542,6 +53222,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 101
@@ -51603,8 +53287,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -52516,6 +54208,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -52585,6 +54285,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -52622,6 +54326,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1700746579 stripped
 GameObject:
@@ -52657,9 +54367,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -53695,6 +55417,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1735790760
 PrefabInstance:
@@ -53804,6 +55532,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1739461008
 GameObject:
@@ -54814,6 +56548,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -54883,6 +56625,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -54920,6 +56666,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1772169144
 GameObject:
@@ -55227,6 +56979,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2807449429036539767, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_RootOrder
       value: 83
@@ -55288,8 +57044,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -55325,6 +57089,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1790259051
 GameObject:
@@ -55816,6 +57586,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1799307838
 PrefabInstance:
@@ -56162,7 +57938,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -56171,6 +57947,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1809218502
 GameObject:
@@ -56244,7 +58026,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -56253,6 +58035,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1813784677
 GameObject:
@@ -56513,6 +58301,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1826641767
 GameObject:
@@ -57160,6 +58954,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1835273988
 PrefabInstance:
@@ -57273,6 +59073,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1836859224
 GameObject:
@@ -57840,6 +59646,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1854210585 stripped
 GameObject:
@@ -58312,7 +60124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -58321,6 +60133,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1862030568
 GameObject:
@@ -58420,6 +60238,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -58489,6 +60315,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -58526,6 +60356,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1862652646
 GameObject:
@@ -59023,6 +60859,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1880706193
 GameObject:
@@ -59709,7 +61551,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -59718,6 +61560,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1902508816
 PrefabInstance:
@@ -60413,53 +62261,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TipManager
   tipTextComponent: {fileID: 106068191}
   tipDisplayDuration: 5
---- !u!1 &1923788576
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1923788578}
-  - component: {fileID: 1923788577}
-  m_Layer: 0
-  m_Name: ItemGiver
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1923788577
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1923788576}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38bcbd8b6ef766f4fb9df58101a099cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoreHeldItem
-  playerRaycast: {fileID: 0}
-  playerInventory: {fileID: 0}
-  storeKey: 103
---- !u!4 &1923788578
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1923788576}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1927238285 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
@@ -60486,6 +62287,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1928103661
 PrefabInstance:
@@ -60608,7 +62415,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -60617,6 +62424,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1929569876
 GameObject:
@@ -60853,9 +62666,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -61137,9 +62962,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 43825177464977680, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_TagString
@@ -61243,6 +63080,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1941870332 stripped
 GameObject:
@@ -61472,6 +63315,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1950448263
 PrefabInstance:
@@ -61481,6 +63330,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 814935704129457462, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_RootOrder
       value: 19
@@ -61541,9 +63394,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_TagString
@@ -61583,6 +63444,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1953292523
 PrefabInstance:
@@ -62156,6 +64023,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1971848328
 GameObject:
@@ -62737,7 +64610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -62746,6 +64619,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1990943370
 GameObject:
@@ -63008,6 +64887,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &1994991136 stripped
 GameObject:
@@ -63035,6 +64920,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &1997574491
 PrefabInstance:
@@ -63134,9 +65025,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 1142291693386994115, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_TagString
@@ -63186,6 +65085,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7155140798900432468, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -63220,6 +65123,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &2000315637
 PrefabInstance:
@@ -63690,6 +65599,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 272744550}
     - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2061193073507232883, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -63754,8 +65667,16 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7897144593525785336, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
       propertyPath: m_TagString
@@ -63795,6 +65716,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &2012665740 stripped
 GameObject:
@@ -63834,7 +65761,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -63843,6 +65770,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &2015703608 stripped
 GameObject:
@@ -64287,6 +66220,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &2032382533
 GameObject:
@@ -64499,7 +66438,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -64508,6 +66447,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &2033007692
 PrefabInstance:
@@ -64901,6 +66846,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &2050345403 stripped
 GameObject:
@@ -66272,7 +68223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -66281,6 +68232,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &2112167126
 GameObject:
@@ -66478,9 +68435,17 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 1142291693386994115, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_TagString
@@ -66530,6 +68495,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7155140798900432468, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66564,6 +68533,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &2118301437
 GameObject:
@@ -67195,6 +69170,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 596958773}
     m_Modifications:
+    - target: {fileID: 1835261571584425493, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5089877098680381616, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6271157282498243112, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: itemAmount
       value: 2
@@ -67252,6 +69235,10 @@ PrefabInstance:
       value: Tree
       objectReference: {fileID: 0}
     - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
       propertyPath: m_TagString
       value: Tree
       objectReference: {fileID: 0}
@@ -67289,6 +69276,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &2139923008
 GameObject:
@@ -67581,6 +69574,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 8758124616865512683, guid: 3a1dc9aa7fb531e49be9527634c27e57, type: 3}
+  damageSound: {fileID: 8300000, guid: 20ca61632b7bea6469b437195395e135, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 4b9e561572590064589b69cc3bd7ddc2, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1 &2146808248 stripped
 GameObject:
@@ -69019,7 +71018,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
-  maxHealth: 60
+  maxHealth: 80
   itemToDrop: {fileID: 0}
   dropAmount: 5
   destroyDelay: 0
@@ -69028,6 +71027,12 @@ MonoBehaviour:
   maxDamageCap: 50
   takeDamageOnImpact: 1
   selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
   damageCooldown: 0.2
 --- !u!1001 &8832105456031144562
 PrefabInstance:
@@ -69040,6 +71045,10 @@ PrefabInstance:
     - target: {fileID: 484294002289145965, guid: 7efc15150d82fdd4c8e50674faf21b24, type: 3}
       propertyPath: m_Name
       value: Rock Grabbable
+      objectReference: {fileID: 0}
+    - target: {fileID: 484294002289145965, guid: 7efc15150d82fdd4c8e50674faf21b24, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3506026864942752183, guid: 7efc15150d82fdd4c8e50674faf21b24, type: 3}
       propertyPath: m_LocalScale.x
@@ -69136,7 +71145,6 @@ SceneRoots:
   - {fileID: 2002324278}
   - {fileID: 295425378}
   - {fileID: 1809218503}
-  - {fileID: 1923788578}
   - {fileID: 1898483098}
   - {fileID: 1799595195}
   - {fileID: 1864745356}

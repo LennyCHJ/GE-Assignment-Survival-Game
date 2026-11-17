@@ -25,6 +25,19 @@ public class PhysicsDamage : MonoBehaviour
     public bool takeDamageOnImpact = true;
     public float selfDamageMultiplier = 2f;
 
+    [Header("Effects & Audio")]
+    [Tooltip("Optional reference to Settings. If left blank (e.g. on prefabs), it automatically finds Settings in the scene or reads PlayerPrefs.")]
+    public Settings settings;
+    [Tooltip("Particle system prefab to spawn when taking damage.")]
+    public GameObject hitParticlePrefab;
+    [Tooltip("Audio clip played when taking damage or hitting something.")]
+    public AudioClip damageSound;
+    [Range(0f, 1f)] public float damageVolume = 1f;
+    [Tooltip("Audio clip played when the object is completely destroyed.")]
+    public AudioClip destroySound;
+    [Range(0f, 1f)] public float destroyVolume = 1f;
+    private AudioSource audioSource;
+
     [Header("Cooldown")]
     public float damageCooldown = 0.2f;
     private float lastDamageTime;
@@ -34,6 +47,27 @@ public class PhysicsDamage : MonoBehaviour
     void Awake()
     {
         currentHealth = maxHealth;
+
+        if (settings == null)
+            settings = FindAnyObjectByType<Settings>(FindObjectsInactive.Include);
+
+        // Automatically setup or get an AudioSource component
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null && (damageSound != null || destroySound != null))
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+        }
+    }
+
+    // Reads the SFX slider from the Settings menu (0 to 100) and returns 0 to 1.
+    public float GetSfxVolume()
+    {
+        if (settings != null && settings.sfxSlider != null)
+            return settings.sfxSlider.value / 100f;
+
+        // Fallback if the Settings reference is missing: use the saved value (default 50)
+        return PlayerPrefs.GetInt("SavedSFXVolume", 50) / 100f;
     }
 
     // Called by the player's Attack script or other sources
@@ -43,6 +77,9 @@ public class PhysicsDamage : MonoBehaviour
 
         currentHealth -= amount;
         Debug.Log($"{gameObject.name} took {amount} damage. Current health: {currentHealth}/{maxHealth}");
+
+        // Trigger visual particles and sound effect
+        PlayDamageEffects();
 
         if (currentHealth <= 0)
         {
@@ -83,14 +120,35 @@ public class PhysicsDamage : MonoBehaviour
                 }
 
                 lastDamageTime = Time.time;
-                Debug.Log($"<color=cyan>PhysicsDamage:</color> {gameObject.name} hit {collision.gameObject.name} at velocity {impactVelocity:F1}, dealing {damageToEnemy} damage!");
+                Debug.Log($"PhysicsDamage: {gameObject.name} hit {collision.gameObject.name} at velocity {impactVelocity:F1}, dealing {damageToEnemy} damage!");
             }
+        }
+    }
+
+    void PlayDamageEffects()
+    {
+        // 1. Spawn particle effect at the object's position
+        if (hitParticlePrefab != null)
+        {
+            Instantiate(hitParticlePrefab, transform.position, Quaternion.identity);
+        }
+
+        // 2. Play damage sound effect scaled by the SFX slider
+        if (audioSource != null && damageSound != null)
+        {
+            audioSource.PlayOneShot(damageSound, damageVolume * GetSfxVolume());
         }
     }
 
     void DestroyObject()
     {
         IsDead = true;
+
+        // Play destruction sound using PlayClipAtPoint scaled by the SFX slider
+        if (destroySound != null)
+        {
+            AudioSource.PlayClipAtPoint(destroySound, transform.position, destroyVolume * GetSfxVolume());
+        }
 
         // Give reward item to inventory if assigned
         if (itemToDrop != null)
