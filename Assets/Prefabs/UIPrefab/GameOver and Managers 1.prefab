@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManagerScript
   gameOverUI: {fileID: 9208879272690828930}
   deathScreenDelay: 2
-  mainMenuName: 
+  mainMenuName: MainMenu
   respawnPoint: {fileID: 0}
 --- !u!1 &297241672034172662
 GameObject:
@@ -139,6 +139,7 @@ GameObject:
   - component: {fileID: 8466807667923946210}
   - component: {fileID: 8930616127238548504}
   - component: {fileID: 6177972347309326161}
+  - component: {fileID: 9187172497344557631}
   m_Layer: 5
   m_Name: MainMenuButton
   m_TagString: Untagged
@@ -260,6 +261,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &9187172497344557631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 303452258620149789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2076e3126ee5b954ca656288cc270985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
+  clickClip: {fileID: 8300000, guid: b8709ee5cf00a7f468b73b0b0330adef, type: 3}
+  clickVolume: 1
 --- !u!1 &579300695506510712
 GameObject:
   m_ObjectHideFlags: 0
@@ -542,6 +557,7 @@ GameObject:
   - component: {fileID: 2214599517667580679}
   - component: {fileID: 2973034695718164086}
   - component: {fileID: 1116522142965028850}
+  - component: {fileID: 2707764520585998511}
   m_Layer: 5
   m_Name: RespawnButton
   m_TagString: Untagged
@@ -663,6 +679,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2707764520585998511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3429337882970858013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2076e3126ee5b954ca656288cc270985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
+  clickClip: {fileID: 8300000, guid: b8709ee5cf00a7f468b73b0b0330adef, type: 3}
+  clickVolume: 1
 --- !u!1 &3659724451369997730
 GameObject:
   m_ObjectHideFlags: 0
@@ -754,6 +784,7 @@ GameObject:
   - component: {fileID: 2830450825032085870}
   - component: {fileID: 1908026024778242172}
   - component: {fileID: 7819763154532960535}
+  - component: {fileID: 5771149634822215393}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -875,6 +906,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &5771149634822215393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5903389735086270047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2076e3126ee5b954ca656288cc270985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
+  clickClip: {fileID: 8300000, guid: b8709ee5cf00a7f468b73b0b0330adef, type: 3}
+  clickVolume: 1
 --- !u!1 &9208879272690828930
 GameObject:
   m_ObjectHideFlags: 0

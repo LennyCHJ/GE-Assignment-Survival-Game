@@ -40,6 +40,19 @@ public class PlayerMovements : MonoBehaviour
 	public float runEnergyPerSecond = 8f;     // how fast sprinting drains energy
 	private float regenCooldownTimer = 0f;    
 
+    [Header("Footstep Sounds")]
+    [SerializeField] private AudioSource footstepSource;                 // optional, one is added automatically if empty
+    [SerializeField] private AudioClip walkClip;                         // looping walking sound
+    [SerializeField] private AudioClip runClip;                          // looping running sound
+    [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.8f; // base volume before the settings slider is applied
+    [SerializeField, Range(0f, 1f)] private float crouchVolumeMultiplier = 0.4f; // crouch walking is quieter
+
+    // --- NEW: one-shot sound effects (jump here, attack/block can use PlaySfx too) ---
+    [Header("One-Shot Sounds")]
+    [SerializeField] private AudioSource sfxSource;                      // optional, one is added automatically if empty
+    [SerializeField] private AudioClip jumpClip;
+    [SerializeField, Range(0f, 1f)] private float jumpVolume = 1f;       // base volume before the settings slider is applied
+
     private Rigidbody rb;
     private CapsuleCollider capsule;
     private Vector3 defaultCenter;
@@ -67,12 +80,89 @@ public class PlayerMovements : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        // Footstep AudioSource (looping)
+        if (footstepSource == null)
+            footstepSource = gameObject.AddComponent<AudioSource>();
+
+        footstepSource.playOnAwake = false;
+        footstepSource.loop = true;
+        footstepSource.spatialBlend = 0f;   // 2D sound, the player always hears their own steps at full volume
+
+        // --- NEW: separate AudioSource for one-shot effects so they never cut off the footsteps ---
+        if (sfxSource == null)
+            sfxSource = gameObject.AddComponent<AudioSource>();
+
+        sfxSource.playOnAwake = false;
+        sfxSource.loop = false;
+        sfxSource.spatialBlend = 0f;
     }
 
     // Called by Attack and Block so energy doesn't regenerate while they are using it
     public void DelayEnergyRegen()
     {
         regenCooldownTimer = regenDelay;
+    }
+
+    // Reads the SFX slider from the Settings menu (0 to 100) and returns 0 to 1.
+    public float GetSfxVolume()
+    {
+        if (settings != null && settings.sfxSlider != null)
+            return settings.sfxSlider.value / 100f;
+
+        // Fallback if the Settings reference is missing: use the saved value (default 50)
+        return PlayerPrefs.GetInt("SavedSFXVolume", 50) / 100f;
+    }
+
+    // --- NEW: plays a one-shot sound at the volume set by the SFX slider.
+    // Attack.cs (and any other script) calls this so all effects follow the same slider. ---
+    public void PlaySfx(AudioClip clip, float volumeScale = 1f)
+    {
+        if (clip == null || sfxSource == null) return;
+
+        sfxSource.PlayOneShot(clip, volumeScale * GetSfxVolume());
+    }
+
+    // Plays the walk or run loop and stops it when the player is idle, airborne or paused
+    void HandleFootsteps(bool isMoving, bool isRunning, bool isCrouching)
+    {
+        if (footstepSource == null) return;
+
+        bool paused = pauseCheck != null && pauseCheck.isPaused;
+        bool shouldPlay = isMoving && isGrounded && !inventoryToggle && !paused;
+
+        if (!shouldPlay)
+        {
+            if (footstepSource.isPlaying)
+                footstepSource.Stop();
+            return;
+        }
+
+        AudioClip desiredClip = isRunning ? runClip : walkClip;
+        if (desiredClip == null)
+        {
+            if (footstepSource.isPlaying)
+                footstepSource.Stop();
+            return;
+        }
+
+        // Switch between the walk and run loops
+        if (footstepSource.clip != desiredClip)
+        {
+            footstepSource.clip = desiredClip;
+            footstepSource.Play();
+        }
+        else if (!footstepSource.isPlaying)
+        {
+            footstepSource.Play();
+        }
+
+        // Updated every frame so moving the SFX slider changes the volume right away
+        float volume = footstepVolume * GetSfxVolume();
+        if (isCrouching)
+            volume *= crouchVolumeMultiplier;
+
+        footstepSource.volume = volume;
     }
 
     void Update()
@@ -200,6 +290,9 @@ public class PlayerMovements : MonoBehaviour
 				Debug.Log("Animator grounded: " + animGrounded + " (raw ground check: " + isGrounded + ")");
 			lastAnimGrounded = animGrounded;
 		}
+
+        // Footstep sounds (running only counts if not crouching)
+        HandleFootsteps(isMoving, isRunning && !isCrouching, isCrouching);
     }
 
     void FixedUpdate()
@@ -238,6 +331,9 @@ public class PlayerMovements : MonoBehaviour
                 animator.SetBool("IsGrounded", false);
                 animator.SetTrigger("Jump");
             }
+
+            // --- NEW: jump sound, only plays when a jump actually happens ---
+            PlaySfx(jumpClip, jumpVolume);
         }
 
         jumpRequested = false;

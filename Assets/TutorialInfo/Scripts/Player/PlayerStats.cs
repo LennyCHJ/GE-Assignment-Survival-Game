@@ -33,9 +33,17 @@ public class PlayerStats : MonoBehaviour
 	public Animator animator;                    // the Animator that has the Hit and Die triggers
 	[HideInInspector] public bool isDead;
 
+	// --- NEW ---
+	[Header("Sound")]
+	[SerializeField] private AudioClip hitClip;                           // plays when the player takes damage and survives
+	[SerializeField, Range(0f, 1f)] private float hitVolume = 1f;         // base volume before the settings slider is applied
+	[SerializeField] private AudioClip deathClip;                         // plays once when the player dies
+	[SerializeField, Range(0f, 1f)] private float deathVolume = 1f;       // base volume before the settings slider is applied
+
 	// Cached so Respawn can turn them back on
 	private PlayerMovements m_Movement;
 	private Attack m_Attack;
+	private Block m_Block;                       // NEW: used to play the blocked sound
 	private Rigidbody m_Rigidbody;
 	private Vector3 m_StartPosition;             // fallback spawn if no respawn point is assigned
 	
@@ -51,6 +59,7 @@ public class PlayerStats : MonoBehaviour
 
 		m_Movement = GetComponentInParent<PlayerMovements>();
 		m_Attack = GetComponentInChildren<Attack>(true);
+		m_Block = GetComponentInChildren<Block>(true);   // NEW
 		m_Rigidbody = GetComponent<Rigidbody>();
 		m_StartPosition = transform.position;
     }
@@ -83,7 +92,13 @@ public class PlayerStats : MonoBehaviour
 			toAttacker.Normalize();
 
 			if (Vector3.Dot(transform.forward, toAttacker) > blockFrontThreshold)
+			{
+				// --- NEW: the hit was really blocked, so play the blocked sound ---
+				if (m_Block != null)
+					m_Block.PlayBlockedSound();
+
 				return; // blocked, no damage and no flinch
+			}
 		}
 		
 		if (amount < 1)
@@ -92,9 +107,18 @@ public class PlayerStats : MonoBehaviour
 		currentHealth = Mathf.Max(0, currentHealth - amount);
 
 		if (currentHealth <= 0)
+		{
 			Die();
-		else if (animator != null)
-			animator.SetTrigger("Hit");
+		}
+		else
+		{
+			if (animator != null)
+				animator.SetTrigger("Hit");
+
+			// --- NEW: hit sound, only when the player survives (a killing blow plays the death sound instead) ---
+			if (m_Movement != null)
+				m_Movement.PlaySfx(hitClip, hitVolume);
+		}
 	}
 
 	void Die()
@@ -104,6 +128,10 @@ public class PlayerStats : MonoBehaviour
 		isDead = true;
 		isBlocking = false;
 		currentHealth = 0;
+
+		// --- NEW: death sound (played before the movement script is disabled below) ---
+		if (m_Movement != null)
+			m_Movement.PlaySfx(deathClip, deathVolume);
 
 		if (animator != null)
 		{

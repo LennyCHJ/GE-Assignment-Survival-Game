@@ -3100,6 +3100,7 @@ GameObject:
   - component: {fileID: 6111159200839759087}
   - component: {fileID: 7308519280133757367}
   - component: {fileID: 829339570329924834}
+  - component: {fileID: 7405291097095604433}
   m_Layer: 5
   m_Name: ExitGaame_Button
   m_TagString: Untagged
@@ -3221,6 +3222,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &7405291097095604433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1483303564086154625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2076e3126ee5b954ca656288cc270985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
+  clickClip: {fileID: 8300000, guid: b8709ee5cf00a7f468b73b0b0330adef, type: 3}
+  clickVolume: 1
 --- !u!1 &1613727484041406728
 GameObject:
   m_ObjectHideFlags: 0
@@ -8434,6 +8449,7 @@ GameObject:
   - component: {fileID: 6605818082592090233}
   - component: {fileID: 3816509916911085990}
   - component: {fileID: 5191061822086181217}
+  - component: {fileID: 4849770923152016792}
   m_Layer: 5
   m_Name: MainMenu_Button
   m_TagString: Untagged
@@ -8555,6 +8571,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4849770923152016792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4062237991287816135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2076e3126ee5b954ca656288cc270985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
+  clickClip: {fileID: 8300000, guid: b8709ee5cf00a7f468b73b0b0330adef, type: 3}
+  clickVolume: 1
 --- !u!1 &4092012112210418062
 GameObject:
   m_ObjectHideFlags: 0
@@ -10672,6 +10702,7 @@ GameObject:
   - component: {fileID: 6237903994232817848}
   - component: {fileID: 6645027294504954647}
   - component: {fileID: 5627020883614718428}
+  - component: {fileID: 3672992417195910241}
   m_Layer: 5
   m_Name: Resume_Button
   m_TagString: Untagged
@@ -10793,6 +10824,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3672992417195910241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5233288444966867594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2076e3126ee5b954ca656288cc270985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
+  clickClip: {fileID: 8300000, guid: b8709ee5cf00a7f468b73b0b0330adef, type: 3}
+  clickVolume: 1
 --- !u!1 &5236653539653270400
 GameObject:
   m_ObjectHideFlags: 0
@@ -19118,14 +19163,14 @@ MonoBehaviour:
   playerMovementVar: {fileID: 0}
   basicRecipes:
   - {fileID: 11400000, guid: 2077ddfdb2d7ec845b8471091d6aa360, type: 2}
+  - {fileID: 11400000, guid: 40357ddd7ccdc2840be1e0053cd9a789, type: 2}
   - {fileID: 11400000, guid: cb34636cc5a12554aa280adccc95516b, type: 2}
   - {fileID: 11400000, guid: b171344b708210a449e250e2bf9d16e7, type: 2}
+  - {fileID: 11400000, guid: c21a2540aa2635945b61230fc9de21f9, type: 2}
   - {fileID: 11400000, guid: 3ec5da8959ef08441900eb859bf9c1b8, type: 2}
   - {fileID: 11400000, guid: 0aeded3dadc9de5499850a5487a05689, type: 2}
+  - {fileID: 11400000, guid: f27b19767beeed24b8669b0b822252d3, type: 2}
   - {fileID: 11400000, guid: 611163da8a19c7747ab08c5fd3e40882, type: 2}
-  - {fileID: 11400000, guid: 71d3012cca3a3e847871ea91efd35b36, type: 2}
-  - {fileID: 11400000, guid: 71d3012cca3a3e847871ea91efd35b36, type: 2}
-  - {fileID: 11400000, guid: 71d3012cca3a3e847871ea91efd35b36, type: 2}
   - {fileID: 11400000, guid: 71d3012cca3a3e847871ea91efd35b36, type: 2}
   - {fileID: 11400000, guid: ca165793f6a3c6747bc8b41bd745128d, type: 2}
   furnaceRecipes:
@@ -19171,6 +19216,7 @@ MonoBehaviour:
   RKeyControl: {fileID: 5887908207649413045}
   EKeyControl: {fileID: 4530004317938402454}
   QKeyControl: {fileID: 6709254213628806951}
+  LMBControl: {fileID: 1149439995254230211}
   crosshair: {fileID: 966605918371880396}
   highlightPlacement: {fileID: 2100000, guid: 31909ea0e63abb940b7fffb6c05529e2, type: 2}
   placementLayerMask:

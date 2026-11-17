@@ -732,6 +732,15 @@ MonoBehaviour:
   attackCooldown: 1.5
   attackHitDelay: 0.5
   attackReach: 3.5
+  audioSource: {fileID: 0}
+  attackClip: {fileID: 8300000, guid: ef805edfcb3f2f84fb8413a31b7aa355, type: 3}
+  attackSoundVolume: 1
+  soundMaxDistance: 30
+  footstepSource: {fileID: 0}
+  walkClip: {fileID: 8300000, guid: 7a45673f50ce9024bb056053906aaf33, type: 3}
+  runClip: {fileID: 8300000, guid: ae7eafc2e2570764db0385398959caa1, type: 3}
+  footstepVolume: 1
+  footstepMaxDistance: 25
   waypoints:
   - {fileID: 0}
   - {fileID: 0}
@@ -750,6 +759,10 @@ MonoBehaviour:
   maxHealth: 100
   animator: {fileID: 0}
   destroyDelay: 5
+  hitClip: {fileID: 8300000, guid: ce57b2317c2db5e448bac0a2045e7dd8, type: 3}
+  hitVolume: 1
+  deathClip: {fileID: 8300000, guid: fe0601ed5089e8e4eaba920eba28bbe0, type: 3}
+  deathVolume: 1
 --- !u!114 &4536868692972381587
 MonoBehaviour:
   m_ObjectHideFlags: 0

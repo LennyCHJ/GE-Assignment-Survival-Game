@@ -12,6 +12,11 @@ public class Attack : MonoBehaviour
     [Header("Stamina")]
     public float attackEnergyCost = 15f;
 
+    // --- NEW ---
+    [Header("Sound")]
+    public AudioClip attackClip;                          // swing sound
+    [Range(0f, 1f)] public float attackSoundVolume = 1f;  // base volume before the settings slider is applied
+
     private Animator anim;
     private PlayerStats stats;
     private PlayerMovements movement;
@@ -45,6 +50,10 @@ public class Attack : MonoBehaviour
         {
             anim.SetTrigger("Attack");
             Invoke(nameof(DealDamage), damageDelay);
+
+            // --- NEW: swing sound, uses the player's SFX source and the settings slider ---
+            if (movement != null)
+                movement.PlaySfx(attackClip, attackSoundVolume);
 
             if (stats != null)
             {

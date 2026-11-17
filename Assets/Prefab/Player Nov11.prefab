@@ -259,7 +259,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3786558128532099685
 Transform:
   m_ObjectHideFlags: 0
@@ -3460,7 +3460,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4259924336723934047
 Transform:
   m_ObjectHideFlags: 0
@@ -6407,7 +6407,7 @@ GameObject:
   - component: {fileID: 4051947213840565646}
   m_Layer: 6
   m_Name: Player Nov11
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6420,7 +6420,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9200053838594883768}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -6.70125, y: 0.077, z: 5.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6535,11 +6535,20 @@ MonoBehaviour:
   jumpGraceTime: 0.2
   groundedBufferTime: 0.15
   inventoryToggle: 0
+  pauseCheck: {fileID: 0}
   settings: {fileID: 0}
   playerStats: {fileID: 9199148954913307504}
   regenDelay: 0.5
   energyRegenPerSecond: 12
   runEnergyPerSecond: 8
+  footstepSource: {fileID: 0}
+  walkClip: {fileID: 8300000, guid: 0609acde86b59a2458aaf135531f8756, type: 3}
+  runClip: {fileID: 8300000, guid: 7a1da8275935858428d3af22a10ab810, type: 3}
+  footstepVolume: 0.25
+  crouchVolumeMultiplier: 0.25
+  sfxSource: {fileID: 0}
+  jumpClip: {fileID: 8300000, guid: 684d90e2defae1547a1d51bec24e6e9d, type: 3}
+  jumpVolume: 1
 --- !u!114 &9199148954913307504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6567,6 +6576,10 @@ MonoBehaviour:
   blockFrontThreshold: 0.3
   animator: {fileID: 0}
   isDead: 0
+  hitClip: {fileID: 8300000, guid: 52a18757501fcf645b91f12e2586f803, type: 3}
+  hitVolume: 1
+  deathClip: {fileID: 8300000, guid: cfc1492f97c17e24d8d6963995490209, type: 3}
+  deathVolume: 1
 --- !u!114 &3356319169604900161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6580,13 +6593,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Attack
   attackPoint: {fileID: 4917206610126004096}
-  enemyMask:
+  attackableMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 384
   attackRange: 0.75
   attackDamage: 25
   damageDelay: 0.2
   attackEnergyCost: 15
+  attackClip: {fileID: 8300000, guid: 293515c1a85774744ac6c102e1dce968, type: 3}
+  attackSoundVolume: 1
 --- !u!114 &2392104405966832101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6601,6 +6616,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Block
   blockEnergyPerSecond: 4
   minEnergyToStartBlock: 10
+  blockRaiseClip: {fileID: 8300000, guid: d1bf742236711fa45a81085b46fd1ff9, type: 3}
+  blockRaiseVolume: 1
+  blockedClip: {fileID: 8300000, guid: eb1b830108ad01e4a9a3802e92cd111e, type: 3}
+  blockedVolume: 1
 --- !u!114 &685140355830112170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6628,14 +6647,16 @@ MonoBehaviour:
   headTransform: {fileID: 7351684963796440482}
   playerCamera: {fileID: 1642114741869574184}
   rayLine: {fileID: 0}
+  playerStats: {fileID: 9199148954913307504}
   rayLength: 10
   rayColor: {r: 0.4470588, g: 1, b: 0.9046094, a: 1}
   grabbableLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  showRayLine: 1
+  showRayLine: 0
   grabKey: 101
   storeKey: 103
+  throwForce: 15
   holdDistance: 4
   holdHeight: 0
   dropClearance: 0.05

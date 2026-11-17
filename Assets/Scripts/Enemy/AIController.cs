@@ -53,6 +53,21 @@ public class AIController : MonoBehaviour
     float m_NextAttackTime;
     PlayerStats m_PlayerStats;
 
+    // --- NEW ---
+    [Header("Sound")]
+    [SerializeField] private AudioSource audioSource;                       // optional, one is added automatically if empty
+    [SerializeField] private AudioClip attackClip;                          // enemy swing sound
+    [SerializeField, Range(0f, 1f)] private float attackSoundVolume = 1f;   // base volume before the settings slider is applied
+    [SerializeField] private float soundMaxDistance = 30f;                  // how far away the swing can be heard
+
+    // --- NEW: footstep sounds ---
+    [Header("Footstep Sounds")]
+    [SerializeField] private AudioSource footstepSource;                    // optional, one is added automatically if empty
+    [SerializeField] private AudioClip walkClip;                            // looping walking sound
+    [SerializeField] private AudioClip runClip;                             // looping running sound
+    [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.8f;    // base volume before the settings slider is applied
+    [SerializeField] private float footstepMaxDistance = 20f;               // beyond this distance the footsteps are silent
+
     public Transform[] waypoints;
     int m_CurrentWaypointIndex;
 
@@ -89,6 +104,26 @@ public class AIController : MonoBehaviour
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
 
+        // --- NEW: set up the enemy's AudioSource (3D, so it gets louder as the enemy gets closer) ---
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
+        audioSource.playOnAwake = false;
+        audioSource.loop = false;
+        audioSource.spatialBlend = 1f;
+        audioSource.maxDistance = soundMaxDistance;
+        audioSource.rolloffMode = AudioRolloffMode.Linear;   // so the sound really fades out at soundMaxDistance
+
+        // --- NEW: separate looping AudioSource for footsteps, so they never cut off the attack sound ---
+        if (footstepSource == null)
+            footstepSource = gameObject.AddComponent<AudioSource>();
+
+        footstepSource.playOnAwake = false;
+        footstepSource.loop = true;
+        footstepSource.spatialBlend = 1f;
+        footstepSource.maxDistance = footstepMaxDistance;
+        footstepSource.rolloffMode = AudioRolloffMode.Linear;
+
         navMeshAgent.isStopped = false;
         navMeshAgent.speed = speedWalk;
         navMeshAgent.SetDestination(waypoints[m_CurrentWaypointIndex].position);
@@ -98,12 +133,69 @@ public class AIController : MonoBehaviour
     void OnDisable()
     {
         CancelInvoke();
+
+        // --- NEW: a dead enemy must stop its footstep loop ---
+        if (footstepSource != null)
+            footstepSource.Stop();
     }
 
     // Removes the patrol points this enemy created when the enemy itself is destroyed
     void OnDestroy()
     {
         DestroyGeneratedPoints();
+    }
+
+    // --- NEW: reads the SFX slider value that the Settings menu saves (0 to 100) and returns 0 to 1 ---
+    float GetSfxVolume()
+    {
+        return PlayerPrefs.GetInt("SavedSFXVolume", 50) / 100f;
+    }
+
+    // --- NEW: plays the enemy swing sound at the volume set by the SFX slider ---
+    void PlayAttackSound()
+    {
+        if (attackClip == null || audioSource == null) return;
+
+        audioSource.PlayOneShot(attackClip, attackSoundVolume * GetSfxVolume());
+    }
+
+    // --- NEW: plays the walk or run loop while the enemy is actually moving, and stops it when it stands still.
+    // Running = the agent's speed is set above walk speed (chasing / searching), walking = patrol. ---
+    void UpdateFootsteps()
+    {
+        if (footstepSource == null) return;
+
+        bool moving = !navMeshAgent.isStopped && navMeshAgent.velocity.magnitude > 0.2f;
+        if (!moving)
+        {
+            if (footstepSource.isPlaying)
+                footstepSource.Stop();
+            return;
+        }
+
+        bool running = navMeshAgent.speed > speedWalk + 0.01f;
+        AudioClip desiredClip = running ? runClip : walkClip;
+
+        if (desiredClip == null)
+        {
+            if (footstepSource.isPlaying)
+                footstepSource.Stop();
+            return;
+        }
+
+        // Switch between the walk and run loops
+        if (footstepSource.clip != desiredClip)
+        {
+            footstepSource.clip = desiredClip;
+            footstepSource.Play();
+        }
+        else if (!footstepSource.isPlaying)
+        {
+            footstepSource.Play();
+        }
+
+        // Updated every frame so moving the SFX slider changes the volume right away
+        footstepSource.volume = footstepVolume * GetSfxVolume();
     }
 
     // Called by EnemyHealth when this enemy survives a hit.
@@ -170,6 +262,8 @@ public class AIController : MonoBehaviour
 
             if (animator != null)
                 animator.SetFloat("Speed", 0f);
+
+            UpdateFootsteps();   // NEW: silences the footsteps while stunned
             return;
         }
 
@@ -185,6 +279,8 @@ public class AIController : MonoBehaviour
         // Drive the walk/idle animation from how fast the enemy is actually moving
         if (animator != null)
             animator.SetFloat("Speed", navMeshAgent.velocity.magnitude);
+
+        UpdateFootsteps();   // NEW
     }
 
     private void Chasing()
@@ -234,6 +330,9 @@ public class AIController : MonoBehaviour
                     if (animator != null)
                         animator.SetTrigger("Attack");
 
+                    // --- NEW: swing sound plays as the attack starts ---
+                    PlayAttackSound();
+
                     // The damage lands part-way through the swing, giving the player time to block.
                     // Remove this line if you use an Animation Event to call DealDamage instead.
                     Invoke(nameof(DealDamage), attackHitDelay);
@@ -251,6 +350,8 @@ public class AIController : MonoBehaviour
         float dist = Vector3.Distance(transform.position, m_PlayerStats.transform.position);
         if (dist > attackReach) return;
 
+        // The blocked sound is now played inside PlayerStats.TakeDamage, where the game decides
+        // whether the hit was really blocked (shield up AND the attacker in front).
         m_PlayerStats.TakeDamage(attackDamage - defStat.totalDefense, transform.position);
     }
 
