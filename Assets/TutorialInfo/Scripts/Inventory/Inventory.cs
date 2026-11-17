@@ -108,6 +108,11 @@ public class Inventory : MonoBehaviour
 	private ItemSO currentPreviewItem;
 	private bool isNearFurnace = false;
 	
+	//[Header("Sound")]
+	//public AudioClip clickSFX;
+	//public AudioClip errorSFX;
+	//public Settings settings;
+	
 	[HideInInspector]
 	public RecipeButton currentSelectedButton;
 	public bool isInInventoryUI = false; 
