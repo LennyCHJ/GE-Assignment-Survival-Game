@@ -143,17 +143,27 @@ public class RespawnManager : MonoBehaviour
 
         if (grabbable != null)
         {
-            grabbable.gameObject.SetActive(true);
-
+            // Remove the Rigidbody so it returns to being static
             Rigidbody rb = grabbable.GetComponent<Rigidbody>();
             if (rb != null)
             {
-                rb.linearVelocity = Vector3.zero;
-                rb.angularVelocity = Vector3.zero;
-                rb.isKinematic = false;
+                Destroy(rb);
             }
 
-            Debug.Log("Respawned object: " + grabbable.gameObject.name);
+            // Snap directly back to its original scene home position and rotation (No raycast!)
+            grabbable.transform.position = grabbable.spawnPosition;
+            grabbable.transform.rotation = grabbable.spawnRotation;
+
+            grabbable.gameObject.SetActive(true);
+
+            // Re-enable all colliders
+            Collider[] colliders = grabbable.GetComponentsInChildren<Collider>();
+            foreach (Collider col in colliders)
+            {
+                col.enabled = true;
+            }
+
+            Debug.Log("Respawned object back to original home: " + grabbable.gameObject.name);
         }
     }
 }
