@@ -14,6 +14,10 @@ public class WinCondition : MonoBehaviour
     [Tooltip("The text to display on the screen prompt when close.")]
     public string promptMessage = "Press E to Win";
 
+    [Header("Victory Screen Settings")]
+    [Tooltip("Drag your Victory Screen UI Canvas GameObject here.")]
+    public GameObject victoryScreenCanvas;
+
     [Header("Win Settings")]
     [Tooltip("Maximum distance from this object required for the player to press E.")]
     public float interactionRange = 3f;
@@ -30,6 +34,12 @@ public class WinCondition : MonoBehaviour
     {
         FindPlayer();
         inventoryScript = FindAnyObjectByType<Inventory>();
+
+        // Ensure victory screen is hidden at start
+        if (victoryScreenCanvas != null)
+        {
+            victoryScreenCanvas.SetActive(false);
+        }
 
         if (promptText == null && inventoryScript != null && inventoryScript.EKeyControl != null)
         {
@@ -183,14 +193,34 @@ public class WinCondition : MonoBehaviour
     void TriggerVictory()
     {
         Debug.Log("You have successfully contacted the outside world!");
-        
-        // Display a victory tip for 5 seconds when all conditions are met
-        if (TipManager.Instance != null)
+
+        // Enable the victory screen UI canvas, pause the game, and unlock the mouse cursor
+        if (victoryScreenCanvas != null)
         {
-            TipManager.Instance.ShowTip("Success! You have contacted the outside world!");
+            victoryScreenCanvas.SetActive(true);
+            Time.timeScale = 0f; // Pauses game time (freezes movement, physics, and timers)
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
 
         HidePrompt();
+    }
+
+    /// <summary>
+    /// Hook this up to your Continue button's OnClick() event in Unity to dismiss the victory screen and resume the game.
+    /// </summary>
+    public void CloseVictoryScreen()
+    {
+        if (victoryScreenCanvas != null)
+        {
+            victoryScreenCanvas.SetActive(false);
+        }
+
+        Time.timeScale = 1f; // Resumes game time
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        Debug.Log("Victory screen closed. Resuming gameplay.");
     }
 
     void HidePrompt()
