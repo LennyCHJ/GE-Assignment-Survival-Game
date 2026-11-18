@@ -1026,6 +1026,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_03 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7495719641570791432, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Convex
       value: 1
@@ -1473,6 +1477,10 @@ PrefabInstance:
     - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Name
       value: Rock_03 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7495719641570791432, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Convex
@@ -3102,11 +3110,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 76903183}
   m_Mesh: {fileID: -8332744698380246648, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
---- !u!1 &77454809 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1576488453971893466, guid: a778b631c6253a04899cb31bad047c81, type: 3}
-  m_PrefabInstance: {fileID: 2017796580}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &77540862
 GameObject:
   m_ObjectHideFlags: 0
@@ -5226,15 +5229,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 27.44
+      value: 27.43
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.58
+      value: 2.4
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -23.080002
+      value: -23.07
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7151,6 +7154,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_02 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8848,6 +8855,10 @@ PrefabInstance:
     - target: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
       propertyPath: m_Name
       value: Rock_02 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14377,6 +14388,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 990127138215673555, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 990127138215673555, guid: e289bf5debb17f6459818c207d781953, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.742
+      objectReference: {fileID: 0}
     - target: {fileID: 4203487331839533559, guid: e289bf5debb17f6459818c207d781953, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -17767,6 +17786,10 @@ PrefabInstance:
     - target: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_Name
       value: Rock_04 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8783306491909106419, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_RootOrder
@@ -23047,6 +23070,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_02
       objectReference: {fileID: 0}
+    - target: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23507,6 +23534,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_04 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 8783306491909106419, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_RootOrder
       value: 61
@@ -23623,7 +23654,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -24343,6 +24374,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_03 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7495719641570791432, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Convex
       value: 1
@@ -24402,7 +24437,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -24902,6 +24937,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_04 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 8783306491909106419, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_RootOrder
       value: 61
@@ -24920,15 +24959,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8783306491909106419, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -31.66
+      value: -31.712
       objectReference: {fileID: 0}
     - target: {fileID: 8783306491909106419, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.08
+      value: -0.487
       objectReference: {fileID: 0}
     - target: {fileID: 8783306491909106419, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -82.57
+      value: -82.544
       objectReference: {fileID: 0}
     - target: {fileID: 8783306491909106419, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25013,7 +25052,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -27345,6 +27384,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_02 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27395,7 +27438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -27702,15 +27745,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -32.48
+      value: -32.52
       objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.25
+      value: -0.36
       objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -79.68
+      value: -79.65
       objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_LocalRotation.w
@@ -28414,6 +28457,10 @@ PrefabInstance:
     - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Name
       value: Rock_03 (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7495719641570791432, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Convex
@@ -31492,6 +31539,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_02 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -31542,7 +31593,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -32512,7 +32563,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -34574,7 +34625,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.4799995
+      value: 0.29
       objectReference: {fileID: 0}
     - target: {fileID: 2222111361405018444, guid: 88f2fd29f58b9734683512546acec310, type: 3}
       propertyPath: m_LocalPosition.z
@@ -37122,6 +37173,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_01
       objectReference: {fileID: 0}
+    - target: {fileID: 7405846476849542632, guid: c6308cb7062fac34e8e50600086b12a1, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7405846476849834440, guid: c6308cb7062fac34e8e50600086b12a1, type: 3}
       propertyPath: m_RootOrder
       value: 57
@@ -38784,7 +38839,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -39937,6 +39992,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_01
       objectReference: {fileID: 0}
+    - target: {fileID: 7405846476849542632, guid: c6308cb7062fac34e8e50600086b12a1, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7405846476849834440, guid: c6308cb7062fac34e8e50600086b12a1, type: 3}
       propertyPath: m_RootOrder
       value: 111
@@ -40043,7 +40102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -42101,15 +42160,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -25.14
+      value: -25.16
       objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.19999981
+      value: -0.54
       objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -87.89
+      value: -87.87
       objectReference: {fileID: 0}
     - target: {fileID: 880970725214738984, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_LocalRotation.w
@@ -44284,6 +44343,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_03
       objectReference: {fileID: 0}
+    - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7495719641570791432, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Convex
       value: 1
@@ -44338,7 +44401,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -44745,7 +44808,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -46201,6 +46264,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_01 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7405846476849542632, guid: c6308cb7062fac34e8e50600086b12a1, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7405846476849834440, guid: c6308cb7062fac34e8e50600086b12a1, type: 3}
       propertyPath: m_RootOrder
       value: 46
@@ -46307,7 +46374,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -49327,7 +49394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -50151,6 +50218,10 @@ PrefabInstance:
     - target: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
       propertyPath: m_Name
       value: Rock_02 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51738,6 +51809,10 @@ PrefabInstance:
     - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Name
       value: Rock_03 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7495719641570791432, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Convex
@@ -53585,7 +53660,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -59152,7 +59227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -59240,7 +59315,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -61444,7 +61519,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -62777,6 +62852,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_04
       objectReference: {fileID: 0}
+    - target: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 8783306491909106419, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_RootOrder
       value: 68
@@ -62871,7 +62950,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -63681,6 +63760,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_03 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7495719641570791432, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Convex
       value: 1
@@ -63735,7 +63818,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -65930,7 +66013,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -67081,7 +67164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -67245,37 +67328,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1576488453971893466, guid: a778b631c6253a04899cb31bad047c81, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2017796585}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a778b631c6253a04899cb31bad047c81, type: 3}
 --- !u!4 &2017796581 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1576488453971394810, guid: a778b631c6253a04899cb31bad047c81, type: 3}
   m_PrefabInstance: {fileID: 2017796580}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2017796585
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 77454809}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3adcd90dce94da439f2a51051b87398, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectGrabbable
-  itemToStore: {fileID: 0}
-  itemAmount: 1
-  allowStorage: 1
-  respawnOnStore: 0
-  respawnDelay: 30
-  spawnPosition: {x: 0, y: 0, z: 0}
-  spawnRotation: {x: 0, y: 0, z: 0, w: 0}
-  objectRenderers: []
-  highlightColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1001 &2021153362
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -67705,6 +67764,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_03 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7495719641570791432, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
       propertyPath: m_Convex
       value: 1
@@ -67759,7 +67822,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -69463,6 +69526,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rock_04 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 8783306491909106419, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
       propertyPath: m_RootOrder
       value: 61
@@ -69569,7 +69636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
@@ -72389,7 +72456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
   maxHealth: 80
-  itemToDrop: {fileID: 0}
+  itemToDrop: {fileID: 11400000, guid: 19f1b689b76a23e4bbccce7183cbd695, type: 2}
   dropAmount: 5
   destroyDelay: 0
   minVelocityThreshold: 2
