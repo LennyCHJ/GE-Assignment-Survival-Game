@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RecipeSO
   recipeName: Cooked Bone Marrow
   recipeIcon: {fileID: 21300000, guid: 6316e0e5855dc2c4c91c0a0bf216b5ba, type: 3}
-  craftOutputAmount: 1
+  craftOutputAmount: 2
   itemOutput: {fileID: 11400000, guid: 5992b9e4f3d99a644915b96ef7e9d02d, type: 2}
   itemsRequired:
   - itemSO: {fileID: 11400000, guid: abe98d3a7c046864bb486b7792807f7f, type: 2}
-    itemAmount: 5
+    itemAmount: 2
   - itemSO: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
     itemAmount: 1
