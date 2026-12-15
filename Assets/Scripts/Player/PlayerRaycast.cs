@@ -7,6 +7,7 @@ public class PlayerRaycast : MonoBehaviour
     public Camera playerCamera;
     public LineRenderer rayLine;
     public PlayerStats playerStats;
+	public Inventory inventoryScript;
 
     [Header("Ray Settings")]
     public float rayLength = 10f;
@@ -71,10 +72,13 @@ public class PlayerRaycast : MonoBehaviour
     void Update()
     {
         // Check if player stats exist and hunger is at least 80
-        if (playerStats == null || playerStats.currentHunger < 80f)
+        if (playerStats == null || playerStats.currentHunger < 30f)
         {
             if (currentTarget != null)
+			{
                 currentTarget.SetHighlighted(false);
+				inventoryScript.EKeyControl2.SetActive(false);
+			}
 
             currentTarget = null;
 
@@ -149,12 +153,18 @@ public class PlayerRaycast : MonoBehaviour
         if (newTarget != currentTarget)
         {
             if (currentTarget != null)
+			{
                 currentTarget.SetHighlighted(false);
+				inventoryScript.EKeyControl2.SetActive(false);
+			}
 
             currentTarget = newTarget;
 
             if (currentTarget != null)
+			{
                 currentTarget.SetHighlighted(true);
+				inventoryScript.EKeyControl2.SetActive(true);
+			}
         }
 
         // Press E to pick up the targeted object
@@ -198,7 +208,13 @@ public class PlayerRaycast : MonoBehaviour
         rotationOffset = Quaternion.Inverse(playerCamera.transform.rotation) * heldObject.transform.rotation;
 
         if (currentTarget != null)
+		{
             currentTarget.SetHighlighted(false);
+			inventoryScript.EKeyControl2.SetActive(false);
+			inventoryScript.EKeyControl3.SetActive(true);
+			inventoryScript.GKeyControl.SetActive(true);
+			inventoryScript.LMBControl.SetActive(true);
+		}
 
         currentTarget = null;
 
@@ -252,6 +268,9 @@ public class PlayerRaycast : MonoBehaviour
         heldRigidbody = null;
         heldColliders = null;
         colliderWasEnabled = null;
+		inventoryScript.EKeyControl3.SetActive(false);
+		inventoryScript.GKeyControl.SetActive(false);
+		inventoryScript.LMBControl.SetActive(false);
     }
 
     void StoreHeldObject()
@@ -275,6 +294,9 @@ public class PlayerRaycast : MonoBehaviour
                 heldRigidbody = null;
                 heldColliders = null;
                 colliderWasEnabled = null;
+				inventoryScript.EKeyControl3.SetActive(false);
+				inventoryScript.GKeyControl.SetActive(false);
+				inventoryScript.LMBControl.SetActive(false);
 
                 if (grabbable.respawnOnStore)
                 {
@@ -338,6 +360,9 @@ public class PlayerRaycast : MonoBehaviour
                 heldRigidbody = null;
                 heldColliders = null;
                 colliderWasEnabled = null;
+				inventoryScript.EKeyControl3.SetActive(false);
+				inventoryScript.GKeyControl.SetActive(false);
+				inventoryScript.LMBControl.SetActive(false);
                 return;
             }
         }
@@ -388,6 +413,9 @@ public class PlayerRaycast : MonoBehaviour
         heldRigidbody = null;
         heldColliders = null;
         colliderWasEnabled = null;
+		inventoryScript.EKeyControl3.SetActive(false);
+		inventoryScript.GKeyControl.SetActive(false);
+		inventoryScript.LMBControl.SetActive(false);
     }
 
     bool IsOverlappingEnvironment()
@@ -426,7 +454,10 @@ public class PlayerRaycast : MonoBehaviour
     void OnDisable()
     {
         if (currentTarget != null)
+		{
             currentTarget.SetHighlighted(false);
+			inventoryScript.EKeyControl2.SetActive(false);
+		}
 
         if (rayLine != null)
             rayLine.enabled = false;

@@ -32,9 +32,9 @@ public class ObjectInteractable : MonoBehaviour
         FindPlayer();
         inventoryScript = FindAnyObjectByType<Inventory>();
 
-        if (promptText == null && inventoryScript != null && inventoryScript.EKeyControl != null)
+        if (promptText == null && inventoryScript != null && inventoryScript.EKeyControl1 != null)
         {
-            promptText = inventoryScript.EKeyControl.GetComponentInChildren<TextMeshProUGUI>();
+            promptText = inventoryScript.EKeyControl1.GetComponentInChildren<TextMeshProUGUI>();
         }
 
         if (promptText != null && !hasStoredOriginalText)
@@ -67,9 +67,9 @@ public class ObjectInteractable : MonoBehaviour
             return;
         }
 
-        if (promptText == null && inventoryScript.EKeyControl != null)
+        if (promptText == null && inventoryScript.EKeyControl1 != null)
         {
-            promptText = inventoryScript.EKeyControl.GetComponentInChildren<TextMeshProUGUI>();
+            promptText = inventoryScript.EKeyControl1.GetComponentInChildren<TextMeshProUGUI>();
             if (promptText != null && !hasStoredOriginalText)
             {
                 originalPromptText = promptText.text;
@@ -84,9 +84,9 @@ public class ObjectInteractable : MonoBehaviour
             // Claim ownership of the prompt UI
             currentActiveInteractable = this;
 
-            if (inventoryScript.EKeyControl != null)
+            if (inventoryScript.EKeyControl1 != null)
             {
-                inventoryScript.EKeyControl.SetActive(true);
+                inventoryScript.EKeyControl1.SetActive(true);
 
                 if (promptText != null)
                 {
@@ -134,9 +134,9 @@ public class ObjectInteractable : MonoBehaviour
 
     void HidePrompt()
     {
-        if (inventoryScript != null && inventoryScript.EKeyControl != null)
+        if (inventoryScript != null && inventoryScript.EKeyControl1 != null)
         {
-            inventoryScript.EKeyControl.SetActive(false);
+            inventoryScript.EKeyControl1.SetActive(false);
 
             if (promptText != null && hasStoredOriginalText)
             {

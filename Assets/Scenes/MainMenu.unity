@@ -5056,7 +5056,7 @@ RectTransform:
   m_GameObject: {fileID: 188975587}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1444863644}
@@ -50343,6 +50343,7 @@ MonoBehaviour:
   antennaSlot: {fileID: 972844023}
   promptText: {fileID: 0}
   promptMessage: Use Radio
+  victoryScreenCanvas: {fileID: 0}
   interactionRange: 3
   winKey: 101
 --- !u!65 &2015703612

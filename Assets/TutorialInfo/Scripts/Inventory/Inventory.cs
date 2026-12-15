@@ -90,11 +90,15 @@ public class Inventory : MonoBehaviour
 	private ItemSO lastActiveHotbarItem = null;
 	
 	[Header("Key Control")]
+	public GameObject GKeyControl;
 	public GameObject FKeyControl;
 	public GameObject RKeyControl;
-	public GameObject EKeyControl;
+	public GameObject EKeyControl1;
+	public GameObject EKeyControl2;
+	public GameObject EKeyControl3;
 	public GameObject QKeyControl;
 	public GameObject LMBControl;
+	public GameObject LMBControl2;
 	
 	[Header("Outside Inventory")]
 	public GameObject crosshair;
@@ -124,11 +128,15 @@ public class Inventory : MonoBehaviour
 		Cursor.lockState = CursorLockMode.Locked;
         InventoryCanvas.SetActive(false);
 		craftingPanel.SetActive(false);
+		GKeyControl.SetActive(false);
 		FKeyControl.SetActive(false);
 		RKeyControl.SetActive(false);
-		EKeyControl.SetActive(false);
+		EKeyControl1.SetActive(false);
+		EKeyControl2.SetActive(false);
+		EKeyControl3.SetActive(false);
 		QKeyControl.SetActive(false);
 		LMBControl.SetActive(false);
+		LMBControl2.SetActive(false);
 		crosshair.SetActive(true);
 		inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<InventoryItemSlots>());
 		hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<InventoryItemSlots>());

@@ -530,6 +530,7 @@ GameObject:
   - component: {fileID: 9403814}
   - component: {fileID: 9403813}
   - component: {fileID: 9403812}
+  - component: {fileID: 9403816}
   m_Layer: 0
   m_Name: OreCoal (5)
   m_TagString: Untagged
@@ -666,6 +667,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9403810}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &9403816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9403810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &10802102
 GameObject:
   m_ObjectHideFlags: 0
@@ -2030,6 +2059,7 @@ GameObject:
   - component: {fileID: 58935942}
   - component: {fileID: 58935941}
   - component: {fileID: 58935940}
+  - component: {fileID: 58935944}
   m_Layer: 0
   m_Name: OreCoal (6)
   m_TagString: Untagged
@@ -2166,6 +2196,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 58935938}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &58935944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58935938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1001 &60609061
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2884,6 +2942,7 @@ GameObject:
   - component: {fileID: 76074172}
   - component: {fileID: 76074171}
   - component: {fileID: 76074170}
+  - component: {fileID: 76074174}
   m_Layer: 0
   m_Name: OreGold
   m_TagString: Untagged
@@ -3020,6 +3079,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 76074168}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &76074174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76074168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: f56bf9e0d2f5e2840a0abda7a677b2f9, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &76903183
 GameObject:
   m_ObjectHideFlags: 0
@@ -3123,6 +3210,7 @@ GameObject:
   - component: {fileID: 77540866}
   - component: {fileID: 77540865}
   - component: {fileID: 77540864}
+  - component: {fileID: 77540868}
   m_Layer: 0
   m_Name: OreGold (3)
   m_TagString: Untagged
@@ -3259,6 +3347,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 77540862}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &77540868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 77540862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: f56bf9e0d2f5e2840a0abda7a677b2f9, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &78604355 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 961fbb169cba4ae4cb5076ef507a4e77, type: 3}
@@ -9216,6 +9332,10 @@ PrefabInstance:
       propertyPath: itemToStore
       value: 
       objectReference: {fileID: 11400000, guid: bb4130698c3e3d8448223260f94cff56, type: 2}
+    - target: {fileID: 5096517541735811467, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6791950039092535430, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -9880,6 +10000,7 @@ GameObject:
   - component: {fileID: 282514107}
   - component: {fileID: 282514106}
   - component: {fileID: 282514105}
+  - component: {fileID: 282514109}
   m_Layer: 0
   m_Name: OreIron (1)
   m_TagString: Untagged
@@ -10016,6 +10137,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 282514103}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &282514109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282514103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: 50c2dfc62fdb7324e92115a3e25e9223, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1001 &285410039
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11179,6 +11328,7 @@ GameObject:
   - component: {fileID: 328364168}
   - component: {fileID: 328364167}
   - component: {fileID: 328364166}
+  - component: {fileID: 328364170}
   m_Layer: 0
   m_Name: OreGold (1)
   m_TagString: Untagged
@@ -11315,6 +11465,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 328364164}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &328364170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 328364164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: f56bf9e0d2f5e2840a0abda7a677b2f9, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1001 &329506683
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13078,6 +13256,7 @@ GameObject:
   - component: {fileID: 386289655}
   - component: {fileID: 386289654}
   - component: {fileID: 386289653}
+  - component: {fileID: 386289657}
   m_Layer: 0
   m_Name: OreCopper (5)
   m_TagString: Untagged
@@ -13214,6 +13393,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 386289651}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &386289657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386289651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1001 &390240348
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15654,6 +15861,7 @@ GameObject:
   - component: {fileID: 455317106}
   - component: {fileID: 455317105}
   - component: {fileID: 455317104}
+  - component: {fileID: 455317108}
   m_Layer: 0
   m_Name: OreCoal
   m_TagString: Untagged
@@ -15790,6 +15998,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 455317102}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &455317108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 455317102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &455408411
 GameObject:
   m_ObjectHideFlags: 0
@@ -21112,6 +21348,7 @@ GameObject:
   - component: {fileID: 629040383}
   - component: {fileID: 629040382}
   - component: {fileID: 629040381}
+  - component: {fileID: 629040385}
   m_Layer: 0
   m_Name: OreGold (4)
   m_TagString: Untagged
@@ -21248,6 +21485,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 629040379}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &629040385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 629040379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: f56bf9e0d2f5e2840a0abda7a677b2f9, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &641415019
 GameObject:
   m_ObjectHideFlags: 0
@@ -25554,6 +25819,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
   m_PrefabInstance: {fileID: 1950448263}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &764308206 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5973721886767188355, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
+  m_PrefabInstance: {fileID: 1161417957}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &765222422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26898,6 +27168,7 @@ GameObject:
   - component: {fileID: 803068619}
   - component: {fileID: 803068618}
   - component: {fileID: 803068617}
+  - component: {fileID: 803068621}
   m_Layer: 0
   m_Name: OreCoal (2)
   m_TagString: Untagged
@@ -27034,6 +27305,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 803068615}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &803068621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803068615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1001 &804769066
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30821,6 +31120,7 @@ GameObject:
   - component: {fileID: 931269766}
   - component: {fileID: 931269765}
   - component: {fileID: 931269764}
+  - component: {fileID: 931269768}
   m_Layer: 0
   m_Name: OreCopper (3)
   m_TagString: Untagged
@@ -30957,6 +31257,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 931269762}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &931269768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931269762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &935022890
 GameObject:
   m_ObjectHideFlags: 0
@@ -31060,6 +31388,7 @@ GameObject:
   - component: {fileID: 935416747}
   - component: {fileID: 935416746}
   - component: {fileID: 935416745}
+  - component: {fileID: 935416749}
   m_Layer: 0
   m_Name: OreCoal (4)
   m_TagString: Untagged
@@ -31196,6 +31525,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 935416743}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &935416749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935416743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1001 &939333407
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31811,6 +32168,7 @@ GameObject:
   - component: {fileID: 963183333}
   - component: {fileID: 963183332}
   - component: {fileID: 963183331}
+  - component: {fileID: 963183335}
   m_Layer: 0
   m_Name: OreCopper (6)
   m_TagString: Untagged
@@ -31947,6 +32305,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963183329}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &963183335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963183329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &972844021
 GameObject:
   m_ObjectHideFlags: 0
@@ -37746,6 +38132,7 @@ GameObject:
   - component: {fileID: 1133966174}
   - component: {fileID: 1133966173}
   - component: {fileID: 1133966172}
+  - component: {fileID: 1133966176}
   m_Layer: 0
   m_Name: OreIron (5)
   m_TagString: Untagged
@@ -37882,6 +38269,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133966170}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1133966176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133966170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: 50c2dfc62fdb7324e92115a3e25e9223, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1001 &1135552557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38870,6 +39285,10 @@ PrefabInstance:
       propertyPath: pauseCheck
       value: 
       objectReference: {fileID: 1402868377}
+    - target: {fileID: 4051947213840565646, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 1753753492}
     - target: {fileID: 8480412405264609316, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -26.01557
@@ -38911,6 +39330,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9199148954913307504, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 764308206}
+    - target: {fileID: 9199148954913307504, guid: 8e185714f0512e34988d504bc470f6b9, type: 3}
       propertyPath: healthNumber
       value: 
       objectReference: {fileID: 308392587}
@@ -38948,6 +39371,7 @@ GameObject:
   - component: {fileID: 1163404953}
   - component: {fileID: 1163404952}
   - component: {fileID: 1163404951}
+  - component: {fileID: 1163404955}
   m_Layer: 0
   m_Name: OreCoal (1)
   m_TagString: Untagged
@@ -39084,6 +39508,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1163404949}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1163404955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1163404949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &1164744102
 GameObject:
   m_ObjectHideFlags: 0
@@ -39097,6 +39549,7 @@ GameObject:
   - component: {fileID: 1164744106}
   - component: {fileID: 1164744105}
   - component: {fileID: 1164744104}
+  - component: {fileID: 1164744108}
   m_Layer: 0
   m_Name: OreIron
   m_TagString: Untagged
@@ -39233,6 +39686,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1164744102}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1164744108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164744102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: 50c2dfc62fdb7324e92115a3e25e9223, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1001 &1173088099
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39324,6 +39805,7 @@ GameObject:
   - component: {fileID: 1173098591}
   - component: {fileID: 1173098590}
   - component: {fileID: 1173098589}
+  - component: {fileID: 1173098593}
   m_Layer: 0
   m_Name: OreCopper (1)
   m_TagString: Untagged
@@ -39460,6 +39942,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1173098587}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1173098593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173098587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1001 &1173256770
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42459,13 +42969,21 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2883973598227614760, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2883973598227614760, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2883973598227614760, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3213694893270605362, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_Name
       value: TheUI 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3213694893270605362, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3250704425221386372, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: inventoryCheck
@@ -42711,6 +43229,18 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5714911460585868216, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714911460585868216, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714911460585868216, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6417126111930624326, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -42732,6 +43262,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6417126111930624326, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825238350166613683, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825238350166613683, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825238350166613683, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
@@ -42857,6 +43399,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7624961437820027421, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
       propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7811468496112067020, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7811468496112067020, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7811468496112067020, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7841622678046056087, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
@@ -46402,6 +46956,7 @@ GameObject:
   - component: {fileID: 1411357467}
   - component: {fileID: 1411357466}
   - component: {fileID: 1411357465}
+  - component: {fileID: 1411357469}
   m_Layer: 0
   m_Name: OreCopper (2)
   m_TagString: Untagged
@@ -46538,6 +47093,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1411357463}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1411357469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411357463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &1413548050 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1576488453971893466, guid: a778b631c6253a04899cb31bad047c81, type: 3}
@@ -57397,6 +57980,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1752299688}
   m_Mesh: {fileID: -4518552929604965439, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1753753492 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7235872018824168434, guid: 46b8f3b0057a4ee4da4e289122354727, type: 3}
+  m_PrefabInstance: {fileID: 1286955666}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fca933063a09ea04cbc3de64ef2bb943, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
 --- !u!1 &1754723594
 GameObject:
   m_ObjectHideFlags: 0
@@ -57500,6 +58094,7 @@ GameObject:
   - component: {fileID: 1755667420}
   - component: {fileID: 1755667419}
   - component: {fileID: 1755667418}
+  - component: {fileID: 1755667422}
   m_Layer: 0
   m_Name: OreIron (3)
   m_TagString: Untagged
@@ -57636,6 +58231,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1755667416}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1755667422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755667416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: 50c2dfc62fdb7324e92115a3e25e9223, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &1756108995
 GameObject:
   m_ObjectHideFlags: 0
@@ -57947,6 +58570,7 @@ GameObject:
   - component: {fileID: 1772169148}
   - component: {fileID: 1772169147}
   - component: {fileID: 1772169146}
+  - component: {fileID: 1772169150}
   m_Layer: 0
   m_Name: OreCopper (4)
   m_TagString: Untagged
@@ -58083,6 +58707,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1772169144}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1772169150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1772169144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &1773845360 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 325a8e3d9bbf08340bf99a70d1608d4f, type: 3}
@@ -61344,6 +61996,7 @@ GameObject:
   - component: {fileID: 1856882726}
   - component: {fileID: 1856882725}
   - component: {fileID: 1856882724}
+  - component: {fileID: 1856882728}
   m_Layer: 0
   m_Name: OreIron (2)
   m_TagString: Untagged
@@ -61480,6 +62133,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1856882722}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1856882728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1856882722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: 50c2dfc62fdb7324e92115a3e25e9223, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &1858488646 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
@@ -61893,6 +62574,7 @@ GameObject:
   - component: {fileID: 1866805466}
   - component: {fileID: 1866805465}
   - component: {fileID: 1866805464}
+  - component: {fileID: 1866805468}
   m_Layer: 0
   m_Name: OreIron (4)
   m_TagString: Untagged
@@ -62029,6 +62711,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1866805462}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1866805468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866805462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: 50c2dfc62fdb7324e92115a3e25e9223, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &1867629054 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 961fbb169cba4ae4cb5076ef507a4e77, type: 3}
@@ -63477,6 +64187,8 @@ GameObject:
   - component: {fileID: 1920875914}
   - component: {fileID: 1920875913}
   - component: {fileID: 1920875912}
+  - component: {fileID: 1920875917}
+  - component: {fileID: 1920875916}
   m_Layer: 0
   m_Name: OreGold (2)
   m_TagString: Untagged
@@ -63613,6 +64325,62 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1920875910}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &1920875916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920875910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: f56bf9e0d2f5e2840a0abda7a677b2f9, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 4
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
+--- !u!114 &1920875917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920875910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 60
+  itemToDrop: {fileID: 0}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 0}
+  hitParticlePrefab: {fileID: 0}
+  damageSound: {fileID: 0}
+  damageVolume: 1
+  destroySound: {fileID: 0}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &1922315603
 GameObject:
   m_ObjectHideFlags: 0
@@ -69090,6 +69858,7 @@ GameObject:
   - component: {fileID: 2097526632}
   - component: {fileID: 2097526631}
   - component: {fileID: 2097526630}
+  - component: {fileID: 2097526634}
   m_Layer: 0
   m_Name: OreCoal (3)
   m_TagString: Untagged
@@ -69226,6 +69995,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2097526628}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &2097526634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097526628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: cd287ed871514614ebf603ed6897fe6b, type: 2}
+  dropAmount: 4
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &2105997538
 GameObject:
   m_ObjectHideFlags: 0
@@ -70849,6 +71646,7 @@ GameObject:
   - component: {fileID: 2141426486}
   - component: {fileID: 2141426485}
   - component: {fileID: 2141426484}
+  - component: {fileID: 2141426488}
   m_Layer: 0
   m_Name: OreCopper (7)
   m_TagString: Untagged
@@ -70985,6 +71783,34 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2141426482}
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &2141426488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2141426482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!1 &2143443510 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
@@ -71273,6 +72099,7 @@ GameObject:
   - component: {fileID: 6014977580272743140}
   - component: {fileID: 6014977580272743141}
   - component: {fileID: 6014977580272743142}
+  - component: {fileID: 6014977580272743143}
   m_Layer: 0
   m_Name: OreCopper
   m_TagString: Untagged
@@ -72136,6 +72963,34 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4132959025444592185, guid: 61674a8d84400d04fb43557f6d298d74, type: 3}
+--- !u!114 &6014977580272743143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702135529528098476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b6bb611296a7fc468bbc193fafd7fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsDamage
+  maxHealth: 90
+  itemToDrop: {fileID: 11400000, guid: fcd76fff5b5020248b073d31bf5cdf21, type: 2}
+  dropAmount: 2
+  destroyDelay: 0
+  minVelocityThreshold: 2
+  damageMultiplier: 1
+  maxDamageCap: 100
+  takeDamageOnImpact: 1
+  selfDamageMultiplier: 2
+  settings: {fileID: 1937731868}
+  hitParticlePrefab: {fileID: 656267170618433033, guid: d1de01202757d6c478e432864c4c12d2, type: 3}
+  damageSound: {fileID: 8300000, guid: 4c602c1bc5e85884598191773baf8033, type: 3}
+  damageVolume: 1
+  destroySound: {fileID: 8300000, guid: 879610a0d1d379c4b8890ed955a2edc9, type: 3}
+  destroyVolume: 1
+  damageCooldown: 0.2
 --- !u!33 &6318818292321449027
 MeshFilter:
   m_ObjectHideFlags: 0
